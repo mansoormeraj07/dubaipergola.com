@@ -95,7 +95,7 @@ export const SERVICES: Service[] = [
       {
         h: 'What affects the price',
         html: `<p>Because every pergola is made to measure, we do not publish a single price. The main cost drivers are the covered area and the number of posts, the roof type, whether louvres are manual or motorized, extras such as LED lighting, side screens or glass, and how the structure is fixed (ground, wall or roof slab).</p>
-<p>The fastest way to a realistic budget is to ${L('/quote/', 'send us photos and rough sizes')}. We can give a first estimate, then confirm a firm quotation after measuring on site.</p>`,
+<p>For a closer look at how these factors add up, see our main company’s ${L('https://ecopergola.ae/guides/pergola-cost-dubai', 'pergola cost guide on ecopergola.ae')}. The fastest way to a realistic budget is to ${L('/quote/', 'send us photos and rough sizes')}. We can give a first estimate, then confirm a firm quotation after measuring on site.</p>`,
       },
     ],
     faqs: [
@@ -128,7 +128,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         h: 'Louvered or bioclimatic: what is the difference?',
-        html: `<p>In practice, nothing. "Bioclimatic" is the name used by many European system makers for a louvered aluminium roof, because the adjustable blades let you manage sun, airflow and rain to suit the climate. When people in Dubai search for a bioclimatic pergola, they are looking for the same thing as a louvered pergola.</p>
+        html: `<p>In practice, nothing. "Bioclimatic" is the name used by many European system makers for a louvered aluminium roof, because the adjustable blades let you manage sun, airflow and rain to suit the climate. When people in Dubai search for a bioclimatic pergola, they are looking for the same thing as a louvered pergola. Eco Pergola has a longer explainer on ${L('https://ecopergola.ae/guides/bioclimatic-pergola-dubai', 'how bioclimatic pergolas work')}.</p>
 <p>The idea is simple. Hot air rises and collects under a closed roof. When the blades are open, that air escapes, and the space below feels noticeably fresher than under a solid canopy. When the sun is low, you angle the blades to block it without closing the roof completely.</p>`,
       },
       {
@@ -195,7 +195,7 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Looking after a motorized roof',
-        html: `<p>Moving parts in a sandy climate need some care. Keep the blades and gutters clean so nothing grinds in the pivots, and do not force the blades if they meet an obstruction. A periodic service, where the motor, sensors and seals are checked, keeps the roof moving smoothly. We service roofs we have installed, and we can look at existing pergolas too.</p>`,
+        html: `<p>Moving parts in a sandy climate need some care. Keep the blades and gutters clean so nothing grinds in the pivots, and do not force the blades if they meet an obstruction. A periodic service, where the motor, sensors and seals are checked, keeps the roof moving smoothly. We service roofs we have installed, and we can look at existing pergolas too. The ${L('https://ecopergola.ae/guides/motorized-pergola-maintenance-dubai', 'motorized pergola maintenance guide')} on our main website lists what to check and when.</p>`,
       },
     ],
     faqs: [
@@ -422,7 +422,7 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Sliding systems and how they stack',
-        html: `<p>Sliding enclosures run on tracks at the bottom and top. Panels can stack behind each other to one side, or part in the middle. The number of tracks decides how far the opening can go. Frameless-look systems keep the profiles very slim; framed systems are sturdier and generally seal better against dust. We recommend a system once we have seen the space and know how you want to use it.</p>`,
+        html: `<p>Sliding enclosures run on tracks at the bottom and top. Panels can stack behind each other to one side, or part in the middle. The number of tracks decides how far the opening can go. Frameless-look systems keep the profiles very slim; framed systems are sturdier and generally seal better against dust. We recommend a system once we have seen the space and know how you want to use it. For full-height sliding doors on the house itself, see our sister brand ${L('https://www.ecosmartline.com/sliding-doors-dubai', 'Eco Smart Line')}.</p>`,
       },
       {
         h: 'Details to plan for',
@@ -474,7 +474,7 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Community approvals',
-        html: `<p>Most master communities in Dubai have rules about structures in gardens and on roofs, such as height, setbacks, colours and materials. Many require an application with drawings before work starts. We prepare the drawings and information the community normally asks for. The approval itself comes from your community or developer, so we plan the timeline around it.</p>`,
+        html: `<p>Most master communities in Dubai have rules about structures in gardens and on roofs, such as height, setbacks, colours and materials. Many require an application with drawings before work starts. We prepare the drawings and information the community normally asks for. The approval itself comes from your community or developer, so we plan the timeline around it. Eco Pergola’s guide to ${L('https://ecopergola.ae/guides/pergola-approval-dubai-communities', 'pergola approvals in Dubai communities')} explains the usual steps.</p>`,
       },
       {
         h: 'Popular villa combinations',
@@ -554,7 +554,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         h: 'What changes on a roof',
-        html: `<p>Wind is stronger at height and gusts come from more directions. Rooftop pergolas need fixings into the structural slab, not just the tiles, and the structure has to be checked for wind. Every fixing through a roof is also a possible leak, so we agree the fixing detail with you, and where relevant with your waterproofing contractor, before we drill.</p>`,
+        html: `<p>Wind is stronger at height and gusts come from more directions. Rooftop pergolas need fixings into the structural slab, not just the tiles, and the structure has to be checked for wind. Every fixing through a roof is also a possible leak, so we agree the fixing detail with you, and where relevant with your waterproofing contractor, before we drill. More detail is in the ${L('https://ecopergola.ae/guides/rooftop-pergola-dubai', 'rooftop pergola guide from Eco Pergola')}.</p>`,
       },
       {
         h: 'Terraces and balconies',

@@ -68,6 +68,12 @@ const { analytics } = SITE;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="parent-bar">
+      <div class="wrap">
+        <span>Dubai Pergola is part of <strong>Eco Pergola</strong>, our main company.</span>
+        <a href={SITE.sister.main.url} data-track="parent_site_click">Visit ecopergola.ae <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
     <Header />
     <main id="main">
       <slot />

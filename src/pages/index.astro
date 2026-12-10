@@ -144,6 +144,21 @@ const glassRooms = bySlug('glass-rooms')!;
     </div>
   </section>
 
+  <!-- PARENT COMPANY -->
+  <section class="section section--tight parent" aria-labelledby="parent-h">
+    <div class="wrap parent-grid" data-reveal>
+      <div>
+        <p class="eyebrow">Our main company</p>
+        <h2 id="parent-h">Part of Eco Pergola</h2>
+      </div>
+      <div>
+        <p>Dubai Pergola is the pergola and glass room brand of <strong>{SITE.legalName}</strong>. Our main website, <a class="link" href={SITE.sister.main.url}>ecopergola.ae</a>, covers the company’s full aluminium and glass work, from facades and curtain walls to doors, windows, skylights and handrails, along with its projects and company background.</p>
+        <p class="muted">Same team, same workshop in Al Quoz, same contact details. This site focuses on helping you choose and plan a pergola or glass room.</p>
+        <a class="btn btn--ghost" href={SITE.sister.main.url} data-track="parent_site_click">Visit ecopergola.ae <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section class="section" aria-labelledby="process-h">
     <div class="wrap">
@@ -315,6 +330,10 @@ const glassRooms = bySlug('glass-rooms')!;
   @media (min-width: 700px) { .areas { columns: 3; } }
   .areas li { padding: .6rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
 
+  .parent { border-block: 1px solid var(--line); }
+  .parent-grid { display: grid; gap: 1.5rem 4rem; }
+  @media (min-width: 900px) { .parent-grid { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+  .parent-grid p { max-width: 62ch; }
   .contact-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; }
   .contact-list a, .contact-list span { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none; font-weight: 600; }
   .contact-list a:hover { color: var(--accent); }

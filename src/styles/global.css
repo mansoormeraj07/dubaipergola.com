@@ -125,3 +125,10 @@ em.serif, .serif { font-family: var(--font-display); font-style: italic; font-we
 .split { display: grid; gap: clamp(2rem, 5vw, 6rem); grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 900px) { .split { grid-template-columns: 5fr 7fr; } .split--even { grid-template-columns: 1fr 1fr; } .split--rev { grid-template-columns: 7fr 5fr; } }
 .sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
+
+/* Parent-company bar (links visitors to the main website) */
+.parent-bar { background: var(--night); color: #d6d0c6; font-size: .82rem; }
+.parent-bar .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; align-items: center; padding: .5rem 0; text-align: center; }
+.parent-bar strong { color: #f1ece4; font-weight: 650; }
+.parent-bar a { color: var(--accent-2); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.parent-bar a:hover { color: #fff; }

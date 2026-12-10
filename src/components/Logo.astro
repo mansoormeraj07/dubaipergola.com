@@ -10,11 +10,14 @@ const { light = false } = Astro.props;
     <rect x="5" y="10" width="3.2" height="24" fill="currentColor" />
     <rect x="31.8" y="10" width="3.2" height="24" fill="currentColor" />
   </svg>
-  <span class="word">Dubai<span class="word-b">Pergola</span></span>
+  <span class="txt"><span class="word">Dubai<span class="word-b">Pergola</span></span><span class="by">by Eco Pergola</span></span>
 </span>
 <style>
   .logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); }
   .logo--light { color: #f1ece4; --accent-mark: #b98b5b; }
   .word { font-family: var(--font-display); font-size: 1.32rem; letter-spacing: -.01em; line-height: 1; font-weight: 420; display: flex; gap: .28em; }
   .word-b { font-style: italic; font-weight: 340; }
+  .txt { display: flex; flex-direction: column; gap: .2rem; }
+  .by { font-family: var(--font-body); font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); line-height: 1; }
+  .logo--light .by { color: #b98b5b; }
 </style>
