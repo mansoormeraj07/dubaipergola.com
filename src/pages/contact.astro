@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, waHref, telHref, mailHref } from '../config/site';
+import { breadcrumbList, localBusiness } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
+---
+<Base title="Contact Dubai Pergola | WhatsApp, Call or Email" description={`Contact Dubai Pergola about a pergola or glass room in Dubai. WhatsApp or call ${SITE.phoneDisplay}, email ${SITE.email}, or send the enquiry form.`} path="/contact/" schema={[breadcrumbList(crumbs), localBusiness(), { '@type': 'ContactPage', name: 'Contact Dubai Pergola' }]}>
+  <PageHero crumbs={crumbs} eyebrow="Contact" title="Talk to us about your space" lede="The quickest way to a first budget is WhatsApp: send a few photos and rough sizes. Prefer to talk? Call us during working hours." />
+  <section class="section">
+    <div class="wrap split">
+      <div class="channels">
+        <a class="ch" href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /><span><strong>WhatsApp</strong>{SITE.phoneDisplay}</span></a>
+        <a class="ch" href={telHref} data-track="call_click"><Icon name="phone" /><span><strong>Call</strong>{SITE.phoneDisplay}</span></a>
+        <a class="ch" href={mailHref()} data-track="email_click"><Icon name="mail" /><span><strong>Email</strong>{SITE.email}</span></a>
+        <a class="ch" href={`mailto:${SITE.emailAlt}`} data-track="email_click"><Icon name="mail" /><span><strong>Alternative email</strong>{SITE.emailAlt}</span></a>
+        <div class="ch"><Icon name="pin" /><span><strong>Workshop</strong>{SITE.address.street}, {SITE.address.locality}, UAE · P.O. Box {SITE.address.poBox}</span></div>
+        <div class="ch"><Icon name="clock" /><span><strong>Hours</strong>{SITE.hours.label}</span></div>
+        <p class="muted small">Site visits are by appointment. Please contact us before visiting the workshop.</p>
+      </div>
+      <div><h2>Send an enquiry</h2><EnquiryForm id="contact-enquiry" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .channels { display: grid; gap: .25rem; align-content: start; }
+  .ch { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .ch :global(svg) { margin-top: .2rem; flex: none; color: var(--accent); }
+  .ch strong { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  a.ch:hover { color: var(--accent); }
+  .small { font-size: .85rem; margin-top: 1rem; }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+---
+<Base title="Page not found | Dubai Pergola" description="The page you were looking for could not be found." path="/404/" noindex>
+  <section class="section">
+    <div class="wrap split split--even" style="align-items:center">
+      <div>
+        <p class="eyebrow">404</p>
+        <h1>This page has no roof.</h1>
+        <p class="lede">The page you were looking for has moved or does not exist.</p>
+        <div class="btn-row" style="margin-top:2rem">
+          <a class="btn" href="/">Back to home</a>
+          <a class="btn btn--ghost" href="/pergolas/">Pergola systems</a>
+          <a class="btn btn--ghost" href="/contact/">Contact</a>
+        </div>
+      </div>
+      <Illustration roof="slats" sides="open" scene="garden" title="Drawing of an open pergola in a garden" />
+    </div>
+  </section>
+</Base>

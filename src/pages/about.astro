@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Illustration from '../components/Illustration.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../config/site';
+import { breadcrumbList } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }];
+---
+<Base title="About Dubai Pergola | Pergola Specialists in Dubai" description="Dubai Pergola is the pergola and glass room brand of Eco Pergola Technical Services LLC, with its own workshop and installation crew in Al Quoz, Dubai." path="/about/" schema={[breadcrumbList(crumbs), { '@type': 'AboutPage', name: 'About Dubai Pergola' }]}>
+  <PageHero crumbs={crumbs} eyebrow="About" title="Outdoor structures, made properly" lede="Dubai Pergola focuses on one thing: making outdoor spaces in Dubai usable for more of the year, with aluminium pergolas, louvered roofs and glass rooms designed for the climate." />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <h2>Who we are</h2>
+        <p>Dubai Pergola is a pergola and outdoor living brand of <strong>{SITE.legalName}</strong>, an aluminium and glass contractor with its own workshop in {SITE.address.street}, Dubai. The same team designs, fabricates and installs every project.</p>
+        <p>Our main company website, <a href={SITE.sister.main.url}>ecopergola.ae</a>, covers the full range of our aluminium and glass work, from facades and curtain walls to handrails and skylights. Our sister brand <a href={SITE.sister.smartline.url}>Eco Smart Line</a> focuses on architectural doors, windows and glass systems. This site is dedicated to pergolas, glass rooms and outdoor living, so you can find everything about those in one place.</p>
+        <h2>How we work</h2>
+        <p>We start every project with a conversation and a site visit, not a catalogue. We measure, check how the structure can be fixed, and talk about how you want to use the space. Then we draw it, price it line by line, and build it in our own workshop. Our own crew installs it and hands it over.</p>
+        <p>We would rather tell you a simpler pergola is the better choice than sell you a system you do not need. And we are still here after handover for service, adjustments and repairs.</p>
+        <h2>What we will not do</h2>
+        <p>We will not show you photos of other people’s work as ours, quote a price before we understand the space, or promise specifications we cannot confirm in writing. Technical details, timelines and any warranty terms are set out in your quotation for your specific project.</p>
+      </div>
+      <div data-reveal class="sticky art"><Illustration roof="louvres" sides="half" scene="villa" lights title="Drawing of a louvered pergola attached to a villa" /></div>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap facts">
+      <div><p class="eyebrow">Workshop</p><p>{SITE.address.street}, {SITE.address.locality}, UAE<br />P.O. Box {SITE.address.poBox}</p></div>
+      <div><p class="eyebrow">Hours</p><p>{SITE.hours.label}</p></div>
+      <div><p class="eyebrow">Company</p><p>{SITE.legalName}</p></div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .art { background: var(--stone); padding: 2rem; }
+  .facts { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+</style>

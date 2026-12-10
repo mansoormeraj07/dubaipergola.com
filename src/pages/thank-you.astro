@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waHref, SITE } from '../config/site';
+---
+<Base title="Thank you | Dubai Pergola" description="Your enquiry has been sent to Dubai Pergola. We will reply during working hours." path="/thank-you/" noindex>
+  <section class="section">
+    <div class="wrap--narrow">
+      <p class="eyebrow">Enquiry received</p>
+      <h1>Thank you. We have your enquiry.</h1>
+      <p class="lede">We reply during working hours ({SITE.hours.label}). If it is urgent, or you have more photos to share, message us on WhatsApp.</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a class="btn btn--wa" href={waHref('Hello, I just sent an enquiry through dubaipergola.com.')} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp</a>
+        <a class="btn btn--ghost" href="/guides/">Read our guides</a>
+      </div>
+    </div>
+  </section>
+</Base>

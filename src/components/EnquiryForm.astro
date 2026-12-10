@@ -1,0 +1,162 @@
+---
+import Icon from './Icon.astro';
+import { SITE, mailHref } from '../config/site';
+interface Props { compact?: boolean; defaultType?: string; id?: string }
+const { compact = false, defaultType = '', id = 'enquiry' } = Astro.props;
+
+const types = [
+  'Louvered / bioclimatic pergola', 'Motorized / automatic pergola', 'Aluminium pergola (fixed or slatted)',
+  'Glass roof pergola', 'Glass room', 'Sliding glass enclosure', 'Car parking pergola',
+  'Restaurant / hotel / commercial pergola', 'Service or renovation of an existing pergola', 'Not sure yet',
+];
+const locations = [...SITE.serviceAreas, 'Other area in Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'];
+---
+<form class:list={['form', { 'form--compact': compact }]} id={id} action="/api/enquiry.php" method="post" enctype="multipart/form-data" novalidate data-enquiry-form>
+  <div class="grid">
+    <div class="field">
+      <label for={`${id}-name`}>Full name <span aria-hidden="true">*</span></label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="100" />
+    </div>
+    <div class="field">
+      <label for={`${id}-phone`}>Phone / WhatsApp <span aria-hidden="true">*</span></label>
+      <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+971 5x xxx xxxx" pattern="[+0-9()\s\-]{7,30}" />
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email <span aria-hidden="true">*</span></label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="150" />
+    </div>
+    <div class="field">
+      <label for={`${id}-type`}>Project type <span aria-hidden="true">*</span></label>
+      <select id={`${id}-type`} name="project_type" required>
+        <option value="">Choose one</option>
+        {types.map((t) => <option selected={t === defaultType}>{t}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${id}-loc`}>Location <span aria-hidden="true">*</span></label>
+      <select id={`${id}-loc`} name="location" required>
+        <option value="">Choose your area</option>
+        {locations.map((l) => <option>{l}</option>)}
+      </select>
+    </div>
+    {!compact && (
+      <div class="field">
+        <label for={`${id}-files`}>Photos of the space <span class="opt">(optional, up to 3, 8 MB each)</span></label>
+        <input id={`${id}-files`} name="photos[]" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple data-files />
+      </div>
+    )}
+    <div class="field field--full">
+      <label for={`${id}-msg`}>Tell us about the project <span aria-hidden="true">*</span></label>
+      <textarea id={`${id}-msg`} name="message" rows={compact ? 4 : 6} required minlength="10" maxlength="3000" placeholder="Approximate size, where it will go (garden, roof, pool…), and anything you already have in mind."></textarea>
+    </div>
+  </div>
+
+  <!-- Spam protection: honeypot field (hidden from people) and a timing token set by script -->
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-website`}>Leave this field empty</label>
+    <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="ts" value="" data-ts />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+
+  <p class="privacy muted">We use your details only to reply to your enquiry. See our <a class="link" href="/privacy-policy/">privacy policy</a>.</p>
+  <div class="btn-row">
+    <button class="btn" type="submit" data-submit>Send enquiry <Icon name="arrow" /></button>
+    <button class="btn btn--ghost" type="button" data-wa-send><Icon name="whatsapp" /> Send via WhatsApp instead</button>
+  </div>
+  <div class="status" role="status" aria-live="polite" data-status></div>
+  <noscript><p class="muted">This form needs JavaScript. You can also email <a href={mailHref()}>{SITE.email}</a> or WhatsApp {SITE.phoneDisplay}.</p></noscript>
+</form>
+
+<script>
+  import { track } from '../scripts/site';
+  import { SITE } from '../config/site';
+  const MAX_FILES = 3, MAX_BYTES = 8 * 1024 * 1024;
+
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    const ts = form.querySelector<HTMLInputElement>('[data-ts]')!;
+    ts.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    let started = false;
+    form.addEventListener('input', () => { if (!started) { started = true; track('form_start', { form_id: form.id }); } }, { once: true });
+
+    const setStatus = (msg: string, kind: 'ok' | 'err' | '') => { status.textContent = msg; status.dataset.kind = kind; };
+
+    function validate(): boolean {
+      let ok = true;
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
+        if (el.name === 'website' || el.type === 'hidden') return;
+        const valid = el.checkValidity();
+        el.setAttribute('aria-invalid', String(!valid));
+        if (!valid) ok = false;
+      });
+      const files = form.querySelector<HTMLInputElement>('[data-files]');
+      if (files?.files) {
+        if (files.files.length > MAX_FILES) { setStatus(`Please attach up to ${MAX_FILES} photos.`, 'err'); return false; }
+        for (const f of Array.from(files.files)) if (f.size > MAX_BYTES) { setStatus(`${f.name} is larger than 8 MB. Please choose a smaller photo.`, 'err'); return false; }
+      }
+      if (!ok) {
+        setStatus('Please complete the highlighted fields.', 'err');
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      }
+      return ok;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+      submit.disabled = true; setStatus('Sending…', '');
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          track('generate_lead', { form_id: form.id, project_type: (form.elements.namedItem('project_type') as HTMLSelectElement).value });
+          window.location.href = '/thank-you/';
+          return;
+        }
+        setStatus(data.error || 'Sorry, something went wrong. Please try WhatsApp or email us.', 'err');
+      } catch {
+        setStatus('We could not reach the server. Please check your connection, or send your enquiry on WhatsApp.', 'err');
+      }
+      submit.disabled = false;
+    });
+
+    form.querySelector('[data-wa-send]')?.addEventListener('click', () => {
+      const v = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+      const lines = [
+        'Hello, I would like a quote.',
+        v('name') && `Name: ${v('name')}`,
+        v('project_type') && `Project: ${v('project_type')}`,
+        v('location') && `Location: ${v('location')}`,
+        v('message') && `Details: ${v('message')}`,
+      ].filter(Boolean).join('\n');
+      track('whatsapp_click', { source: 'form' });
+      window.open(`https://wa.me/${SITE.whatsappDigits}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+    });
+  });
+</script>
+
+<style>
+  .form { display: grid; gap: 1.25rem; }
+  .grid { display: grid; gap: 1rem 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
+  .field { display: grid; gap: .4rem; }
+  label { font-size: .85rem; font-weight: 650; letter-spacing: .01em; }
+  label span[aria-hidden] { color: var(--accent); }
+  .opt { font-weight: 450; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem .9rem; min-height: 50px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  input[type='file'] { padding: .65rem; background: var(--stone); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb(138 90 46 / .18); }
+  [aria-invalid='true'] { border-color: var(--err); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .privacy { font-size: .85rem; margin: 0; }
+  .status { min-height: 1.5em; font-weight: 600; }
+  .status[data-kind='err'] { color: var(--err); }
+  .status[data-kind='ok'] { color: var(--ok); }
+</style>

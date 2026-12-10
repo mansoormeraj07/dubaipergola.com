@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { GENERAL_FAQS } from '../data/faqs';
+import { SERVICES, servicePath } from '../data/services';
+import { breadcrumbList, faqSchema } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq/' }];
+const groups = [
+  { h: 'Pergola systems', items: SERVICES.filter((s) => s.category === 'pergolas') },
+  { h: 'Glass and aluminium', items: SERVICES.filter((s) => s.category === 'glass-aluminium') },
+];
+---
+<Base title="Pergola FAQ Dubai | Prices, Approvals & Installation" description="Answers to common questions about pergolas and glass rooms in Dubai: cost factors, community approvals, installation time, weather, maintenance and service." path="/faq/" schema={[breadcrumbList(crumbs), faqSchema(GENERAL_FAQS)]}>
+  <PageHero crumbs={crumbs} eyebrow="FAQ" title="Frequently asked questions" lede="If your question is not here, ask us on WhatsApp. We reply during working hours." />
+  <section class="section">
+    <div class="wrap split">
+      <div><h2>General</h2></div>
+      <FaqList faqs={GENERAL_FAQS} />
+    </div>
+  </section>
+  {groups.map((g) => (
+    <section class="section section--tight section--stone">
+      <div class="wrap split">
+        <div><h2>{g.h}</h2></div>
+        <div class="by">
+          {g.items.map((s) => (
+            <div class="grp">
+              <h3><a href={servicePath(s)}>{s.navLabel}</a></h3>
+              <FaqList faqs={s.faqs.slice(0, 2)} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>
+<style>
+  .grp + .grp { margin-top: 2.5rem; }
+  .grp h3 a { text-decoration: none; }
+  .grp h3 a:hover { color: var(--accent); }
+</style>

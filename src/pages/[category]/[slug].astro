@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Visual from '../../components/Visual.astro';
+import Illustration from '../../components/Illustration.astro';
+import Icon from '../../components/Icon.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SERVICES, CATEGORIES, servicePath, bySlug, type Service } from '../../data/services';
+import { waHref, telHref } from '../../config/site';
+import { breadcrumbList, serviceSchema, faqSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { category: CATEGORIES[s.category].path.replaceAll('/', ''), slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const cat = CATEGORIES[s.category];
+const path = servicePath(s);
+const crumbs = [{ name: 'Home', path: '/' }, { name: cat.label, path: cat.path }, { name: s.navLabel, path }];
+const related = s.related.map(bySlug).filter(Boolean) as Service[];
+const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
+---
+<Base
+  title={s.metaTitle}
+  description={s.metaDescription}
+  path={path}
+  waMessage={s.waMessage}
+  schema={[breadcrumbList(crumbs), serviceSchema({ name: s.h1, description: s.metaDescription, path, serviceType: s.navLabel }), faqSchema(s.faqs)]}
+>
+  <section class="sh">
+    <div class="wrap sh-grid">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow">{s.eyebrow}</p>
+        <h1>{s.h1}</h1>
+        <p class="lede">{s.lede}</p>
+        <div class="btn-row">
+          <a class="btn" href={`/quote/?type=${encodeURIComponent(s.navLabel)}`}>Request a quote <Icon name="arrow" /></a>
+          <a class="btn btn--wa" href={waHref(s.waMessage)} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp</a>
+        </div>
+      </div>
+      <Visual illustration={s.illustration} title={`Drawing: ${s.navLabel.toLowerCase()}`} eager />
+    </div>
+  </section>
+
+  <section class="hl">
+    <div class="wrap hl-grid">
+      {s.highlights.map((h, i) => (
+        <div data-reveal><span class="hl-n">{String(i + 1).padStart(2, '0')}</span><h2 class="hl-t">{h.t}</h2><p class="muted">{h.d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section body">
+    <div class="wrap body-grid">
+      <aside class="side">
+        <div class="sticky">
+          <nav aria-label="On this page" class="toc">
+            <p class="toc-t">On this page</p>
+            <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.h}</a></li>)}<li><a href="#faq">Questions</a></li></ol>
+          </nav>
+          <div class="quick">
+            <p class="quick-t">Quick quote</p>
+            <p class="muted">Send photos and rough sizes for a first budget.</p>
+            <a class="btn btn--wa" href={waHref(s.waMessage)} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp</a>
+            <a class="btn btn--ghost" href={telHref} data-track="call_click"><Icon name="phone" /> Call us</a>
+          </div>
+        </div>
+      </aside>
+      <article class="prose">
+        {s.sections.map((x, i) => (
+          <section id={toc[i].id} data-reveal>
+            <h2>{x.h}</h2>
+            <Fragment set:html={x.html} />
+          </section>
+        ))}
+        <section id="faq" class="faq-sec">
+          <FaqList heading={`Questions about ${s.navLabel.toLowerCase()}`} faqs={s.faqs} />
+        </section>
+      </article>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--stone">
+      <div class="wrap">
+        <p class="eyebrow">Related</p>
+        <h2>You may also be considering</h2>
+        <div class="rel">
+          {related.map((r) => (
+            <a class="rel-card" href={servicePath(r)} data-reveal>
+              <div class="rel-art"><Illustration {...r.illustration} title={r.navLabel} /></div>
+              <h3>{r.navLabel}</h3>
+              <p class="muted">{r.highlights[0].d}</p>
+              <span class="arrow-link">Read more <span>→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand waMessage={s.waMessage} />
+</Base>
+
+<style>
+  .sh { padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4.5rem); }
+  .sh-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .sh-grid { grid-template-columns: 1.05fr 1fr; } }
+  .sh h1 { font-size: var(--step-4); max-width: 16ch; }
+  .sh .btn-row { margin-top: 2rem; }
+  .hl { border-block: 1px solid var(--line); }
+  .hl-grid { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .hl-grid { grid-template-columns: repeat(3, 1fr); } .hl-grid > div + div { border-left: 1px solid var(--line); } }
+  .hl-grid > div { padding: 2rem clamp(0rem, 2vw, 2rem); }
+  .hl-grid > div + div { border-top: 1px solid var(--line); }
+  @media (min-width: 760px) { .hl-grid > div + div { border-top: 0; } .hl-grid > div:first-child { padding-left: 0; } }
+  .hl-n { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .1em; }
+  .hl-t { font-family: var(--font-body); font-size: 1.1rem; font-weight: 650; margin: .5rem 0 .3rem; letter-spacing: 0; }
+  .hl p { margin: 0; }
+  .body-grid { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .body-grid { grid-template-columns: 280px 1fr; gap: 6rem; } }
+  .side { display: none; }
+  @media (min-width: 1000px) { .side { display: block; } }
+  .toc-t, .quick-t { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: .8rem; }
+  .toc ol { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: .1rem; border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: .35rem 0 .35rem 1rem; text-decoration: none; font-size: .9rem; color: var(--muted); margin-left: -1px; border-left: 1px solid transparent; }
+  .toc a:hover { color: var(--ink); border-left-color: var(--ink); }
+  .quick { background: var(--stone); padding: 1.5rem; display: grid; gap: .6rem; }
+  .quick p { margin: 0 0 .4rem; font-size: .9rem; }
+  .prose > section:first-child h2 { margin-top: 0; }
+  .faq-sec { margin-top: 4rem; }
+  .faq-sec :global(h2) { font-size: var(--step-2); }
+  .rel { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 2rem; }
+  @media (min-width: 760px) { .rel { grid-template-columns: repeat(3, 1fr); } }
+  .rel-card { text-decoration: none; background: var(--paper); padding: 1.25rem; display: flex; flex-direction: column; gap: .4rem; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .rel-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgb(0 0 0 / .35); }
+  .rel-art { background: var(--stone); padding: 1rem; margin-bottom: .75rem; }
+  .rel-card h3 { margin: 0; }
+  .rel-card .arrow-link { margin-top: auto; padding-top: .5rem; }
+</style>

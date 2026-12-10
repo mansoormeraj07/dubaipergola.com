@@ -1,0 +1,26 @@
+{
+  "name": "dubaipergola-com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "dubaipergola.com - static Astro site with PHP enquiry handler for cPanel hosting",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs dist",
+    "test:form": "bash scripts/test-enquiry.sh dist",
+    "test": "npm run build && npm run check:site && npm run test:form",
+    "monitor": "node scripts/monitor.mjs https://dubaipergola.com",
+    "photos:import": "node scripts/import-photos.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.5.0"
+  }
+}

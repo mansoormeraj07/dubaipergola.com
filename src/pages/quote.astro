@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { breadcrumbList } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request a quote', path: '/quote/' }];
+---
+<Base title="Request a Free Pergola Quote in Dubai | Dubai Pergola" description="Request a free quotation for a pergola, louvered roof or glass room in Dubai. Upload photos of your space for a first estimate before the free site visit." path="/quote/" schema={[breadcrumbList(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Free quotation" title="Request a quote" lede="Tell us about the space and upload up to three photos. We reply with questions or a first estimate, then arrange a free site visit for an accurate, itemised quotation." />
+  <section class="section">
+    <div class="wrap split">
+      <ol class="next">
+        <li><strong>We review your enquiry</strong><span class="muted">and reply during working hours, usually on WhatsApp.</span></li>
+        <li><strong>First estimate</strong><span class="muted">from your photos and rough sizes, where possible.</span></li>
+        <li><strong>Free site visit</strong><span class="muted">to measure and check fixing, drainage and power.</span></li>
+        <li><strong>Drawings and itemised quotation</strong><span class="muted">so you can compare options line by line.</span></li>
+      </ol>
+      <EnquiryForm id="quote-enquiry" />
+    </div>
+  </section>
+</Base>
+<script>
+  // Preselect project type from ?type=… links on service pages
+  const t = new URLSearchParams(location.search).get('type');
+  const sel = document.querySelector<HTMLSelectElement>('#quote-enquiry-type');
+  if (t && sel) {
+    const key = t.toLowerCase().split(/[ &/]+/)[0];
+    const opt = Array.from(sel.options).find((o) => o.text.toLowerCase().includes(key));
+    if (opt) sel.value = opt.value || opt.text;
+  }
+</script>
+<style>
+  .next { list-style: none; counter-reset: n; padding: 0; margin: 0; display: grid; gap: 1.5rem; align-content: start; }
+  .next li { counter-increment: n; display: grid; gap: .2rem; padding-left: 3rem; position: relative; }
+  .next li::before { content: counter(n, decimal-leading-zero); position: absolute; left: 0; top: -.1rem; font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); }
+</style>

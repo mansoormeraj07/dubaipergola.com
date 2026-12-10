@@ -1,0 +1,131 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SERVICES, CATEGORIES, byCategory, servicePath, type Category } from '../data/services';
+import { SITE, telHref } from '../config/site';
+
+const groups: Category[] = ['pergolas', 'glass-aluminium', 'applications'];
+const path = Astro.url.pathname;
+const isActive = (p: string) => path.startsWith(p);
+void SERVICES;
+---
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a href="/" class="brand"><Logo /><span class="visually-hidden"> home</span></a>
+
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        {groups.map((g) => (
+          <li class="has-menu">
+            <button class="nav-trigger" aria-expanded="false" aria-controls={`menu-${g}`} data-active={isActive(CATEGORIES[g].path) || undefined}>
+              {CATEGORIES[g].label}<Icon name="chev" />
+            </button>
+            <div class="menu" id={`menu-${g}`} hidden>
+              <div class="menu-inner">
+                <div class="menu-intro">
+                  <p class="menu-title">{CATEGORIES[g].label}</p>
+                  <p class="muted">{CATEGORIES[g].intro}</p>
+                  <a class="arrow-link" href={CATEGORIES[g].path}>View all <span>→</span></a>
+                </div>
+                <ul class="menu-links">
+                  {byCategory(g).map((s) => <li><a href={servicePath(s)}>{s.navLabel}</a></li>)}
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+        <li><a href="/projects/" data-active={isActive('/projects/') || undefined}>Projects</a></li>
+        <li><a href="/guides/" data-active={isActive('/guides/') || undefined}>Guides</a></li>
+        <li><a href="/about/" data-active={isActive('/about/') || undefined}>About</a></li>
+        <li><a href="/contact/" data-active={isActive('/contact/') || undefined}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="call" href={telHref} data-track="call_click" aria-label={`Call ${SITE.phoneDisplay}`}><Icon name="phone" /><span>{SITE.phoneDisplay}</span></a>
+      <a class="btn quote-btn" href="/quote/">Get a quote</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" data-menu-btn>
+        <span class="visually-hidden">Menu</span><Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden data-mobile-nav>
+    <div class="wrap">
+      {groups.map((g) => (
+        <details class="m-group">
+          <summary>{CATEGORIES[g].label}<Icon name="chev" /></summary>
+          <ul>
+            <li><a href={CATEGORIES[g].path}>Overview</a></li>
+            {byCategory(g).map((s) => <li><a href={servicePath(s)}>{s.navLabel}</a></li>)}
+          </ul>
+        </details>
+      ))}
+      <ul class="m-links">
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/pergola-finder/">Pergola finder</a></li>
+        <li><a href="/process/">Our process</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <div class="m-cta">
+        <a class="btn" href="/quote/">Request a free quote</a>
+        <a class="btn btn--ghost" href={telHref} data-track="call_click"><Icon name="phone" /> Call {SITE.phoneDisplay}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .3s var(--ease);
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--line); }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: 1.5rem; }
+  .brand { display: flex; text-decoration: none; color: var(--ink); flex: none; }
+  .nav { margin-left: auto; display: none; }
+  .nav-list { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav-list > li > a, .nav-trigger {
+    display: inline-flex; align-items: center; gap: .25rem; padding: .55rem .7rem; border: 0; background: none;
+    font: 600 .92rem/1 var(--font-body); color: var(--ink-2); text-decoration: none; cursor: pointer; border-radius: 999px; white-space: nowrap;
+  }
+  .nav-list > li > a:hover, .nav-trigger:hover, .nav-trigger[aria-expanded='true'] { color: var(--ink); background: var(--stone); }
+  [data-active] { color: var(--accent) !important; }
+  .nav-trigger :global(svg) { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+  .nav-trigger[aria-expanded='true'] :global(svg) { transform: rotate(180deg); }
+  .has-menu { position: static; }
+  .menu { position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .18); animation: drop .35s var(--ease); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+  .menu-inner { width: min(100% - 2 * var(--space), var(--wrap)); margin: auto; display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; padding: 2.5rem 0; }
+  .menu-title { font-family: var(--font-display); font-size: var(--step-2); margin: 0 0 .5rem; }
+  .menu-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 2rem; align-content: start; }
+  .menu-links a { display: block; padding: .7rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 550; }
+  .menu-links a:hover { color: var(--accent); }
+  .actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+  .call :global(svg) { width: 16px; height: 16px; flex: none; }
+  .call { display: none; align-items: center; gap: .4rem; text-decoration: none; font-weight: 650; font-size: .92rem; white-space: nowrap; }
+  .quote-btn { min-height: 42px; padding: .6rem 1.1rem; white-space: nowrap; }
+  .menu-btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); cursor: pointer; color: var(--ink); }
+  .menu-btn :global(.i-close), .menu-btn[aria-expanded='true'] :global(.i-open) { display: none; }
+  .menu-btn[aria-expanded='true'] :global(.i-close) { display: block; }
+  .mobile-nav { position: fixed; inset: var(--header-h) 0 0; background: var(--paper); overflow-y: auto; padding: 1rem 0 6rem; border-top: 1px solid var(--line); }
+  .mobile-nav:not([hidden]) { animation: drop .35s var(--ease); }
+  .m-group { border-bottom: 1px solid var(--line); }
+  .m-group summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-family: var(--font-display); font-size: 1.6rem; cursor: pointer; }
+  .m-group summary::-webkit-details-marker { display: none; }
+  .m-group[open] summary :global(svg) { transform: rotate(180deg); }
+  .m-group ul, .m-links { list-style: none; margin: 0; padding: 0 0 1rem; }
+  .m-group a { display: block; padding: .55rem 0; text-decoration: none; color: var(--ink-2); }
+  .m-links { padding-top: 1rem; }
+  .m-links a { display: block; padding: .6rem 0; font-size: 1.15rem; text-decoration: none; font-weight: 600; }
+  .m-cta { display: grid; gap: .75rem; margin-top: 1.5rem; }
+  @media (max-width: 479px) { .quote-btn { display: none; } }
+  @media (min-width: 1100px) {
+    .nav { display: block; } .menu-btn { display: none; } .actions { margin-left: 0; } .mobile-nav { display: none; }
+  }
+  @media (min-width: 1440px) { .call { display: inline-flex; } }
+</style>

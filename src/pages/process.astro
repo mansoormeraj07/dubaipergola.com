@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { PROCESS } from '../data/process';
+import { breadcrumbList } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our process', path: '/process/' }];
+const faqs = [
+  { q: 'Is the site visit really free?', a: 'Yes. We visit, measure and discuss options at no charge, then send drawings and a quotation.' },
+  { q: 'How long from first contact to installation?', a: 'It depends on design, approvals and size. Fabrication and installation typically take a few weeks after drawings are approved, and on-site installation usually takes one to three days. Your quotation confirms the timeline.' },
+  { q: 'What do I need to prepare for installation day?', a: 'Clear access to the area, a place for the crew to unload, and power where the pergola needs it. We confirm everything in advance.' },
+];
+---
+<Base title="Our Pergola Process | Site Visit to Handover" description="How a pergola project works with Dubai Pergola: WhatsApp conversation, free site visit, drawings and itemised quotation, approvals, fabrication and installation." path="/process/" schema={[breadcrumbList(crumbs), { '@type': 'HowTo', name: 'How a pergola project works', step: PROCESS.map((p, i) => ({ '@type': 'HowToStep', position: i + 1, name: p.t, text: p.d })) }]}>
+  <PageHero crumbs={crumbs} eyebrow="Our process" title="From the first message to handover" lede="Six clear steps, one team throughout. You always know what happens next and what it costs." />
+  <section class="section">
+    <div class="wrap">
+      <ol class="steps">
+        {PROCESS.map((p) => (
+          <li data-reveal>
+            <span class="n">{p.n}</span>
+            <div><h2>{p.t}</h2><p class="muted">{p.d}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section section--stone">
+    <div class="wrap split">
+      <div><p class="eyebrow">Questions</p><h2>About the process</h2></div>
+      <FaqList faqs={faqs} />
+    </div>
+  </section>
+  <CtaBand title="Start with step one" />
+</Base>
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .steps li { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; padding: 2.5rem 0; border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .steps li { grid-template-columns: 12rem 1fr; } .steps li div { max-width: 60ch; } }
+  .n { font-family: var(--font-display); font-size: var(--step-4); line-height: .9; color: var(--accent); }
+  .steps h2 { font-size: var(--step-2); }
+</style>

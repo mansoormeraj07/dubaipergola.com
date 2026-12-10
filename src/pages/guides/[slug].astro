@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { bySlug, servicePath } from '../../data/services';
+import { breadcrumbList, articleSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => !g.data.draft);
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+const path = `/guides/${g.id}/`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: g.data.title, path }];
+const related = g.data.related.map(bySlug).filter((x) => !!x);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={g.data.metaTitle} description={g.data.description} path={path} ogType="article"
+  schema={[breadcrumbList(crumbs), articleSchema({ title: g.data.title, description: g.data.description, path, published: g.data.published, updated: g.data.updated })]}>
+  <article>
+    <header class="ah wrap--narrow">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow">{g.data.topic} · {g.data.readingMinutes} min read</p>
+      <h1>{g.data.title}</h1>
+      <p class="muted">By the Dubai Pergola team · <time datetime={g.data.published.toISOString()}>{fmt(g.data.published)}</time>{g.data.updated && <> · Updated <time datetime={g.data.updated.toISOString()}>{fmt(g.data.updated)}</time></>}</p>
+    </header>
+    <div class="wrap--narrow prose body"><Content /></div>
+  </article>
+  {related.length > 0 && (
+    <aside class="wrap--narrow rel">
+      <p class="eyebrow">Related solutions</p>
+      <ul>{related.map((r) => <li><a class="arrow-link" href={servicePath(r!)}>{r!.navLabel} <span>→</span></a></li>)}</ul>
+    </aside>
+  )}
+  <CtaBand />
+</Base>
+<style>
+  .ah { padding: clamp(2rem, 5vw, 4rem) 0 2rem; }
+  .ah h1 { font-size: var(--step-4); }
+  .body { padding-bottom: 3rem; font-size: 1.07rem; }
+  .rel { border-top: 1px solid var(--line); padding: 2rem 0 4rem; }
+  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+</style>

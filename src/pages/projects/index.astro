@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Visual from '../../components/Visual.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbList } from '../../data/schema';
+import { SITE } from '../../config/site';
+const projects = await getCollection('projects');
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }];
+---
+<Base title="Pergola Projects in Dubai | Dubai Pergola" description="Pergola and outdoor projects by our team in Dubai. We only show work we have completed, with photos and details confirmed by the project team." path="/projects/" schema={[breadcrumbList(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Projects" title="Selected work" lede="We only publish projects we have built ourselves, with real photographs. This page is growing as project records and photos are approved for publication." />
+  <section class="section">
+    <div class="wrap grid">
+      {projects.map((p) => {
+        const href = !p.data.draft ? `/projects/${p.id}/` : p.data.externalUrl;
+        return (
+          <article class="card" data-reveal>
+            <Visual photo={p.data.photos[0]} title={`Drawing representing ${p.data.title}`} illustration={{ roof: 'louvres', sides: 'open', scene: 'restaurant', lights: true }} sizes="(min-width: 900px) 33vw, 100vw" />
+            <p class="eyebrow">{p.data.type}</p>
+            <h2>{p.data.title}</h2>
+            <p class="muted">{p.data.description}{p.data.location && ` ${p.data.location}.`}</p>
+            {href && <a class="arrow-link" href={href} rel={p.data.draft ? 'noopener' : undefined}>{p.data.draft ? 'View the project record on ecopergola.ae' : 'View project'} <span>→</span></a>}
+          </article>
+        );
+      })}
+      <aside class="card more">
+        <h2>More of our team’s work</h2>
+        <p class="muted">Dubai Pergola is part of {SITE.legalName}. Our wider aluminium and glass portfolio, including villas, facades and commercial projects, is published on our main company website.</p>
+        <a class="btn btn--ghost" href="https://ecopergola.ae/projects">See projects on ecopergola.ae</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand title="Want to see similar work in person?" text="Ask us on WhatsApp. Where clients agree, we can share more photos of comparable projects." />
+</Base>
+<style>
+  .grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card h2 { font-size: var(--step-2); }
+  .card .eyebrow { margin-top: 1.25rem; margin-bottom: .5rem; }
+  .more { background: var(--stone); padding: 2rem; align-self: start; }
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config/site';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Terms', path: '/terms/' }];
+---
+<Base title="Terms of Use | Dubai Pergola" description="Terms of use for the dubaipergola.com website, including how information, illustrations and quotations on this site should be read." path="/terms/">
+  <PageHero crumbs={crumbs} title="Terms of use" narrow />
+  <section class="section">
+    <div class="wrap--narrow prose">
+      <p class="muted">Last updated: 10 December 2026</p>
+      <p>These terms apply to your use of dubaipergola.com, operated by {SITE.legalName} under the brand {SITE.name}. By using the site you agree to them.</p>
+      <h2>Information on this site</h2>
+      <p>The content on this site is general information about pergolas, glass rooms and related products. It is not a quotation, specification or offer. Products, finishes, technical details, timelines and any warranty terms for your project are set out only in a written quotation or contract from us.</p>
+      <h2>Illustrations and images</h2>
+      <p>Line drawings on this site are illustrations of product types, not drawings of specific projects. Where a photograph is illustrative rather than our own completed work, it is labelled as such.</p>
+      <h2>Prices</h2>
+      <p>We do not publish fixed prices because each project is made to measure. Any estimate given before a site visit is indicative and is confirmed by a written quotation.</p>
+      <h2>Approvals</h2>
+      <p>Many communities and buildings require approval for outdoor structures. Where we prepare drawings for submission, the approval decision rests with the relevant community, developer or authority.</p>
+      <h2>Links</h2>
+      <p>Links to other websites, including our related company sites, are provided for convenience. We are not responsible for the content of third-party sites.</p>
+      <h2>Intellectual property</h2>
+      <p>The text, design and illustrations on this site belong to {SITE.legalName} or are used with permission. Please do not copy them without asking.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

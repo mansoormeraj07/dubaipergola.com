@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { waHref, telHref, SITE } from '../config/site';
+interface Props { title?: string; text?: string; waMessage?: string }
+const { title = 'Planning an outdoor space?', text = 'Send us a few photos and rough sizes on WhatsApp for a first budget, or book a free site visit and quotation.', waMessage } = Astro.props;
+---
+<section class="cta section--night">
+  <div class="wrap cta-inner" data-reveal>
+    <div>
+      <p class="eyebrow">Free site visit</p>
+      <h2>{title}</h2>
+      <p class="muted">{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn--light" href="/quote/">Request a quote <Icon name="arrow" /></a>
+      <a class="btn btn--wa" href={waHref(waMessage)} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp</a>
+      <a class="btn btn--ghost" href={telHref} data-track="call_click"><Icon name="phone" /> {SITE.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { padding-block: clamp(4rem, 8vw, 7rem); position: relative; overflow: hidden; }
+  .cta::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 46px, rgb(255 255 255 / .03) 46px 48px); pointer-events: none; }
+  .cta-inner { display: grid; gap: 2rem; align-items: end; position: relative; z-index: 1; }
+  @media (min-width: 900px) { .cta-inner { grid-template-columns: 1.3fr 1fr; } }
+  h2 { max-width: 18ch; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  @media (min-width: 900px) { .cta-actions { justify-content: flex-end; } }
+</style>

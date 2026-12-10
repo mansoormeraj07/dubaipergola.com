@@ -1,0 +1,36 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Visual from '../../components/Visual.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { bySlug, servicePath } from '../../data/services';
+import { breadcrumbList } from '../../data/schema';
+
+// Only projects with draft: false (confirmed details + approved photos) get a page.
+export async function getStaticPaths() {
+  const items = await getCollection('projects', (p) => !p.data.draft);
+  return items.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const path = `/projects/${p.id}/`;
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.data.title, path }];
+const services = p.data.services.map(bySlug).filter((x) => !!x);
+---
+<Base title={`${p.data.title} | Pergola Project`} description={p.data.description} path={path} schema={[breadcrumbList(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow={p.data.type} title={p.data.title} lede={p.data.description} />
+  <section class="section">
+    <div class="wrap">
+      <div class="gallery">
+        {p.data.photos.map((k) => <Visual photo={k} title={p.data.title} illustration={{ roof: 'louvres', scene: 'terrace' }} />)}
+      </div>
+      <div class="prose" style="margin-top:3rem"><Content /></div>
+      {services.length > 0 && <p>Related: {services.map((s, i) => <>{i > 0 && ', '}<a class="link" href={servicePath(s!)}>{s!.navLabel}</a></>)}</p>}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+</style>

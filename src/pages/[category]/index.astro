@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Illustration from '../../components/Illustration.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { CATEGORIES, byCategory, servicePath, type Category } from '../../data/services';
+import { breadcrumbList } from '../../data/schema';
+import { abs } from '../../config/site';
+
+const META: Record<Category, { title: string; description: string; h1: string; lede: string; body: string }> = {
+  pergolas: {
+    title: 'Pergola Systems Dubai | Louvered, Motorized, Glass & Fixed',
+    description: 'Compare aluminium pergola systems for Dubai: louvered and bioclimatic, motorized, fixed and slatted, glass roof and custom designs, made to measure.',
+    h1: 'Pergola systems',
+    lede: 'Six roof systems on one family of powder-coated aluminium frames. Start with what you want the roof to do: shade, airflow, rain cover or daylight.',
+    body: 'Every pergola we build starts with a site visit and a drawing. The systems below are starting points, and many projects combine them, for example a louvered bay over the seating and a glass bay in front of a window.',
+  },
+  'glass-aluminium': {
+    title: 'Glass Rooms & Glass Enclosures Dubai | Aluminium & Glass',
+    description: 'Aluminium glass rooms and sliding glass enclosures for Dubai villas and terraces. Turn a pergola or terrace into a space you can use for more of the year.',
+    h1: 'Glass and aluminium',
+    lede: 'Glass closes the sides that a pergola leaves open. Add it to a pergola, or design a complete glass room around a solid, glass or louvered roof.',
+    body: 'Our glass and aluminium work is designed together with the pergola structure, so gutters, tracks and frames line up and the result looks like one piece of architecture.',
+  },
+  applications: {
+    title: 'Pergolas for Villas, Rooftops, Pools & Restaurants in Dubai',
+    description: 'How pergolas are planned for villas, gardens, rooftops, pools, restaurants and car parking in Dubai, and which systems suit each space.',
+    h1: 'Where we build',
+    lede: 'A pergola on a windy roof, beside a pool or over a busy restaurant terrace has different jobs to do. These guides explain what changes in each place.',
+    body: 'Pick the space closest to yours to see the roof options, details and approvals that usually matter there.',
+  },
+};
+
+export function getStaticPaths() {
+  return (Object.keys(CATEGORIES) as Category[]).map((c) => ({ params: { category: CATEGORIES[c].path.replaceAll('/', '') }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const m = META[c];
+const items = byCategory(c);
+const crumbs = [{ name: 'Home', path: '/' }, { name: CATEGORIES[c].label, path: CATEGORIES[c].path }];
+---
+<Base title={m.title} description={m.description} path={CATEGORIES[c].path} schema={[breadcrumbList(crumbs), { '@type': 'CollectionPage', name: m.h1, url: abs(CATEGORIES[c].path), hasPart: items.map((s) => ({ '@type': 'WebPage', name: s.h1, url: abs(servicePath(s)) })) }]}>
+  <PageHero crumbs={crumbs} eyebrow={CATEGORIES[c].label} title={m.h1} lede={m.lede} />
+  <section class="section">
+    <div class="wrap">
+      <p class="intro muted">{m.body}</p>
+      <div class="grid">
+        {items.map((s, i) => (
+          <a class:list={['card', { 'card--wide': i === 0 && items.length % 2 === 1 }]} href={servicePath(s)} data-reveal>
+            <div class="art"><Illustration {...s.illustration} title={s.navLabel} /></div>
+            <div class="txt">
+              <h2>{s.navLabel}</h2>
+              <p class="muted">{s.metaDescription}</p>
+              <span class="arrow-link">Explore <span>→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .intro { max-width: 70ch; margin-bottom: 3rem; }
+  .grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .grid { grid-template-columns: 1fr 1fr; } .card--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2rem; } }
+  .card { text-decoration: none; display: block; border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .art { background: var(--stone); padding: 1.5rem; margin-bottom: 1.25rem; transition: background .4s; }
+  .card:hover .art { background: var(--sand); }
+  .card h2 { font-size: var(--step-2); margin-bottom: .4rem; }
+  .card:hover h2 { color: var(--accent); }
+</style>

@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, telHref, mailHref, waHref } from '../config/site';
+import { CATEGORIES, byCategory, servicePath, type Category } from '../data/services';
+const groups: Category[] = ['pergolas', 'glass-aluminium', 'applications'];
+const year = new Date().getFullYear();
+---
+<footer class="footer section--night">
+  <div class="wrap">
+    <div class="top">
+      <div class="intro">
+        <Logo light />
+        <p class="muted">{SITE.description}</p>
+        <div class="btn-row">
+          <a class="btn btn--wa" href={waHref()} data-track="whatsapp_click" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp us</a>
+          <a class="btn btn--ghost" href={telHref} data-track="call_click"><Icon name="phone" /> Call</a>
+        </div>
+      </div>
+      {groups.map((g) => (
+        <nav aria-label={CATEGORIES[g].label}>
+          <p class="col-title"><a href={CATEGORIES[g].path}>{CATEGORIES[g].label}</a></p>
+          <ul>{byCategory(g).map((s) => <li><a href={servicePath(s)}>{s.navLabel}</a></li>)}</ul>
+        </nav>
+      ))}
+      <nav aria-label="Company">
+        <p class="col-title">Company</p>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/process/">Our process</a></li>
+          <li><a href="/pergola-finder/">Pergola finder</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/quote/">Request a quote</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="contact">
+      <a href={telHref} data-track="call_click"><Icon name="phone" />{SITE.phoneDisplay}</a>
+      <a href={mailHref()} data-track="email_click"><Icon name="mail" />{SITE.email}</a>
+      <span><Icon name="pin" />{SITE.address.street}, {SITE.address.locality}</span>
+      <span><Icon name="clock" />{SITE.hours.label}</span>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} {SITE.name}. A pergola and outdoor living brand of {SITE.legalName}. See also <a href={SITE.sister.main.url}>{SITE.sister.main.name}</a> and <a href={SITE.sister.smartline.url}>{SITE.sister.smartline.name}</a>.</p>
+      <p><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap-index.xml">Sitemap</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: clamp(4rem, 8vw, 7rem) 0 2rem; font-size: .95rem; }
+  .footer a { text-decoration: none; color: #ebe6de; }
+  .footer a.btn--wa { color: #fff; }
+  .footer a:hover { color: var(--accent-2); }
+  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .top { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; } }
+  .intro p { max-width: 38ch; margin: 1.25rem 0 1.5rem; }
+  .col-title { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent-2); margin: 0 0 1rem; }
+  .col-title a { color: inherit; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  .contact { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 3.5rem; padding: 1.75rem 0; border-top: 1px solid #2c3134; border-bottom: 1px solid #2c3134; }
+  .contact > * { display: inline-flex; gap: .5rem; align-items: center; color: #d6d0c6; }
+  .bottom { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding-top: 1.5rem; color: #a9a49c; font-size: .85rem; }
+  .bottom p { margin: 0; max-width: 80ch; }
+  .bottom a { color: #d6d0c6; text-decoration: underline; text-decoration-color: #555; }
+</style>

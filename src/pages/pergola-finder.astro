@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SERVICES, servicePath } from '../data/services';
+import { breadcrumbList } from '../data/schema';
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pergola finder', path: '/pergola-finder/' }];
+const Q = [
+  { name: 'space', legend: 'Where will it go?', opts: [['garden', 'Garden'], ['house', 'Terrace against the house'], ['roof', 'Rooftop'], ['pool', 'Beside the pool'], ['car', 'Driveway / car parking'], ['venue', 'Restaurant, café or hotel']] },
+  { name: 'when', legend: 'When do you most want to use it?', opts: [['evenings', 'Evenings and the cooler months'], ['allyear', 'All year, including summer afternoons'], ['sometimes', 'Now and then, mostly for shade']] },
+  { name: 'rain', legend: 'Do you need rain cover?', opts: [['yes', 'Yes'], ['no', 'Not important']] },
+  { name: 'light', legend: 'Must the rooms behind it keep their daylight?', opts: [['yes', 'Yes, it sits in front of windows'], ['no', 'No']] },
+  { name: 'control', legend: 'How hands-on do you want to be?', opts: [['fixed', 'No moving parts, please'], ['manual', 'Happy to adjust it myself'], ['auto', 'I want it to adjust automatically']] },
+];
+const pages = Object.fromEntries(SERVICES.map((s) => [s.slug, { href: servicePath(s), label: s.navLabel, d: s.highlights[0].d }]));
+---
+<Base title="Pergola Finder | Which Pergola Suits Your Space?" description="Answer five quick questions about your outdoor space in Dubai and get a suggested pergola or glass room type to start from, with links to learn more." path="/pergola-finder/" schema={[breadcrumbList(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Pergola finder" title="Which pergola suits your space?" lede="Five quick questions. You will get a suggested starting point and what to read next. It is a guide, not a quotation; we confirm everything on a site visit." />
+  <section class="section">
+    <div class="wrap split">
+      <form class="finder" data-finder>
+        {Q.map((q, i) => (
+          <fieldset>
+            <legend><span class="qn">{String(i + 1).padStart(2, '0')}</span>{q.legend}</legend>
+            <div class="opts">
+              {q.opts.map(([v, l]) => (
+                <label class="opt"><input type="radio" name={q.name} value={v} required /><span>{l}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <button class="btn" type="submit">Show my suggestion <Icon name="arrow" /></button>
+      </form>
+      <div class="result-wrap">
+        <div class="sticky result" data-result aria-live="polite">
+          <p class="eyebrow">Your suggestion</p>
+          <p class="muted" data-empty>Answer the questions to see a suggestion here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script is:inline type="application/json" id="finder-pages" set:html={JSON.stringify(pages)} />
+</Base>
+
+<script>
+  import { track } from '../scripts/site';
+  const pages = JSON.parse(document.getElementById('finder-pages')!.textContent!);
+  const form = document.querySelector<HTMLFormElement>('[data-finder]')!;
+  const out = document.querySelector<HTMLElement>('[data-result]')!;
+
+  function suggest(a: Record<string, string>) {
+    const why: string[] = [];
+    let main = 'aluminium-pergolas';
+    const also: string[] = [];
+    if (a.space === 'car') { main = 'car-parking-pergolas'; also.push('fixed-roof-pergolas'); why.push('A solid aluminium roof gives full shade and rain cover over cars with no moving parts.'); }
+    else if (a.when === 'allyear') { main = 'glass-rooms'; also.push('sliding-glass-enclosures'); why.push('To use the space on summer afternoons you need walls and cooling, which means a glass room.'); }
+    else if (a.light === 'yes' && a.rain === 'yes') { main = 'glass-roof-pergolas'; also.push('louvered-pergolas'); why.push('A solar-control glass roof keeps rain off while the rooms behind keep their daylight.'); }
+    else if (a.control === 'auto') { main = 'motorized-pergolas'; also.push('louvered-pergolas'); why.push('A motorized louvered roof with sensors can react to rain and wind on its own.'); }
+    else if (a.control === 'manual' || (a.when === 'evenings' && a.rain === 'yes')) { main = 'louvered-pergolas'; also.push('motorized-pergolas'); why.push('Adjustable louvres give shade, airflow or rain cover as you need them.'); }
+    else if (a.rain === 'yes') { main = 'fixed-roof-pergolas'; why.push('A fixed solid roof gives full shade and rain cover with very little upkeep.'); }
+    else { main = 'fixed-roof-pergolas'; why.push('A slatted aluminium roof gives filtered shade with no moving parts and very low upkeep.'); }
+
+    const app = { garden: 'garden-pergolas', house: 'villa-pergolas', roof: 'rooftop-terrace-pergolas', pool: 'poolside-pergolas', venue: 'restaurant-hotel-pergolas', car: 'villa-pergolas' }[a.space];
+    if (a.space === 'roof') why.push('On a rooftop, fixings and wind at height need extra care.');
+    if (a.space === 'venue') why.push('For hospitality terraces, plan side glass and lighting with the roof.');
+    if (app && app !== main) also.push(app);
+    return { main, also: [...new Set(also)].filter((x) => x !== main).slice(0, 3), why };
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const a = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const r = suggest(a);
+    const m = pages[r.main];
+    out.innerHTML = `
+      <p class="eyebrow">Your suggestion</p>
+      <h2 class="r-title">${m.label}</h2>
+      <p>${r.why.join(' ')}</p>
+      <a class="btn" href="${m.href}">Read about ${m.label.toLowerCase()}</a>
+      ${r.also.length ? `<p class="r-also">Also worth a look:</p><ul class="r-list">${r.also.map((k) => `<li><a class="arrow-link" href="${pages[k].href}">${pages[k].label} <span>→</span></a></li>`).join('')}</ul>` : ''}
+      <p class="muted r-note">Every space is different. <a class="link" href="/quote/">Send us photos</a> and we will confirm on a free site visit.</p>`;
+    track('finder_complete', { suggestion: r.main });
+    if (window.innerWidth < 900) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+<style>
+  .finder { display: grid; gap: 2rem; }
+  fieldset { border: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; margin: 0; }
+  legend { font-family: var(--font-display); font-size: var(--step-1); padding: 0; margin-bottom: 1rem; display: flex; gap: .8rem; align-items: baseline; }
+  .qn { font-family: var(--font-body); font-size: .8rem; color: var(--accent); font-weight: 700; }
+  .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .opt { position: relative; }
+  .opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .opt span { display: inline-block; padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 999px; font-size: .92rem; font-weight: 550; background: var(--paper); transition: all .2s; }
+  .opt input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt:hover span { border-color: var(--ink); }
+  .result { background: var(--stone); padding: 2rem; }
+  .result :global(.r-title) { font-size: var(--step-3); }
+  .result :global(.r-also) { margin-top: 1.5rem; font-weight: 650; }
+  .result :global(.r-list) { list-style: none; padding: 0; display: grid; gap: .5rem; }
+  .result :global(.r-note) { margin-top: 1.5rem; font-size: .9rem; }
+</style>

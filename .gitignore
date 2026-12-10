@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+/reports/lighthouse/*.html
+/tmp/
+# server-side secrets: never commit
+deploy/enquiry-config.php

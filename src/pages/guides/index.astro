@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { breadcrumbList } from '../../data/schema';
+const guides = (await getCollection('guides', (g) => !g.data.draft)).sort((a, b) => +b.data.published - +a.data.published);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides/' }];
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Pergola Guides for Dubai Homes | Dubai Pergola" description="Practical guides to planning, choosing and living with a pergola or glass room in Dubai: comfort in summer, colours, lighting and planning checklists." path="/guides/" schema={[breadcrumbList(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Guides" title="Guides for planning your outdoor space" lede="Straight answers to the questions we hear on site visits, written for Dubai conditions." />
+  <section class="section">
+    <div class="wrap list">
+      {guides.map((g, i) => (
+        <a class="g" href={`/guides/${g.id}/`} data-reveal>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="meta">{g.data.topic} · {g.data.readingMinutes} min read</span>
+          <h2>{g.data.title}</h2>
+          <p class="muted">{g.data.description}</p>
+          <time datetime={g.data.published.toISOString()} class="muted">{fmt(g.data.published)}</time>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .list { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .g { display: grid; gap: .3rem 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  @media (min-width: 900px) { .g { grid-template-columns: 4rem 1fr 1fr; } .g h2 { grid-column: 2; grid-row: 1 / span 2; } .g p { grid-column: 3; grid-row: 1 / span 2; } .meta { grid-column: 2; } .g time { grid-column: 3; } }
+  .n { color: var(--muted); font-size: .85rem; }
+  .meta { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .g h2 { font-size: var(--step-2); margin: 0; transition: color .3s; }
+  .g:hover h2 { color: var(--accent); }
+  .g p { margin: 0; }
+  time { font-size: .85rem; }
+</style>

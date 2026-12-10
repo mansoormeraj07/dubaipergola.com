@@ -1,0 +1,18 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { crumbs: { name: string; path: string }[]; eyebrow?: string; title: string; lede?: string; narrow?: boolean }
+const { crumbs, eyebrow, title, lede, narrow = false } = Astro.props;
+---
+<section class="ph">
+  <div class:list={[narrow ? 'wrap--narrow' : 'wrap']}>
+    <Breadcrumbs items={crumbs} />
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(2rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+  h1 { font-size: var(--step-4); max-width: 18ch; }
+</style>

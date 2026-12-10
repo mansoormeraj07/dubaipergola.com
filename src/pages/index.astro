@@ -1,0 +1,321 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import Illustration from '../components/Illustration.astro';
+import Icon from '../components/Icon.astro';
+import FaqList from '../components/FaqList.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE, waHref, telHref, mailHref } from '../config/site';
+import { byCategory, servicePath, bySlug } from '../data/services';
+import { GENERAL_FAQS } from '../data/faqs';
+import { PROCESS, ROOF_COMPARE, RAL } from '../data/process';
+import { localBusiness, faqSchema } from '../data/schema';
+
+const systems = byCategory('pergolas');
+const apps = byCategory('applications');
+const glassRooms = bySlug('glass-rooms')!;
+---
+<Base
+  title="Pergola Dubai | Aluminium, Louvered & Glass Pergolas"
+  description="Made-to-measure aluminium, louvered, motorized and glass-roof pergolas and glass rooms for Dubai villas, rooftops and restaurants. Free site visit and itemised quote."
+  path="/"
+  schema={[localBusiness(), faqSchema(GENERAL_FAQS)]}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Pergolas &amp; glass rooms · Dubai</p>
+        <h1>Pergolas in Dubai, <em class="serif">designed for the way you live outdoors.</em></h1>
+        <p class="lede">Aluminium pergolas, louvered roofs and glass rooms, drawn for your space, made in our Al Quoz workshop and installed by our own crew.</p>
+        <div class="btn-row">
+          <a class="btn" href="/quote/">Request a free quote <Icon name="arrow" /></a>
+          <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp us</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Free site visit</li><li>Itemised quotations</li><li>Any RAL colour</li><li>Own workshop &amp; crew</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div id="hero-visual">
+          <Visual photo="hero-louvered" eager interactive title="Drawing of a louvered aluminium pergola with LED lighting over a terrace lounge" illustration={{ roof: 'louvres', sides: 'half', scene: 'terrace', lights: true }} sizes="(min-width: 900px) 55vw, 100vw" />
+        </div>
+        <button class="louvre-toggle" aria-pressed="false" aria-controls="hero-visual" data-louvre-toggle>
+          <span class="dot" aria-hidden="true"></span><span data-label>Open the roof</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEMS -->
+  <section class="section" aria-labelledby="systems-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Pergola systems</p>
+        <h2 id="systems-h">Six ways to cover a space.<br /><span class="muted serif">One frame family.</span></h2>
+        <p class="lede">Every system is built on powder-coated aluminium and made to measure. The difference is the roof, and what you want it to do.</p>
+      </div>
+      <ol class="systems">
+        {systems.map((s, i) => (
+          <li data-reveal>
+            <a href={servicePath(s)} class="sys">
+              <span class="sys-n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="sys-t">{s.navLabel}</span>
+              <span class="sys-d">{s.highlights[0].d}</span>
+              <span class="sys-art" aria-hidden="true"><Illustration {...s.illustration} title={s.navLabel} /></span>
+              <span class="sys-go" aria-hidden="true"><Icon name="arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="finder-note" data-reveal>Not sure where to start? <a class="link" href="/pergola-finder/">Try the five-question pergola finder</a>.</p>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="section section--stone" aria-labelledby="compare-h">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Choosing a roof</p>
+        <h2 id="compare-h">What each roof actually does</h2>
+        <p class="muted">A quick, honest comparison. Relative cost is for the same covered area and depends on size, finishes and extras.</p>
+      </div>
+      <div class="table-scroll" data-reveal>
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th>{ROOF_COMPARE.cols.map((c, i) => <th scope="col"><a href={ROOF_COMPARE.links[i]}>{c}</a></th>)}</tr></thead>
+          <tbody>{ROOF_COMPARE.rows.map((r) => <tr><th scope="row">{r.k}</th>{r.v.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLASS ROOMS -->
+  <section class="section" aria-labelledby="glass-h">
+    <div class="wrap split split--rev glass">
+      <div data-reveal>
+        <Visual illustration={glassRooms.illustration} title="Drawing of an aluminium glass room with sliding glass walls in a garden" />
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">Glass &amp; aluminium</p>
+        <h2 id="glass-h">A glass room: the terrace you can use in August</h2>
+        <p>{glassRooms.lede}</p>
+        <ul class="ticks">{glassRooms.highlights.map((h) => <li><strong>{h.t}.</strong> {h.d}</li>)}</ul>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href="/glass-aluminium/glass-rooms/">Glass rooms <Icon name="arrow" /></a>
+          <a class="arrow-link" href="/glass-aluminium/sliding-glass-enclosures/">Sliding glass enclosures <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section class="section section--tight apps-sec" aria-labelledby="apps-h">
+    <div class="wrap head-row" data-reveal>
+      <div>
+        <p class="eyebrow">Where we build</p>
+        <h2 id="apps-h">Every space has its own rules</h2>
+      </div>
+      <a class="arrow-link" href="/applications/">All applications <span>→</span></a>
+    </div>
+    <div class="apps" tabindex="0" aria-label="Applications, scroll horizontally">
+      {apps.map((a) => (
+        <a class="app" href={servicePath(a)}>
+          <div class="app-art"><Illustration {...a.illustration} title={a.navLabel} /></div>
+          <h3>{a.navLabel}</h3>
+          <p class="muted">{a.highlights[0].d}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section section--night" aria-labelledby="why-h">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Why clients choose us</p>
+        <h2 id="why-h">One team from the first drawing to the last screw.</h2>
+      </div>
+      <div class="why">
+        <div data-reveal><h3>Drawn before it is built</h3><p class="muted">We measure on site and draw your pergola to scale, so you see the layout, the post positions and the finishes before anything is cut.</p></div>
+        <div data-reveal><h3>Our own workshop and crew</h3><p class="muted">Fabrication happens in our Al Quoz workshop and installation is done by our own team, not passed to subcontractors.</p></div>
+        <div data-reveal><h3>Detailed for Dubai</h3><p class="muted">Gutters that drain through the posts, fixings sized for wind, finishes chosen for sun, sand and coastal humidity.</p></div>
+        <div data-reveal><h3>Straight quotations</h3><p class="muted">Itemised quotes after a site visit, with no claims we cannot stand behind. And we are here afterwards for service and repairs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div><p class="eyebrow">How it works</p><h2 id="process-h">From WhatsApp to handover</h2></div>
+        <a class="arrow-link" href="/process/">Our process in detail <span>→</span></a>
+      </div>
+      <ol class="process">
+        {PROCESS.map((p) => <li data-reveal><span class="pn">{p.n}</span><h3>{p.t}</h3><p class="muted">{p.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="section section--stone" aria-labelledby="mat-h">
+    <div class="wrap split split--even">
+      <div data-reveal>
+        <p class="eyebrow">Materials &amp; customisation</p>
+        <h2 id="mat-h">Aluminium, finished in your colour</h2>
+        <p>Frames are powder-coated aluminium, so they do not rust, rot or need repainting. Choose any RAL colour to match your window frames or facade, then add the details: integrated LED lighting, hidden gutters, side screens, sliding glass and motor control.</p>
+        <div class="swatches" role="group" aria-label="Preview frame colour">
+          {RAL.map((c, i) => (
+            <button class="sw" style={`--c:${c.hex}`} aria-pressed={i === 0 ? 'true' : 'false'} data-swatch={c.hex}>
+              <span class="chip" aria-hidden="true"></span><span>{c.code}<small>{c.name}</small></span>
+            </button>
+          ))}
+        </div>
+        <p class="tiny muted">On-screen colours are approximate. We show physical samples before you decide.</p>
+      </div>
+      <div data-reveal id="ral-preview" class="ral-preview">
+        <Illustration roof="louvres" sides="open" scene="villa" lights title="Drawing of a villa pergola previewing the selected frame colour" />
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section section--tight" aria-labelledby="areas-h">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Service areas</p>
+        <h2 id="areas-h">Across Dubai’s villa communities</h2>
+        <p class="muted">Based in Al Quoz, we work throughout Dubai. For other emirates, send us details on WhatsApp.</p>
+      </div>
+      <ul class="areas" data-reveal>{SITE.serviceAreas.map((a) => <li>{a}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--stone" aria-labelledby="faq-h">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-h">What people ask before they start</h2>
+        <a class="arrow-link" href="/faq/">All FAQs <span>→</span></a>
+      </div>
+      <div data-reveal><FaqList faqs={GENERAL_FAQS.slice(0, 6)} /></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Start a project</p>
+        <h2 id="contact-h">Tell us about your space</h2>
+        <p class="muted">We reply during working hours, {SITE.hours.label}.</p>
+        <ul class="contact-list">
+          <li><a href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp {SITE.phoneDisplay}</a></li>
+          <li><a href={telHref} data-track="call_click"><Icon name="phone" /> Call {SITE.phoneDisplay}</a></li>
+          <li><a href={mailHref()} data-track="email_click"><Icon name="mail" /> {SITE.email}</a></li>
+          <li><span><Icon name="pin" /> {SITE.address.street}, {SITE.address.locality}</span></li>
+        </ul>
+      </div>
+      <div data-reveal><EnquiryForm compact id="home-enquiry" /></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-swatch]').forEach((b, _, all) => b.addEventListener('click', () => {
+    all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('ral-preview')?.style.setProperty('--il-frame', b.dataset.swatch!);
+    document.getElementById('ral-preview')?.style.setProperty('--il-blade', b.dataset.swatch!);
+  }));
+</script>
+
+<style>
+  .hero { padding: clamp(2rem, 5vw, 5rem) 0 clamp(3rem, 6vw, 6rem); overflow: hidden; }
+  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; } }
+  .hero h1 { font-size: var(--step-5); max-width: 13ch; animation: rise 1s var(--ease) both; }
+  .hero h1 em { display: block; color: var(--accent); font-size: .78em; margin-top: .1em; }
+  .hero .lede { animation: rise 1s .1s var(--ease) both; }
+  .hero .btn-row { margin-top: 2rem; animation: rise 1s .2s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @media (prefers-reduced-motion: reduce) { .hero h1, .hero .lede, .hero .btn-row { animation: none; } }
+  .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 2.25rem 0 0; font-size: .88rem; font-weight: 600; color: var(--ink-2); }
+  .hero-facts li { display: inline-flex; align-items: center; gap: .5rem; }
+  .hero-facts li::before { content: ''; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+  .hero-art { position: relative; }
+  .hero-art :global(.visual--drawing) { background: linear-gradient(180deg, var(--stone), var(--sand)); border-radius: 2px; }
+  .louvre-toggle { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; gap: .6rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1rem; font: 650 .85rem var(--font-body); cursor: pointer; color: var(--ink); }
+  .louvre-toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .3s; }
+  .louvre-toggle[aria-pressed='true'] .dot { background: var(--accent); }
+
+  .head { max-width: 760px; margin-bottom: clamp(2rem, 5vw, 4rem); }
+  .head-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .head-row h2 { margin: 0; }
+
+  .systems { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .sys { display: grid; grid-template-columns: 3rem 1fr auto; gap: .25rem 1.5rem; align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; }
+  .sys-n { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .sys-t { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; transition: transform .5s var(--ease), color .3s; }
+  .sys-d { grid-column: 2; color: var(--muted); font-size: .95rem; }
+  .sys-go { grid-column: 3; grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s, color .3s, transform .4s var(--ease); }
+  .sys-art { display: none; }
+  .sys:hover .sys-t { transform: translateX(8px); color: var(--accent); }
+  .sys:hover .sys-go { background: var(--ink); color: #fff; transform: rotate(-45deg); }
+  @media (min-width: 1000px) {
+    .sys { grid-template-columns: 4rem 1.1fr 1fr 220px 56px; padding: 1.25rem 0; }
+    .sys-d { grid-column: 3; }
+    .sys-go { grid-column: 5; grid-row: 1; }
+    .sys-art { display: block; grid-column: 4; opacity: .25; filter: grayscale(1); transition: opacity .4s, filter .4s; }
+    .sys:hover .sys-art { opacity: 1; filter: none; }
+  }
+  .finder-note { margin-top: 2rem; }
+
+  .compare { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 620px; }
+  .compare th, .compare td { padding: .9rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .compare thead th { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; }
+  .compare thead a { text-decoration: none; }
+  .compare thead a:hover { color: var(--accent); }
+  .compare tbody th { font-weight: 650; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  .ticks { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: .8rem; }
+  .ticks li { padding-left: 1.6rem; position: relative; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: .65em; width: 12px; height: 1.5px; background: var(--accent); }
+
+  .apps-sec { overflow: hidden; }
+  .apps { --pad: max(var(--space), calc((100vw - var(--wrap)) / 2)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 340px); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 0 var(--pad) 1.5rem; scrollbar-width: thin; }
+  .app { scroll-snap-align: start; text-decoration: none; display: block; }
+  .app-art { background: var(--stone); padding: 1.5rem 1rem; margin-bottom: 1rem; transition: background .4s; }
+  .app:hover .app-art { background: var(--sand); }
+  .app h3 { margin-bottom: .3rem; }
+  .app:hover h3 { color: var(--accent); }
+
+  .why { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .why { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .why { grid-template-columns: repeat(4, 1fr); } }
+  .why > div { border-top: 1px solid #343a3d; padding-top: 1.5rem; }
+  .why h3 { color: #f1ece4; }
+
+  .process { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; grid-template-columns: 1fr; counter-reset: p; }
+  @media (min-width: 700px) { .process { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .process { grid-template-columns: repeat(3, 1fr); gap: 3rem 4rem; } }
+  .process li { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+  .pn { display: block; font-family: var(--font-display); font-size: 2.6rem; color: var(--accent); line-height: 1; margin-bottom: 1rem; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: 2rem 0 .75rem; }
+  .sw { display: flex; gap: .7rem; align-items: center; text-align: left; padding: .6rem; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font: 600 .85rem var(--font-body); color: var(--ink); border-radius: var(--radius); }
+  .sw small { display: block; font-weight: 450; color: var(--muted); }
+  .sw[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .chip { width: 28px; height: 28px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .15); flex: none; }
+  .tiny { font-size: .8rem; }
+  .ral-preview { background: var(--paper); padding: clamp(1rem, 3vw, 2.5rem); }
+  .ral-preview :global(.il-beam polygon), .ral-preview :global(.il-post rect) { transition: fill .5s, stroke .5s; }
+
+  .areas { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 2rem; }
+  @media (min-width: 700px) { .areas { columns: 3; } }
+  .areas li { padding: .6rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+
+  .contact-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; }
+  .contact-list a, .contact-list span { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none; font-weight: 600; }
+  .contact-list a:hover { color: var(--accent); }
+</style>

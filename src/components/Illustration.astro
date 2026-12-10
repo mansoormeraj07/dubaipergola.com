@@ -1,0 +1,229 @@
+---
+/**
+ * Original architectural line drawing of a pergola, generated from props.
+ * Used wherever a verified project photo is not available, so we never present
+ * stock imagery as the company's own work.
+ */
+import type { IllustrationProps } from './illustration-types';
+
+interface Props extends IllustrationProps {
+  title: string;
+  interactive?: boolean; // hero: louvres can be opened/closed by script
+  class?: string;
+}
+const { roof, sides = 'open', scene = 'terrace', lights = false, motor = false, title, interactive = false, class: cls = '' } = Astro.props;
+
+type P = [number, number];
+const FL: P = [120, 170], FR: P = [520, 170], BL: P = [230, 110], BR: P = [630, 110];
+const G = 380; // ground at front posts
+const GB = 320; // ground at back posts
+const lerp = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const pts = (...p: P[]) => p.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ');
+
+// roof elements
+const louvres = Array.from({ length: 11 }, (_, i) => {
+  const t0 = (i + 0.15) / 11, t1 = (i + 0.85) / 11;
+  return pts(lerp(FL, BL, t0), lerp(FR, BR, t0), lerp(FR, BR, t1), lerp(FL, BL, t1));
+});
+const slats = Array.from({ length: 15 }, (_, i) => {
+  const t = (i + 0.5) / 15;
+  const a = lerp(FL, FR, t), b = lerp(BL, BR, t);
+  return { a, b };
+});
+const glassBars = [0.25, 0.5, 0.75].map((t) => ({ a: lerp(FL, FR, t), b: lerp(BL, BR, t) }));
+const id = `il-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg
+  class:list={['illus', cls, { 'illus--interactive': interactive }]}
+  viewBox="0 0 760 440"
+  role="img"
+  aria-labelledby={`${id}-t`}
+  data-roof={roof}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id={`${id}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${id}-glass`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--il-glass, #cfe0e3)" stop-opacity=".55" />
+      <stop offset="1" stop-color="var(--il-glass, #cfe0e3)" stop-opacity=".15" />
+    </linearGradient>
+    <radialGradient id={`${id}-glow`}>
+      <stop offset="0" stop-color="#f3c77b" stop-opacity=".9" />
+      <stop offset="1" stop-color="#f3c77b" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- ===== background scene ===== -->
+  {scene === 'rooftop' && (
+    <g class="il-faint">
+      <path d="M0 250h40v-60h22v60h18v-110h26v110h20v-80h30v80h24V160h16v100M600 260h24v-90h18v90h22v-130l10-30 10 30v130h26v-70h30v70h40" fill="none" />
+    </g>
+  )}
+  {scene === 'villa' && (
+    <g class="il-line">
+      <path d="M20 400V60h150v340" fill="var(--il-wall, #efe8dd)" />
+      <path d="M50 210h70v170H50zM85 210v170" fill="none" />
+      <path d="M50 100h70v60H50z" fill="none" />
+    </g>
+  )}
+
+  <!-- ground / floor -->
+  <g class="il-line">
+    {scene === 'rooftop' ? (
+      <path d="M0 400h760M0 386h760M10 386v14M750 386v14" />
+    ) : (
+      <path d="M0 400h760" />
+    )}
+    {(scene === 'terrace' || scene === 'restaurant' || scene === 'rooftop') && (
+      <g class="il-faint">
+        {Array.from({ length: 9 }, (_, i) => <path d={`M${60 + i * 75} 400l${90} -70`} />)}
+        <path d="M150 330h560" />
+      </g>
+    )}
+  </g>
+
+  {scene === 'pool' && (
+    <g class="il-line">
+      <path d="M560 400l70-50h130v50z" fill="var(--il-water, #cfe3e6)" />
+      <path class="il-faint" d="M610 385c10-5 20 5 30 0s20 5 30 0 20 5 30 0M640 368c10-5 20 5 30 0s20 5 30 0" fill="none" />
+    </g>
+  )}
+
+  <!-- back posts -->
+  <g class="il-frame">
+    <path d={`M${BL[0]} ${BL[1]}V${GB}M${BR[0]} ${BR[1]}V${GB}`} />
+  </g>
+
+  <!-- side glazing (right) -->
+  {(sides === 'glass' || sides === 'half') && (
+    <g class="il-glass">
+      <polygon points={pts(FR, BR, [BR[0], GB], [FR[0], G])} fill={`url(#${id}-glass)`} />
+      <path class="il-faint" d={`M${FR[0] + 37} ${FR[1] - 20}V${G - 20}M${FR[0] + 73} ${FR[1] - 40}V${G - 40}`} />
+      <path class="il-sheen" d={`M${FR[0] + 12} ${G - 60}l60 -110M${FR[0] + 50} ${G - 90}l40 -75`} />
+    </g>
+  )}
+
+  <!-- furniture -->
+  {(scene === 'terrace' || scene === 'rooftop' || scene === 'villa') && (
+    <g class="il-line il-fill">
+      <path d="M230 360h170v-26h-170zM230 334v-22h170v22M222 360v-38h8M408 360v-38h-8" />
+      <path d="M300 300h40l10 -10h-60z" />
+      <path d="M440 372h60M450 372l10-30h20l10 30" />
+    </g>
+  )}
+  {scene === 'garden' && (
+    <g class="il-line il-fill">
+      <circle cx="300" cy="335" r="26" /><path d="M300 361v20M270 381h60" />
+      <path d="M380 380v-40h50v40M370 340h70" />
+      <g class="il-plant"><circle cx="680" cy="330" r="38" /><circle cx="710" cy="350" r="26" /><path d="M684 368v32" /></g>
+      <g class="il-plant"><circle cx="40" cy="360" r="24" /><circle cx="70" cy="372" r="18" /></g>
+    </g>
+  )}
+  {scene === 'pool' && (
+    <g class="il-line il-fill">
+      <path d="M200 372l40-28h130l-30 28zM210 372v14M330 372v14M240 344l-10-30" />
+      <circle cx="420" cy="330" r="22" /><path d="M420 352v28" />
+    </g>
+  )}
+  {scene === 'restaurant' && (
+    <g class="il-line il-fill">
+      {[200, 330, 460].map((x) => (
+        <g>
+          <ellipse cx={x} cy={350} rx="34" ry="8" /><path d={`M${x} 358v28M${x - 14} 386h28`} />
+          <path d={`M${x - 52} 386v-34h12v-18M${x + 52} 386v-34h-12v-18`} />
+        </g>
+      ))}
+    </g>
+  )}
+  {scene === 'carport' && (
+    <g class="il-line il-fill">
+      <path d="M190 370c0-20 10-28 30-30l40-36h140l50 36c30 2 44 10 44 30v14H190z" />
+      <path class="il-faint" d="M270 340l26-26h50v26zM356 314h40l32 26h-72z" fill="none" />
+      <circle cx="245" cy="384" r="18" /><circle cx="420" cy="384" r="18" />
+    </g>
+  )}
+
+  <!-- ===== roof ===== -->
+  <g class="il-roof">
+    {roof === 'solid' && (
+      <g class="il-frame">
+        <polygon points={pts(FL, FR, BR, BL)} fill="var(--il-roof, #d9d0c3)" />
+        {[0.2, 0.4, 0.6, 0.8].map((t) => { const a = lerp(FL, FR, t), b = lerp(BL, BR, t); return <path class="il-faint" d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} />; })}
+      </g>
+    )}
+    {roof === 'glass' && (
+      <g class="il-frame">
+        <polygon points={pts(FL, FR, BR, BL)} fill={`url(#${id}-glass)`} />
+        {glassBars.map(({ a, b }) => <path d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} />)}
+        <path class="il-sheen" d="M190 160l70-40M330 160l90-52M450 160l40-24" />
+      </g>
+    )}
+    {roof === 'slats' && (
+      <g class="il-frame">
+        {slats.map(({ a, b }) => <path d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} />)}
+      </g>
+    )}
+    {roof === 'louvres' && (
+      <g class="il-louvres" data-louvres>
+        {louvres.map((p) => <polygon class="il-blade" points={p} />)}
+      </g>
+    )}
+    <!-- perimeter beams -->
+    <g class="il-frame il-beam">
+      <polygon points={pts(FL, FR, [FR[0], FR[1] + 16], [FL[0], FL[1] + 16])} />
+      <polygon points={pts(FR, BR, [BR[0], BR[1] + 16], [FR[0], FR[1] + 16])} />
+      <path d={`M${FL[0]} ${FL[1]}L${BL[0]} ${BL[1]}L${BR[0]} ${BR[1]}`} />
+    </g>
+  </g>
+
+  <!-- front posts -->
+  <g class="il-frame il-post">
+    <rect x={FL[0] - 6} y={FL[1] + 16} width="12" height={G - FL[1] - 16} />
+    <rect x={FR[0] - 6} y={FR[1] + 16} width="12" height={G - FR[1] - 16} />
+  </g>
+
+  <!-- front glazing -->
+  {sides === 'glass' && (
+    <g class="il-glass">
+      <rect x={FL[0] + 6} y={FL[1] + 16} width={FR[0] - FL[0] - 12} height={G - FL[1] - 16} fill={`url(#${id}-glass)`} />
+      {[0.25, 0.5, 0.75].map((t) => <path class="il-faint" d={`M${FL[0] + (FR[0] - FL[0]) * t} ${FL[1] + 16}V${G}`} />)}
+      <path class="il-sheen" d="M160 360l60-110M180 370l40-75M360 360l60-110" />
+    </g>
+  )}
+
+  {lights && (
+    <g class="il-lights">
+      {Array.from({ length: 7 }, (_, i) => { const x = FL[0] + 30 + i * 57; return <g><circle cx={x} cy={FL[1] + 26} r="16" fill={`url(#${id}-glow)`} /><circle cx={x} cy={FL[1] + 22} r="2.6" class="il-bulb" /></g>; })}
+    </g>
+  )}
+  {motor && (
+    <g class="il-line">
+      <rect x={FR[0] - 40} y={FR[1] + 2} width="22" height="10" rx="2" class="il-accent" />
+      <path class="il-faint" d={`M${FR[0] - 29} ${FR[1] - 6}c-6-6-6-14 0-20M${FR[0] - 29} ${FR[1] - 6}c6-6 6-14 0-20`} fill="none" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .illus { width: 100%; height: auto; display: block; color: var(--ink); overflow: visible; }
+  .illus :global(path), .illus :global(polygon), .illus :global(rect), .illus :global(circle), .illus :global(ellipse) {
+    vector-effect: non-scaling-stroke;
+  }
+  .illus .il-line { stroke: currentColor; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .illus .il-fill :global(*) { fill: var(--il-object, #f6f2ec); }
+  .illus .il-plant :global(*) { fill: var(--il-plant, #c9cdb8); }
+  .illus .il-faint { stroke: currentColor; stroke-opacity: .35; stroke-width: 1; fill: none; }
+  .illus .il-frame { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+  .illus .il-beam polygon, .illus .il-post rect { fill: var(--il-frame, #2b2e30); stroke: var(--il-frame, #2b2e30); }
+  .illus .il-glass { stroke: currentColor; stroke-width: 1; }
+  .illus .il-sheen { stroke: #fff; stroke-width: 2.2; stroke-opacity: .8; fill: none; stroke-linecap: round; }
+  .illus .il-blade {
+    fill: var(--il-blade, #3a3e41); stroke: var(--il-blade, #3a3e41); stroke-width: .6;
+    transform-box: fill-box; transform-origin: center;
+    transition: transform .9s cubic-bezier(.65, 0, .35, 1);
+  }
+  .illus[data-open='true'] .il-blade { transform: scaleY(.18); }
+  .illus .il-bulb { fill: #f3c77b; }
+  .illus .il-accent { fill: var(--accent); stroke: none; }
+  @media (prefers-reduced-motion: reduce) { .illus .il-blade { transition: none; } }
+</style>
