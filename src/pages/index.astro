@@ -22,14 +22,14 @@ const glassRooms = bySlug('glass-rooms')!;
   schema={[localBusiness(), faqSchema(GENERAL_FAQS)]}
 >
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero section--night">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Pergolas &amp; glass rooms · Dubai</p>
         <h1>Pergolas in Dubai, <em class="serif">designed for the way you live outdoors.</em></h1>
         <p class="lede">Aluminium pergolas, louvered roofs and glass rooms, drawn for your space, made in our Al Quoz workshop and installed by our own crew.</p>
         <div class="btn-row">
-          <a class="btn" href="/quote/">Request a free quote <Icon name="arrow" /></a>
+          <a class="btn btn--gold" href="/quote/">Request a free quote <Icon name="arrow" /></a>
           <a class="btn btn--wa" href={waHref()} target="_blank" rel="noopener" data-track="whatsapp_click"><Icon name="whatsapp" /> WhatsApp us</a>
         </div>
         <ul class="hero-facts">
@@ -38,7 +38,7 @@ const glassRooms = bySlug('glass-rooms')!;
       </div>
       <div class="hero-art">
         <div id="hero-visual">
-          <Visual photo="hero-louvered" eager interactive title="Drawing of a louvered aluminium pergola with LED lighting over a terrace lounge" illustration={{ roof: 'louvres', sides: 'half', scene: 'terrace', lights: true }} sizes="(min-width: 900px) 55vw, 100vw" />
+          <Visual photo="hero-louvered" eager interactive title="Drawing of a louvered aluminium pergola with LED lighting on a Dubai rooftop terrace at dusk" illustration={{ roof: 'louvres', sides: 'half', scene: 'rooftop', lights: true }} sizes="(min-width: 900px) 55vw, 100vw" />
         </div>
         <button class="louvre-toggle" aria-pressed="false" aria-controls="hero-visual" data-louvre-toggle>
           <span class="dot" aria-hidden="true"></span><span data-label>Open the roof</span>
@@ -246,23 +246,32 @@ const glassRooms = bySlug('glass-rooms')!;
 </script>
 
 <style>
-  .hero { padding: clamp(2rem, 5vw, 5rem) 0 clamp(3rem, 6vw, 6rem); overflow: hidden; }
+  .hero { padding: clamp(2.5rem, 6vw, 6rem) 0 clamp(3rem, 7vw, 7rem); overflow: hidden; }
+  .hero h1 { color: #fff; }
+  .hero .lede { color: #d5dde1; }
+  .hero .eyebrow { color: var(--accent-2); }
   .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 960px) { .hero-grid { grid-template-columns: 1fr 1.15fr; } }
   .hero h1 { font-size: var(--step-5); max-width: 13ch; animation: rise 1s var(--ease) both; }
-  .hero h1 em { display: block; color: var(--accent); font-size: .78em; margin-top: .1em; }
+  .hero h1 em { display: block; color: var(--accent-2); font-size: .78em; margin-top: .1em; }
   .hero .lede { animation: rise 1s .1s var(--ease) both; }
   .hero .btn-row { margin-top: 2rem; animation: rise 1s .2s var(--ease) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
   @media (prefers-reduced-motion: reduce) { .hero h1, .hero .lede, .hero .btn-row { animation: none; } }
-  .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 2.25rem 0 0; font-size: .88rem; font-weight: 600; color: var(--ink-2); }
+  .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 2.25rem 0 0; font-size: .88rem; font-weight: 600; color: #e6ecef; }
   .hero-facts li { display: inline-flex; align-items: center; gap: .5rem; }
-  .hero-facts li::before { content: ''; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+  .hero-facts li::before { content: ''; width: 6px; height: 6px; background: var(--accent-2); transform: rotate(45deg); }
   .hero-art { position: relative; }
-  .hero-art :global(.visual--drawing) { background: linear-gradient(180deg, var(--stone), var(--sand)); border-radius: 2px; }
-  .louvre-toggle { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; gap: .6rem; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: .6rem 1rem; font: 650 .85rem var(--font-body); cursor: pointer; color: var(--ink); }
+  .hero-art :global(.visual--drawing) {
+    background: linear-gradient(180deg, #0a2230 0%, #123a4c 38%, #5b4a4a 66%, #c0703a 86%, #e7a95e 100%);
+    border: 1px solid rgb(224 181 92 / .3); border-radius: 2px;
+    --il-frame: #04111a; --il-blade: #2a5a70; --il-object: rgb(255 255 255 / .07); --il-glass: #f3c98a; --il-water: #2c6e7c;
+  }
+  .hero-art :global(.illus) { color: #f4e3c3; }
+  .hero-art :global(.il-faint) { stroke-opacity: .55; }
+  .louvre-toggle { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; gap: .6rem; align-items: center; background: var(--paper); border: 1px solid var(--accent-2); border-radius: 999px; padding: .6rem 1rem; font: 650 .85rem var(--font-body); cursor: pointer; color: var(--ink); }
   .louvre-toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); transition: background .3s; }
-  .louvre-toggle[aria-pressed='true'] .dot { background: var(--accent); }
+  .louvre-toggle[aria-pressed='true'] .dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
 
   .head { max-width: 760px; margin-bottom: clamp(2rem, 5vw, 4rem); }
   .head-row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
@@ -308,8 +317,8 @@ const glassRooms = bySlug('glass-rooms')!;
   .why { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
   @media (min-width: 760px) { .why { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .why { grid-template-columns: repeat(4, 1fr); } }
-  .why > div { border-top: 1px solid #343a3d; padding-top: 1.5rem; }
-  .why h3 { color: #f1ece4; }
+  .why > div { border-top: 1px solid rgb(224 181 92 / .35); padding-top: 1.5rem; }
+  .why h3 { color: #fff; }
 
   .process { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; grid-template-columns: 1fr; counter-reset: p; }
   @media (min-width: 700px) { .process { grid-template-columns: repeat(2, 1fr); } }

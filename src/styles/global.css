@@ -2,17 +2,22 @@
 @font-face { font-family: 'Fraunces Fallback'; src: local('Georgia'), local('Times New Roman'); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; }
 @font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 103%; ascent-override: 104%; descent-override: 29%; }
 :root {
-  --ink: #16191b;
-  --ink-2: #2b2e30;
-  --muted: #565b5e;
-  --line: #d8cfc2;
-  --paper: #fbf9f6;
-  --stone: #f3eee6;
-  --sand: #e7ddcf;
-  --night: #121517;
-  --accent: #8a5a2e;      /* bronze, AA on paper/stone */
-  --accent-2: #b98b5b;    /* lighter bronze for dark backgrounds */
+  /* Dubai palette: Gulf night blue, desert dune, sunset copper, gold */
+  --ink: #0c2230;         /* deep Gulf blue (text, primary buttons) */
+  --ink-2: #1f3a49;
+  --muted: #4f6470;
+  --line: #e2d2b6;
+  --paper: #fdf8f0;       /* dune ivory */
+  --stone: #f6ead6;       /* warm sand */
+  --sand: #ecd7b4;
+  --night: #071923;       /* Dubai night sky */
+  --night-2: #0f2e3d;
+  --accent: #a24f17;      /* sunset copper, AA on paper/sand */
+  --accent-2: #e0b55c;    /* desert gold for dark backgrounds */
+  --gold: #c99a3c;
+  --teal: #0f6b6e;        /* Gulf water */
   --olive: #4a5145;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e0b55c' stroke-width='1'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Crect x='18' y='18' width='20' height='20' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l8 8M56 0l-8 8M0 56l8-8M56 56l-8-8'/%3E%3C/g%3E%3C/svg%3E");
   --ok: #2f6b3f;
   --err: #a2312a;
 
@@ -49,7 +54,7 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em;
 .prose a, a.link { color: var(--accent); }
 .prose a:hover, a.link:hover { color: var(--ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--sand); }
+::selection { background: var(--accent-2); color: var(--night); }
 
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 380; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 .5em; font-variation-settings: 'opsz' 96, 'SOFT' 30; }
 h1 { font-size: var(--step-5); }
@@ -63,9 +68,10 @@ em.serif, .serif { font-family: var(--font-display); font-style: italic; font-we
 .section { padding-block: var(--section); }
 .section--tight { padding-block: calc(var(--section) * .6); }
 .section--stone { background: var(--stone); }
-.section--night { background: var(--night); color: #ebe6de; }
+.section--night { background: radial-gradient(120% 80% at 85% 0%, var(--night-2) 0%, var(--night) 60%); color: #efe6d6; position: relative; isolation: isolate; }
+.section--night::before { content: ''; position: absolute; inset: 0; background: var(--pattern); opacity: .07; z-index: -1; pointer-events: none; }
 .section--night .eyebrow { color: var(--accent-2); }
-.section--night .muted { color: #a9a49c; }
+.section--night .muted { color: #b3c0c6; }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6em; margin: 0 0 1.2rem;
@@ -92,9 +98,11 @@ em.serif, .serif { font-family: var(--font-display); font-style: italic; font-we
 .btn--ghost:hover { --bg: var(--ink); --fg: #fff; border-color: var(--ink); }
 .btn--wa { --bg: #176a41; --fg: #fff; color: #fff; }
 .btn--wa:hover { --bg: #11522f; }
-.btn--light { --bg: #f3eee6; --fg: var(--ink); }
-.btn--light:hover { --bg: #fff; }
-.section--night .btn--ghost { --fg: #ebe6de; }
+.btn--light { --bg: var(--accent-2); --fg: var(--night); }
+.btn--gold { --bg: var(--accent-2); --fg: var(--night); }
+.btn--gold:hover { --bg: #f0cd80; --fg: var(--night); }
+.btn--light:hover { --bg: #f0cd80; }
+.section--night .btn--ghost { --fg: #efe6d6; }
 .section--night .btn--ghost:hover { --bg: #ebe6de; --fg: var(--ink); border-color: #ebe6de; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
@@ -127,8 +135,8 @@ em.serif, .serif { font-family: var(--font-display); font-style: italic; font-we
 .sticky { position: sticky; top: calc(var(--header-h) + 2rem); }
 
 /* Parent-company bar (links visitors to the main website) */
-.parent-bar { background: var(--night); color: #d6d0c6; font-size: .82rem; }
+.parent-bar { background: var(--night); color: #c9d3d8; font-size: .82rem; border-bottom: 1px solid rgb(224 181 92 / .25); }
 .parent-bar .wrap { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: center; align-items: center; padding: .5rem 0; text-align: center; }
-.parent-bar strong { color: #f1ece4; font-weight: 650; }
+.parent-bar strong { color: #fff; font-weight: 650; }
 .parent-bar a { color: var(--accent-2); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .parent-bar a:hover { color: #fff; }

@@ -6,7 +6,7 @@ const { light = false } = Astro.props;
 <span class:list={['logo', { 'logo--light': light }]}>
   <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
     <rect x="3" y="7" width="34" height="3.2" fill="currentColor" />
-    <path d="M7 14h26M7 19h26M7 24h26" stroke="var(--accent-mark, #8a5a2e)" stroke-width="2.4" />
+    <path d="M7 14h26M7 19h26M7 24h26" stroke="var(--accent-mark, #c99a3c)" stroke-width="2.4" />
     <rect x="5" y="10" width="3.2" height="24" fill="currentColor" />
     <rect x="31.8" y="10" width="3.2" height="24" fill="currentColor" />
   </svg>
@@ -14,10 +14,10 @@ const { light = false } = Astro.props;
 </span>
 <style>
   .logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); }
-  .logo--light { color: #f1ece4; --accent-mark: #b98b5b; }
+  .logo--light { color: #fdf8f0; --accent-mark: #e0b55c; }
   .word { font-family: var(--font-display); font-size: 1.32rem; letter-spacing: -.01em; line-height: 1; font-weight: 420; display: flex; gap: .28em; }
   .word-b { font-style: italic; font-weight: 340; }
   .txt { display: flex; flex-direction: column; gap: .2rem; }
   .by { font-family: var(--font-body); font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); line-height: 1; }
-  .logo--light .by { color: #b98b5b; }
+  .logo--light .by { color: #e0b55c; }
 </style>

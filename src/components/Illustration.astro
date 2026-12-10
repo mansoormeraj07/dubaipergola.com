@@ -61,7 +61,7 @@ const id = `il-${Math.random().toString(36).slice(2, 8)}`;
   )}
   {scene === 'villa' && (
     <g class="il-line">
-      <path d="M20 400V60h150v340" fill="var(--il-wall, #efe8dd)" />
+      <path d="M20 400V60h150v340" fill="var(--il-wall, #f3e4cb)" />
       <path d="M50 210h70v170H50zM85 210v170" fill="none" />
       <path d="M50 100h70v60H50z" fill="none" />
     </g>
@@ -147,7 +147,7 @@ const id = `il-${Math.random().toString(36).slice(2, 8)}`;
   <g class="il-roof">
     {roof === 'solid' && (
       <g class="il-frame">
-        <polygon points={pts(FL, FR, BR, BL)} fill="var(--il-roof, #d9d0c3)" />
+        <polygon points={pts(FL, FR, BR, BL)} fill="var(--il-roof, #e9d6b6)" />
         {[0.2, 0.4, 0.6, 0.8].map((t) => { const a = lerp(FL, FR, t), b = lerp(BL, BR, t); return <path class="il-faint" d={`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`} />; })}
       </g>
     )}
@@ -210,15 +210,15 @@ const id = `il-${Math.random().toString(36).slice(2, 8)}`;
     vector-effect: non-scaling-stroke;
   }
   .illus .il-line { stroke: currentColor; stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .illus .il-fill :global(*) { fill: var(--il-object, #f6f2ec); }
-  .illus .il-plant :global(*) { fill: var(--il-plant, #c9cdb8); }
+  .illus .il-fill :global(*) { fill: var(--il-object, #fffaf2); }
+  .illus .il-plant :global(*) { fill: var(--il-plant, #c8d1b0); }
   .illus .il-faint { stroke: currentColor; stroke-opacity: .35; stroke-width: 1; fill: none; }
   .illus .il-frame { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round; }
-  .illus .il-beam polygon, .illus .il-post rect { fill: var(--il-frame, #2b2e30); stroke: var(--il-frame, #2b2e30); }
+  .illus .il-beam polygon, .illus .il-post rect { fill: var(--il-frame, #0c2230); stroke: var(--il-frame, #0c2230); }
   .illus .il-glass { stroke: currentColor; stroke-width: 1; }
   .illus .il-sheen { stroke: #fff; stroke-width: 2.2; stroke-opacity: .8; fill: none; stroke-linecap: round; }
   .illus .il-blade {
-    fill: var(--il-blade, #3a3e41); stroke: var(--il-blade, #3a3e41); stroke-width: .6;
+    fill: var(--il-blade, #16384a); stroke: var(--il-blade, #16384a); stroke-width: .6;
     transform-box: fill-box; transform-origin: center;
     transition: transform .9s cubic-bezier(.65, 0, .35, 1);
   }
