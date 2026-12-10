@@ -1,0 +1,7 @@
+# cPanel Git Version Control deployment for the `production` branch (built static site).
+# Edit DEPLOYPATH if dubaipergola.com's document root is different (cPanel > Domains shows it).
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/dubaipergola.com
+    - /bin/bash .cpanel-deploy.sh "$DEPLOYPATH"
