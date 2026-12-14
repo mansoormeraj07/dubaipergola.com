@@ -1,25 +1,30 @@
 /**
  * Completed projects, synced automatically from ecopergola.ae (see scripts/sync-projects.mjs).
- * Do not edit eco-projects.json by hand: the next sync overwrites it. Text on project pages is built only
- * from the published facts (title, service, location, year, scope list) so nothing is invented.
+ * Do not edit eco-projects.json by hand: the next sync overwrites it. Text is built only from the published
+ * facts (title, service, location, year, scope list) so nothing is invented. No photos are hosted here:
+ * every project links to its page (with photos) on ecopergola.ae.
  */
-import type { ImageMetadata } from 'astro';
 import data from './eco-projects.json';
 import { bySlug, type Service } from './services';
 
-interface Raw { slug: string; title: string; service: string; location: string; year: string; scope: string[]; sourceUrl: string; images: string[] }
+interface Raw { slug: string; title: string; service: string; location: string; year: string; scope: string[]; sourceUrl: string; photos: number }
 export interface Project extends Raw {
   name: string;            // unique display name
-  path: string;
-  photos: { img: ImageMetadata; alt: string }[];
-  metaTitle: string;
-  metaDescription: string;
+  heading: string;         // descriptive, keyword-rich heading, e.g. "Pergola at Neem Lounge Restaurant & Cafe, Dubai"
+  url: string;             // project page on ecopergola.ae
+  summary: string;
   related: Service[];
   featured: boolean;       // pergola / glass room / sliding glass work: shown first and on service pages
 }
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/eco-projects/*/*.{webp,jpg,jpeg,png}', { eager: true });
-const raw = (data.projects as Raw[]).filter((p) => p.images.length);
+const raw = data.projects as Raw[];
+
+// ecopergola.ae service category -> wording used in headings
+const SERVICE_LABEL: Record<string, string> = {
+  pergolas: 'Pergola', louvers: 'Aluminium louvres', 'skylights & domes': 'Skylight', 'doors and windows': 'Aluminium doors and windows',
+  'curtain walls': 'Glass curtain wall', 'cladding works': 'Facade cladding', handrails: 'Handrails', 'architectural metal works': 'Architectural metal works',
+  'glass partitions': 'Glass partitions', 'shower enclosures': 'Shower enclosures',
+};
 
 const RULES: [RegExp, string[]][] = [
   [/pergola|louv|bioclimat|bio climat/, ['louvered-pergolas', 'aluminium-pergolas']],
@@ -44,28 +49,30 @@ const step2 = raw.map((p, i) => (count(step1, step1[i]) > 1 && p.location && !lc
 const step3 = raw.map((p, i) => (count(step2, step2[i]) > 1 && p.service ? `${step2[i]} (${p.service.toLowerCase()})` : step2[i]));
 const names = step3.map((n, i) => (count(step3, n) > 1 ? `${n} ${step3.slice(0, i + 1).filter((x) => x === n).length}` : n));
 
-const clip = (s: string, max: number) => (s.length <= max ? s : s.slice(0, max - 1).replace(/[\s,;:]+\S*$/, '') + '…');
-
 export const PROJECTS: Project[] = raw.map((p, i) => {
   const name = names[i];
-  const where = p.location ? ` in ${p.location}` : ' in the UAE';
-  const svc = p.service ? p.service.toLowerCase() : 'aluminium and glass';
-  const photos = p.images
-    .map((f, n) => ({ img: files[`../assets/eco-projects/${p.slug}/${f}`]?.default, alt: `${name}: ${svc}${where}, photo ${n + 1} of ${p.images.length}` }))
-    .filter((x): x is { img: ImageMetadata; alt: string } => !!x.img);
-  const scopeTxt = p.scope.length ? ` Scope: ${p.scope.slice(0, 4).join(', ').toLowerCase()}.` : '';
+  const label = SERVICE_LABEL[lc(p.service)] || p.service || 'Aluminium and glass project';
+  // Location only when ecopergola.ae publishes one (never guessed).
+  const where = p.location && !lc(p.title).includes(lc(p.location)) ? `, ${p.location}` : '';
+  const heading = /^(facade|pergola|curtain wall|cladding)\b/i.test(p.title) ? `${p.title}${where}` : `${label} at ${p.title}${where}`;
+  const scope = p.scope.length ? `${p.scope.slice(0, 4).join(', ')}.` : '';
   const related = relatedFor(p);
   return {
     ...p,
     name,
-    path: `/projects/${p.slug}/`,
-    photos,
-    metaTitle: clip(lc(name).includes(lc(p.service || '§')) ? `${name} | Completed project` : `${name} | ${p.service || 'Project'}${p.location && !name.includes(p.location) ? `, ${p.location}` : ''}`, 65),
-    metaDescription: clip(`${name}: ${svc} project by our team${where}${p.year ? `, completed ${p.year}` : ''}. ${photos.length} photo${photos.length === 1 ? '' : 's'} of the finished work.${scopeTxt}`, 160),
+    heading,
+    url: p.sourceUrl,
+    summary: [scope, p.photos ? `${p.photos} photo${p.photos === 1 ? '' : 's'} on ecopergola.ae.` : ''].filter(Boolean).join(' '),
     related,
     featured: related.length > 0,
   };
-}).filter((p) => p.photos.length);
+});
+
+// Headings must be unique ("Private Villa" repeats on the source): number the repeats.
+const firstHeadings = PROJECTS.map((p) => p.heading);
+PROJECTS.forEach((p, i) => {
+  if (count(firstHeadings, firstHeadings[i]) > 1) p.heading = `${firstHeadings[i]} (${firstHeadings.slice(0, i + 1).filter((h) => h === firstHeadings[i]).length})`;
+});
 
 export const FEATURED = PROJECTS.filter((p) => p.featured);
 export const OTHER = PROJECTS.filter((p) => !p.featured);

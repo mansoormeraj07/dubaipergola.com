@@ -28,7 +28,7 @@ Problems found by the GitHub monitor open (or update) an issue labelled `monitor
 `.github/workflows/sync-projects.yml` runs `scripts/sync-projects.mjs` daily at 05:40 Dubai time, after every merge to `main`, and on demand (Actions → "Sync projects from ecopergola.ae" → Run workflow).
 
 1. Reads every page of https://ecopergola.ae/projects and each project page.
-2. Copies only published facts: title, service, location, completion year, scope list and photos (full size, into `src/assets/eco-projects/<slug>/`; Astro makes responsive WebP at build).
+2. Copies only published facts: title, service, location, completion year, scope list, photo count and the project link. **No photos are downloaded or hosted** (hosting has 1 GB): each project card links to its page with photos on ecopergola.ae, and old `/projects/<slug>/` URLs 301 to ecopergola.ae via `public/.htaccess`. `check:site` fails the build if it grows past 60 MB or any image is over 600 KB.
 3. Writes `src/data/eco-projects.json`. Do not edit it by hand.
 4. If anything changed: builds, runs `check:site`, commits to `main` and deploys (calls `deploy.yml`).
 5. If the source is down or its layout changes (no projects, or under half of last time), nothing is written, the run fails and an issue labelled `project-sync` is opened.

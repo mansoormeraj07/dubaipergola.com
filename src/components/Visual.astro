@@ -21,7 +21,7 @@ const img = entry ? files[`../assets/photos/${entry.file}`]?.default : undefined
 ---
 <figure class:list={['visual', cls, img ? 'visual--photo' : 'visual--drawing']}>
   {img && entry ? (
-    <Picture src={img} alt={entry.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600]} sizes={sizes}
+    <Picture src={img} alt={entry.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, 1600]} sizes={sizes}
       loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
   ) : (
     <Illustration {...illustration} title={title} interactive={interactive} />

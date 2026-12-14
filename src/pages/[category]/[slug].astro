@@ -88,7 +88,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
     <section class="section" aria-labelledby="proj-h">
       <div class="wrap">
         <p class="eyebrow">Our work</p>
-        <h2 id="proj-h">Completed projects with {s.navLabel.toLowerCase()}</h2>
+        <h2 id="proj-h">{s.navLabel} projects we have completed in Dubai</h2>
         <div class="pgrid">{projects.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
         <p><a class="arrow-link" href="/projects/">See all projects <span>→</span></a></p>
       </div>

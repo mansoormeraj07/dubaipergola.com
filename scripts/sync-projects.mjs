@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Syncs completed projects (details + photos) from the main company website, ecopergola.ae.
+ * Syncs completed projects (title, service, location, year, scope, link) from the main company website, ecopergola.ae.
+ * Photos are NOT downloaded: dubaipergola.com links each project to its page on ecopergola.ae.
  *
- *   node scripts/sync-projects.mjs            # fetch, download new photos, write src/data/eco-projects.json
+ *   node scripts/sync-projects.mjs            # fetch and write src/data/eco-projects.json
  *   node scripts/sync-projects.mjs --dry-run  # fetch and print, change nothing
  *
  * Runs daily in GitHub Actions (.github/workflows/sync-projects.yml). If anything changed, the workflow
@@ -13,7 +14,7 @@
  *  - If the source looks broken (no projects, or far fewer than last time), nothing is written and the run fails.
  *  - A project without at least one photo is skipped.
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -189,32 +190,13 @@ async function main() {
   }
   if (DRY) { console.log(`\nDry run: ${projects.length} projects parsed.`); return; }
 
-  // 4. Photos
-  mkdirSync(ASSETS, { recursive: true });
-  for (const p of projects) {
-    const dir = join(ASSETS, p.slug);
-    mkdirSync(dir, { recursive: true });
-    const kept = [];
-    for (const img of p.images) {
-      const out = join(dir, img.file);
-      if (!existsSync(out)) {
-        const res = await get(`${BASE}/uploads/projects/${img.dir}/${img.file}`, true);
-        if (!res || !/^image\//.test(res.type) || res.buf.length < 3000) { console.log(`  photo failed: ${p.slug}/${img.file}`); continue; }
-        writeFileSync(out, res.buf);
-        console.log(`  saved ${p.slug}/${img.file} (${Math.round(res.buf.length / 1024)} KB)`);
-      }
-      kept.push(img.file);
-    }
-    // remove photos that are no longer on the source page
-    for (const f of readdirSync(dir)) if (!kept.includes(f)) { rmSync(join(dir, f)); console.log(`  removed ${p.slug}/${f}`); }
-    p.images = kept;
-  }
-  const live = projects.filter((p) => p.images.length);
-  // remove folders of projects that left the source site
-  for (const d of readdirSync(ASSETS)) if (statSync(join(ASSETS, d)).isDirectory() && !live.some((p) => p.slug === d)) { rmSync(join(ASSETS, d), { recursive: true }); console.log(`removed project folder ${d}`); }
+  // 4. No photos are downloaded: project cards link to the project (and its photos) on ecopergola.ae.
+  //    Only the photo count is kept. Hosting has 1 GB of disk, so photos stay on the main site.
+  if (existsSync(ASSETS)) { rmSync(ASSETS, { recursive: true, force: true }); console.log('removed old downloaded photos'); }
+  const live = projects;
 
   // 5. Data file (syncedAt only changes when the content does, so unchanged runs make no commit)
-  const body = live.map(({ slug, title, service, location, year, scope, sourceUrl, images }) => ({ slug, title, service, location, year, scope, sourceUrl, images }));
+  const body = live.map(({ slug, title, service, location, year, scope, sourceUrl, images }) => ({ slug, title, service, location, year, scope, sourceUrl, photos: images.length }));
   const same = JSON.stringify(body) === JSON.stringify(previous.projects);
   const out = { source: `${BASE}/projects`, syncedAt: same ? previous.syncedAt : new Date().toISOString().slice(0, 10), projects: body };
   writeFileSync(DATA, JSON.stringify(out, null, 2) + '\n');
