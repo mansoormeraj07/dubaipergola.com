@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }} }
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Check ecopergola.ae can be read (pull requests only)
