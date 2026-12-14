@@ -49,7 +49,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
   <section class="hl">
     <div class="wrap hl-grid">
       {s.highlights.map((h, i) => (
-        <div data-reveal><span class="hl-n">{String(i + 1).padStart(2, '0')}</span><h2 class="hl-t">{h.t}</h2><p class="muted">{h.d}</p></div>
+        <div data-reveal><span class="hl-n">{String(i + 1).padStart(2, '0')}</span><p class="hl-t">{h.t}</p><p class="muted">{h.d}</p></div>
       ))}
     </div>
   </section>
