@@ -16,7 +16,8 @@ const warn = (p, m) => warnings.push(`${p}: ${m}`);
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = walk(root);
-const html = files.filter((f) => f.endsWith('.html'));
+// Search-engine ownership files (e.g. public/google<token>.html) are not site pages.
+const html = files.filter((f) => f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f.split(/[\\/]/).pop()));
 const toPath = (f) => { const r = '/' + relative(root, f).replace(/\\/g, '/'); return r === '/404.html' ? '/404/' : r.replace(/index\.html$/, ''); };
 const exists = (urlPath) => {
   const clean = decodeURIComponent(urlPath.split('#')[0].split('?')[0]);
