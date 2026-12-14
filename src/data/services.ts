@@ -51,7 +51,7 @@ export const SERVICES: Service[] = [
     slug: 'aluminium-pergolas',
     category: 'pergolas',
     navLabel: 'Aluminium pergolas',
-    h1: 'Aluminium pergolas, made to measure for Dubai',
+    h1: 'Aluminium pergolas in Dubai, made to measure',
     metaTitle: 'Aluminium Pergola Dubai | Made-to-Measure Pergolas',
     metaDescription:
       'Powder-coated aluminium pergolas designed for your space in Dubai: slatted, solid, glass or louvered roofs, wall-mounted or freestanding. Free site visit and quote.',
@@ -93,7 +93,7 @@ export const SERVICES: Service[] = [
 <p>We powder-coat the profiles in the RAL colour you choose. Popular choices in Dubai are anthracite grey, matte black, white and bronze tones, but the frame can match whatever your architect specified.</p>`,
       },
       {
-        h: 'What affects the price',
+        h: 'What affects aluminium pergola prices',
         html: `<p>Because every pergola is made to measure, we do not publish a single price. The main cost drivers are the covered area and the number of posts, the roof type, whether louvres are manual or motorized, extras such as LED lighting, side screens or glass, and how the structure is fixed (ground, wall or roof slab).</p>
 <p>For a closer look at how these factors add up, see our main company’s ${L('https://ecopergola.ae/guides/pergola-cost-dubai', 'pergola cost guide on ecopergola.ae')}. The fastest way to a realistic budget is to ${L('/quote/', 'send us photos and rough sizes')}. We can give a first estimate, then confirm a firm quotation after measuring on site.</p>`,
       },
@@ -111,7 +111,7 @@ export const SERVICES: Service[] = [
     slug: 'louvered-pergolas',
     category: 'pergolas',
     navLabel: 'Louvered & bioclimatic pergolas',
-    h1: 'Louvered and bioclimatic pergolas',
+    h1: 'Louvered and bioclimatic pergolas in Dubai',
     metaTitle: 'Louvered Pergola Dubai | Bioclimatic Aluminium Roofs',
     metaDescription:
       'Louvered (bioclimatic) aluminium pergolas for Dubai villas and terraces. Rotate the blades for shade, airflow or rain cover, by hand or by motor. Free site visit.',
@@ -164,7 +164,7 @@ export const SERVICES: Service[] = [
     slug: 'motorized-pergolas',
     category: 'pergolas',
     navLabel: 'Motorized & automatic pergolas',
-    h1: 'Motorized and automatic pergolas',
+    h1: 'Motorized and automatic pergolas in Dubai',
     metaTitle: 'Motorized Pergola Dubai | Automatic Louvered Roofs',
     metaDescription:
       'Motorized pergolas in Dubai with remote, wall-switch or smart-home control and optional rain and wind sensors. Louvered aluminium roofs built and installed to measure.',
@@ -211,7 +211,7 @@ export const SERVICES: Service[] = [
     slug: 'fixed-roof-pergolas',
     category: 'pergolas',
     navLabel: 'Fixed & slatted pergolas',
-    h1: 'Fixed roof and slatted aluminium pergolas',
+    h1: 'Fixed roof and slatted aluminium pergolas in Dubai',
     metaTitle: 'Fixed Aluminium Pergola Dubai | Slatted & Solid Roofs',
     metaDescription:
       'Fixed aluminium pergolas for Dubai gardens, walkways, dining terraces and car parking. Slatted roofs for filtered shade or solid roofs for full cover. Made to measure.',
@@ -258,7 +258,7 @@ export const SERVICES: Service[] = [
     slug: 'glass-roof-pergolas',
     category: 'pergolas',
     navLabel: 'Glass roof pergolas',
-    h1: 'Glass roof pergolas',
+    h1: 'Glass roof pergolas in Dubai',
     metaTitle: 'Glass Pergola Dubai | Aluminium & Glass Roof Pergolas',
     metaDescription:
       'Aluminium pergolas with laminated glass roofs for Dubai homes: daylight overhead with protection from rain and dust. Solar-control glass and side glazing options.',
@@ -303,7 +303,7 @@ export const SERVICES: Service[] = [
     slug: 'custom-pergolas',
     category: 'pergolas',
     navLabel: 'Custom pergola design',
-    h1: 'Custom pergola design for unusual spaces',
+    h1: 'Custom pergola design in Dubai, drawn for your space',
     metaTitle: 'Custom Pergola Dubai | Bespoke Aluminium Pergola Design',
     metaDescription:
       'Bespoke aluminium pergolas for awkward plots, rooftops, long spans and architect-led villas in Dubai. Drawings, fabrication and installation by one team.',
@@ -352,7 +352,7 @@ export const SERVICES: Service[] = [
     slug: 'glass-rooms',
     category: 'glass-aluminium',
     navLabel: 'Aluminium glass rooms',
-    h1: 'Aluminium glass rooms for Dubai villas',
+    h1: 'Glass rooms in Dubai: aluminium glass rooms for villas',
     metaTitle: 'Glass Room Dubai | Aluminium Glass Rooms for Villas',
     metaDescription:
       'Aluminium glass rooms in Dubai: a glazed room on your terrace or garden with a glass, solid or louvered roof and sliding glass walls, made to measure.',
@@ -401,7 +401,7 @@ export const SERVICES: Service[] = [
     slug: 'sliding-glass-enclosures',
     category: 'glass-aluminium',
     navLabel: 'Sliding glass enclosures',
-    h1: 'Sliding glass enclosures for pergolas and terraces',
+    h1: 'Sliding glass enclosures in Dubai for pergolas and terraces',
     metaTitle: 'Sliding Glass Enclosure Dubai | Pergola & Terrace Glass',
     metaDescription:
       'Sliding glass walls that close the sides of a pergola or terrace in Dubai, blocking wind, sand and noise while keeping the view. Aluminium frames made to measure.',
@@ -448,7 +448,7 @@ export const SERVICES: Service[] = [
     slug: 'villa-pergolas',
     category: 'applications',
     navLabel: 'Villa pergolas',
-    h1: 'Pergolas for Dubai villas',
+    h1: 'Villa pergolas in Dubai, designed around the house',
     metaTitle: 'Villa Pergola Dubai | Outdoor Living for Villas',
     metaDescription:
       'Pergolas designed around Dubai villas: majlis terraces, garden lounges, poolside shade and car ports, matched to the architecture and community rules.',
@@ -498,7 +498,7 @@ export const SERVICES: Service[] = [
     slug: 'garden-pergolas',
     category: 'applications',
     navLabel: 'Garden pergolas',
-    h1: 'Garden pergolas that make the garden usable',
+    h1: 'Garden pergolas in Dubai that make the garden usable',
     metaTitle: 'Garden Pergola Dubai | Aluminium Garden Pergolas',
     metaDescription:
       'Aluminium garden pergolas in Dubai: freestanding shade for seating, dining and play areas, designed around your landscaping, irrigation and lighting.',
@@ -537,7 +537,7 @@ export const SERVICES: Service[] = [
     slug: 'rooftop-terrace-pergolas',
     category: 'applications',
     navLabel: 'Rooftop & terrace pergolas',
-    h1: 'Rooftop and terrace pergolas',
+    h1: 'Rooftop and terrace pergolas in Dubai',
     metaTitle: 'Rooftop Pergola Dubai | Terrace & Penthouse Pergolas',
     metaDescription:
       'Rooftop and terrace pergolas for Dubai villas and penthouses, anchored to the slab and designed for wind at height, waterproofing and building rules.',
@@ -561,7 +561,7 @@ export const SERVICES: Service[] = [
         html: `<p>Terraces attached to a penthouse or an upper floor of a villa often have a wall to fix to on one side, which keeps the structure lighter. Balconies in towers are usually controlled by building management and may not allow structures at all, so check with them first.</p>`,
       },
       {
-        h: 'Choosing a roof for a roof',
+        h: 'Choosing the roof for a rooftop pergola',
         html: `<p>On an exposed roof, a ${L('/pergolas/louvered-pergolas/', 'louvered roof')} with a wind sensor is a good fit, because the blades can open in strong gusts. ${L('/glass-aluminium/sliding-glass-enclosures/', 'Glass side panels')} on the windward side make the space usable on breezy evenings. Plan lighting and power early, since running cables on a finished roof is harder.</p>`,
       },
     ],
@@ -577,7 +577,7 @@ export const SERVICES: Service[] = [
     slug: 'poolside-pergolas',
     category: 'applications',
     navLabel: 'Poolside pergolas',
-    h1: 'Poolside pergolas',
+    h1: 'Poolside pergolas and pool shade in Dubai',
     metaTitle: 'Poolside Pergola Dubai | Shade for Pool Decks',
     metaDescription:
       'Aluminium pergolas beside the pool in Dubai: shade for loungers and pool decks, finishes suited to splashes and humidity, and lighting for evenings.',
@@ -616,7 +616,7 @@ export const SERVICES: Service[] = [
     slug: 'restaurant-hotel-pergolas',
     category: 'applications',
     navLabel: 'Restaurant & hotel pergolas',
-    h1: 'Pergolas for restaurants, cafés and hotels',
+    h1: 'Restaurant, café and hotel pergolas in Dubai',
     metaTitle: 'Restaurant Pergola Dubai | Commercial & Hotel Pergolas',
     metaDescription:
       'Commercial pergolas for Dubai restaurants, cafés, hotels and beach clubs: covered terraces that add usable seating through more of the year. Design to installation.',
@@ -644,7 +644,7 @@ export const SERVICES: Service[] = [
         html: `<p>Commercial terraces are often controlled by a landlord, a mall or a master developer, each with design guidelines and approval steps. We prepare drawings for their review and plan the installation around trading hours and site access rules.</p>`,
       },
       {
-        h: 'Related work',
+        h: 'Restaurant pergola projects',
         html: `<p>Our team’s pergola work includes a restaurant and café terrace project, Neem Lounge, with photos on our ${L('/projects/', 'projects page')} and on our main company website, ${L('https://ecopergola.ae/projects', 'ecopergola.ae')}.</p>`,
       },
     ],
@@ -659,7 +659,7 @@ export const SERVICES: Service[] = [
     slug: 'car-parking-pergolas',
     category: 'applications',
     navLabel: 'Car parking pergolas',
-    h1: 'Car parking pergolas',
+    h1: 'Car parking pergolas and car port shade in Dubai',
     metaTitle: 'Car Parking Pergola Dubai | Aluminium Car Port Shade',
     metaDescription:
       'Aluminium car parking pergolas for Dubai villas: solid-roof car ports designed to match the house, with drainage and optional lighting. Free site visit.',
