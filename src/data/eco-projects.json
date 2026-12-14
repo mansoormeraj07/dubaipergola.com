@@ -1,5 +1,315 @@
 {
   "source": "https://ecopergola.ae/projects",
-  "syncedAt": null,
-  "projects": []
+  "syncedAt": "2026-12-14",
+  "projects": [
+    {
+      "slug": "jayadeep-villa",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai Hills",
+      "year": "2025",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/jayadeep-villa",
+      "images": [
+        "jaydeep-villa-8b9302.webp",
+        "jayadeep-villa-b895d0.webp",
+        "jaydeep-villa-d67d74.webp",
+        "jaydeep-villa-923fb5.webp",
+        "jaydeep-villa-2ff253.webp"
+      ]
+    },
+    {
+      "slug": "emerald-hills-villa",
+      "title": "Emerald Hills Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/emerald-hills-villa",
+      "images": [
+        "emerald-hills-villa-120691.webp"
+      ]
+    },
+    {
+      "slug": "c038-residential-building",
+      "title": "C038 Residential Building",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/c038-residential-building",
+      "images": [
+        "c038-residential-building-7130bd.webp",
+        "c038-residential-building-b0fbbd.webp",
+        "c038-residential-building-04f973.webp"
+      ]
+    },
+    {
+      "slug": "neem-lounge-restaurant-cafe",
+      "title": "Neem Lounge Restaurant & Cafe",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/neem-lounge-restaurant-cafe",
+      "images": [
+        "neem-lounge-restaurant-cafe-dadb4c.webp",
+        "neem-lounge-restaurant-cafe-3e6db9.webp",
+        "neem-lounge-restaurant-cafe-4a9abe.webp",
+        "neem-lounge-restaurant-cafe-2127da.webp"
+      ]
+    },
+    {
+      "slug": "private-villa-4",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/private-villa-4",
+      "images": [
+        "private-villa-32fbc7.webp",
+        "private-villa-f654bc.webp",
+        "private-villa-fbaed5.webp",
+        "private-villa-4420c9.webp",
+        "private-villa-17d8fa.webp"
+      ]
+    },
+    {
+      "slug": "private-villa-3",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/private-villa-3",
+      "images": [
+        "private-villa-4575d3.webp",
+        "private-villa-1b5320.webp",
+        "private-villa-cf74b5.webp",
+        "private-villa-08b049.webp",
+        "private-villa-41fd46.webp"
+      ]
+    },
+    {
+      "slug": "private-villa-2",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/private-villa-2",
+      "images": [
+        "private-villa-438eb6.webp",
+        "private-villa-3dded8.webp",
+        "private-villa-a824e0.webp",
+        "private-villa-18a2bd.webp",
+        "private-villa-ff6e0d.webp"
+      ]
+    },
+    {
+      "slug": "private-villa",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/private-villa",
+      "images": [
+        "private-villa-b697bb.webp",
+        "private-villa-aa61e7.webp",
+        "private-villa-7a38ff.webp"
+      ]
+    },
+    {
+      "slug": "fairyway-villa-b4-dubai-hills",
+      "title": "Private Villa",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/fairyway-villa-b4-dubai-hills",
+      "images": [
+        "fairyway-villa-b4-dubai-hills-b1b350.webp",
+        "fairyway-villa-b4-dubai-hills-4da132.webp",
+        "fairyway-villa-b4-dubai-hills-de1d64.webp",
+        "fairyway-villa-b4-dubai-hills-cb0dba.webp",
+        "fairyway-villa-b4-dubai-hills-2c6049.webp"
+      ]
+    },
+    {
+      "slug": "art-living-center",
+      "title": "Art Living Center",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/art-living-center",
+      "images": [
+        "art-living-center-bc37a0.webp",
+        "art-living-center-416fbd.webp",
+        "art-living-center-44a191.webp",
+        "art-living-center-16c635.webp"
+      ]
+    },
+    {
+      "slug": "sharjah-national-park",
+      "title": "Sharjah National Park",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/sharjah-national-park",
+      "images": [
+        "sharjah-national-park-a74e78.webp",
+        "sharjah-national-park-d70faa.webp",
+        "sharjah-national-park-afa356.webp"
+      ]
+    },
+    {
+      "slug": "address-hillcrest-dubai-hills",
+      "title": "Address Hillcrest Dubai Hills",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/address-hillcrest-dubai-hills",
+      "images": [
+        "address-hillcrest-dubai-hills-7753fe.webp",
+        "address-hillcrest-dubai-hills-bf20e7.webp",
+        "address-hillcrest-dubai-hills-4a66b5.webp",
+        "address-hillcrest-dubai-hills-16a8c1.webp",
+        "address-hillcrest-dubai-hills-a4a455.webp",
+        "address-hillcrest-dubai-hills-39d43d.webp",
+        "address-hillcrest-dubai-hills-0c289d.webp",
+        "address-hillcrest-dubai-hills-b07251.webp"
+      ]
+    },
+    {
+      "slug": "armani-dubai-mall",
+      "title": "Armani - Dubai Mall",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/armani-dubai-mall",
+      "images": [
+        "armani-dubai-mall-558c2a.webp"
+      ]
+    },
+    {
+      "slug": "mercedes-benz-showroom",
+      "title": "Mercedes Benz Showroom",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/mercedes-benz-showroom",
+      "images": [
+        "mercedes-benz-showroom-98f2af.webp",
+        "mercedes-benz-showroom-2aa3cb.webp"
+      ]
+    },
+    {
+      "slug": "facade-at-voyah-motors-showroom",
+      "title": "Facade at Voyah Motors Showroom",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/facade-at-voyah-motors-showroom",
+      "images": [
+        "facade-at-voyah-motors-showroom-e4dbb6.webp",
+        "facade-at-voyah-motors-showroom-7db0f9.webp",
+        "facade-at-voyah-motors-showroom-237f3a.webp",
+        "facade-at-voyah-motors-showroom-1c783c.webp"
+      ]
+    },
+    {
+      "slug": "multibrand-car-showroom",
+      "title": "Multibrand Car Showroom",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/multibrand-car-showroom",
+      "images": [
+        "multibrand-car-showroom-9e7383.webp"
+      ]
+    },
+    {
+      "slug": "45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1",
+      "title": "45 Villas at Muhammad Bin Rashid Al Maktoum City District-1",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1",
+      "images": [
+        "45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1-989256.webp",
+        "45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1-12bba6.webp",
+        "45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1-087914.webp",
+        "45-villas-at-muhammad-bin-rashid-al-maktoum-city-district-1-9f2793.webp"
+      ]
+    },
+    {
+      "slug": "29-building-polo-residences",
+      "title": "29 Building Polo Residences",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/29-building-polo-residences",
+      "images": [
+        "29-building-polo-residences-3c54b3.webp",
+        "29-building-polo-residences-6077f6.webp",
+        "29-building-polo-residences-94e87d.webp",
+        "29-building-polo-residences-1b9365.webp",
+        "29-building-polo-residences-1ca666.webp",
+        "29-building-polo-residences-e67286.webp"
+      ]
+    },
+    {
+      "slug": "504-villas-in-garden-city",
+      "title": "504 Villas in Garden City",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/504-villas-in-garden-city",
+      "images": [
+        "504-villas-in-garden-city-418827.webp",
+        "504-villas-in-garden-city-dccb3c.webp"
+      ]
+    },
+    {
+      "slug": "samana-avenue-proposed-residential-building-2b-g-16",
+      "title": "Samana Avenue-Proposed Residential Building (2B+G+16)",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/samana-avenue-proposed-residential-building-2b-g-16",
+      "images": [
+        "samana-avenue-proposed-residential-building-2b-g-16-c19d1a.webp"
+      ]
+    },
+    {
+      "slug": "polo-town-houses",
+      "title": "Polo Town Houses",
+      "service": "S",
+      "location": "Dubai",
+      "year": "",
+      "scope": [],
+      "sourceUrl": "https://ecopergola.ae/projects/polo-town-houses",
+      "images": [
+        "polo-town-houses-826da2.webp",
+        "polo-town-houses-60ba0a.webp",
+        "polo-town-houses-8e3da2.webp",
+        "polo-town-houses-9b9f23.webp",
+        "polo-town-houses-4a682d.webp",
+        "polo-town-houses-6cdc8a.webp"
+      ]
+    }
+  ]
 }
