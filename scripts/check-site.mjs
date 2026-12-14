@@ -93,5 +93,11 @@ for (const req of ['/_astro/', '/pergolas/', '/guides/']) if (robots.includes(`D
 console.log(`pages: ${html.length}, indexable: ${indexable.size}`);
 warnings.forEach((w) => console.log('WARN ', w));
 errors.forEach((e) => console.log('ERROR', e));
+// Hosting has 1 GB of disk: keep the whole build small, and no single image huge.
+const MAX_DIST_MB = 60, MAX_FILE_KB = 600;
+const total = files.reduce((n, f) => n + statSync(f).size, 0);
+console.log(`build size: ${(total / 1048576).toFixed(1)} MB`);
+if (total > MAX_DIST_MB * 1048576) err('/', `build is ${(total / 1048576).toFixed(0)} MB (limit ${MAX_DIST_MB} MB). Shrink images before deploying.`);
+for (const f of files) if (/\.(png|jpe?g|webp|avif|gif)$/i.test(f) && statSync(f).size > MAX_FILE_KB * 1024) err('/' + relative(root, f), `image is ${Math.round(statSync(f).size / 1024)} KB (limit ${MAX_FILE_KB} KB)`);
 console.log(errors.length ? `\n${errors.length} error(s)` : '\nAll checks passed');
 process.exit(errors.length ? 1 : 0);

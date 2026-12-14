@@ -1,4 +1,4 @@
-# Copies new and updated projects (details + photos) from ecopergola.ae into this site, then deploys.
+# Copies new and updated projects (details and links, no photos) from ecopergola.ae into this site, then deploys.
 # Runs daily (schedule needs main as the repo's default branch), after every merge to main, and on demand. If the source site is down or its layout changes, the run fails without changing
 # anything and opens an issue labelled "project-sync".
 name: Sync projects from ecopergola.ae
@@ -22,6 +22,7 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      - run: npm ci
       - id: run
         run: node scripts/sync-projects.mjs 2>&1 | tee sync.txt; exit ${PIPESTATUS[0]}
         continue-on-error: true
@@ -29,7 +30,6 @@ jobs:
         if: steps.run.outcome == 'success'
         run: |
           if git diff --quiet && [ -z "$(git status --porcelain src/assets/eco-projects)" ]; then echo "No changes"; exit 0; fi
-          npm ci
           npm run build
           npm run check:site
       - id: commit

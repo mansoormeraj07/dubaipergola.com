@@ -10,18 +10,18 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/project
 const itemList = {
   '@type': 'ItemList',
   name: 'Completed projects',
-  itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p.path), name: p.name })),
+  itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: p.url, name: p.heading })),
 };
 ---
-<Base title="Pergola & Glass Projects in Dubai | Our Completed Work" description="Real photos of completed pergola, glass room, sliding door and aluminium projects by our team across Dubai, from villas in Dubai Hills to restaurants and showrooms." path="/projects/" schema={[breadcrumbList(crumbs), itemList]}>
-  <PageHero crumbs={crumbs} eyebrow="Projects" title="Completed projects in Dubai" lede={`Every project here was built by ${SITE.legalName}, the company behind Dubai Pergola. Photos are of the finished work, and new projects appear here as soon as they are published by our team.`} />
+<Base title="Pergola & Glass Projects in Dubai | Completed Work" description="Completed pergola, glass room, sliding door and aluminium projects by our team across Dubai and the UAE, from villas in Dubai Hills to restaurants and showrooms." path="/projects/" schema={[breadcrumbList(crumbs), itemList]}>
+  <PageHero crumbs={crumbs} eyebrow="Projects" title="Pergola and glass projects in Dubai" lede={`Every project here was built by ${SITE.legalName}, the company behind Dubai Pergola. Open a project to see its photos on our main company website. New projects appear here automatically.`} />
   {PROJECTS.length === 0 && (
-    <section class="section"><div class="wrap"><p>Project photos are being added. Meanwhile, see <a class="link" href="https://ecopergola.ae/projects">our projects on ecopergola.ae</a>.</p></div></section>
+    <section class="section"><div class="wrap"><p>Projects are being added. Meanwhile, see <a class="link" href="https://ecopergola.ae/projects">our projects on ecopergola.ae</a>.</p></div></section>
   )}
   {FEATURED.length > 0 && (
     <section class="section" aria-labelledby="f-h">
       <div class="wrap">
-        <h2 id="f-h" class="sec-h">Pergolas, glass rooms and sliding glass</h2>
+        <h2 id="f-h" class="sec-h">Pergola, glass room and sliding glass projects in Dubai</h2>
         <div class="grid">{FEATURED.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
       </div>
     </section>
@@ -29,7 +29,7 @@ const itemList = {
   {OTHER.length > 0 && (
     <section class="section section--stone" aria-labelledby="o-h">
       <div class="wrap">
-        <h2 id="o-h" class="sec-h">More aluminium and glass work by our company</h2>
+        <h2 id="o-h" class="sec-h">Aluminium and glass facade projects in the UAE</h2>
         <p class="muted intro">Facades, curtain walls, cladding, handrails, doors and windows. The same workshop and installation teams build our pergolas and glass rooms.</p>
         <div class="grid">{OTHER.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
       </div>
