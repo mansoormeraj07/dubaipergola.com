@@ -1,36 +1,104 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Visual from '../../components/Visual.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { bySlug, servicePath } from '../../data/services';
+import { PROJECTS, type Project } from '../../data/projects';
+import { servicePath } from '../../data/services';
 import { breadcrumbList } from '../../data/schema';
+import { SITE, abs, waHref } from '../../config/site';
 
-// Only projects with draft: false (confirmed details + approved photos) get a page.
-export async function getStaticPaths() {
-  const items = await getCollection('projects', (p) => !p.data.draft);
-  return items.map((p) => ({ params: { slug: p.id }, props: { p } }));
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
-const { p } = Astro.props;
-const { Content } = await render(p);
-const path = `/projects/${p.id}/`;
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.data.title, path }];
-const services = p.data.services.map(bySlug).filter((x) => !!x);
+const { p } = Astro.props as { p: Project };
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.name, path: p.path }];
+const og = await getImage({ src: p.photos[0].img, width: 1200, format: 'jpg' });
+const svc = p.service ? p.service.toLowerCase() : 'aluminium and glass work';
+const lede = `${p.service || 'Aluminium and glass'} project${p.location ? ` in ${p.location}` : ''}${p.year ? `, completed in ${p.year}` : ''}, delivered by ${SITE.legalName}.`;
+const more = PROJECTS.filter((x) => x.slug !== p.slug && (x.featured === p.featured)).slice(0, 3);
+const gallery = {
+  '@type': 'ImageGallery',
+  name: p.name,
+  description: p.metaDescription,
+  url: abs(p.path),
+  image: [abs(og.src)],
+  creator: { '@type': 'Organization', name: SITE.legalName, url: SITE.sister.main.url },
+  ...(p.location ? { contentLocation: { '@type': 'Place', name: `${p.location}, UAE` } } : {}),
+};
 ---
-<Base title={`${p.data.title} | Pergola Project`} description={p.data.description} path={path} schema={[breadcrumbList(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow={p.data.type} title={p.data.title} lede={p.data.description} />
-  <section class="section">
+<Base title={p.metaTitle} description={p.metaDescription} path={p.path} ogImage={og.src} schema={[breadcrumbList(crumbs), gallery]}
+  waMessage={`Hello, I saw the ${p.name} project on dubaipergola.com and would like something similar.`}>
+  <PageHero crumbs={crumbs} eyebrow={p.service || 'Project'} title={p.name} lede={lede} />
+  <section class="section section--tight">
     <div class="wrap">
       <div class="gallery">
-        {p.data.photos.map((k) => <Visual photo={k} title={p.data.title} illustration={{ roof: 'louvres', scene: 'terrace' }} />)}
+        {p.photos.map((ph, i) => (
+          <figure class:list={['ph', i === 0 && 'ph--lead']}>
+            <Picture src={ph.img} alt={ph.alt} formats={['webp']} widths={i === 0 ? [600, 1000, 1600] : [400, 700, 1000]}
+              sizes={i === 0 ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          </figure>
+        ))}
       </div>
-      <div class="prose" style="margin-top:3rem"><Content /></div>
-      {services.length > 0 && <p>Related: {services.map((s, i) => <>{i > 0 && ', '}<a class="link" href={servicePath(s!)}>{s!.navLabel}</a></>)}</p>}
     </div>
   </section>
+  <section class="section section--tight">
+    <div class="wrap cols">
+      <div>
+        <h2>About this project</h2>
+        <p>Our team completed this {svc} project{p.location ? ` in ${p.location}` : ''}{p.year ? ` in ${p.year}` : ''}. Dubai Pergola is the pergola and glass room brand of {SITE.legalName}, and the same workshop in Al Quoz and the same installation teams handle every project shown on this site.</p>
+        {p.scope.length > 0 && (<>
+          <h3>Scope of work</h3>
+          <ul class="scope">{p.scope.map((s) => <li>{s}</li>)}</ul>
+        </>)}
+        {p.related.length > 0 && (<>
+          <h3>Planning something similar?</h3>
+          <p>These pages explain the systems used in work like this, how they suit Dubai’s climate and what to decide before a site visit:</p>
+          <ul class="rel">{p.related.map((s) => <li><a class="arrow-link" href={servicePath(s)}>{s.navLabel} <span>→</span></a></li>)}</ul>
+        </>)}
+      </div>
+      <aside class="facts">
+        <h2 class="facts-t">Project details</h2>
+        <dl>
+          {p.service && <><dt>Service</dt><dd>{p.service}</dd></>}
+          {p.location && <><dt>Location</dt><dd>{p.location}</dd></>}
+          {p.year && <><dt>Completed</dt><dd>{p.year}</dd></>}
+          <dt>Photos</dt><dd>{p.photos.length}</dd>
+          <dt>Built by</dt><dd>{SITE.legalName}</dd>
+        </dl>
+        <a class="btn btn--wa" href={waHref(`Hello, I saw the ${p.name} project on dubaipergola.com and would like something similar.`)} target="_blank" rel="noopener" data-track="whatsapp_click">Ask about a similar project</a>
+        <p class="muted src">Also published on our main company website: <a class="link" href={p.sourceUrl}>ecopergola.ae</a></p>
+      </aside>
+    </div>
+  </section>
+  {more.length > 0 && (
+    <section class="section section--stone" aria-labelledby="more-h">
+      <div class="wrap">
+        <h2 id="more-h">More projects</h2>
+        <div class="grid">{more.map((x) => <ProjectCard p={x} headingLevel="h3" />)}</div>
+        <p><a class="arrow-link" href="/projects/">All projects <span>→</span></a></p>
+      </div>
+    </section>
+  )}
   <CtaBand />
 </Base>
 <style>
-  .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .gallery { display: grid; gap: .75rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .gallery { grid-template-columns: repeat(3, 1fr); } .ph--lead { grid-column: span 2; grid-row: span 2; } }
+  .ph { margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--glass-border); aspect-ratio: 4 / 3; }
+  .ph--lead { aspect-ratio: auto; }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cols { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.6fr 1fr; } }
+  .scope { columns: 2 14rem; padding-left: 1.2rem; }
+  .rel { list-style: none; padding: 0; display: grid; gap: .6rem; }
+  .facts { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 1.75rem; align-self: start; }
+  .facts-t { font-size: var(--step-1); }
+  .facts dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0 0 1.5rem; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .src { font-size: .85rem; margin-top: 1rem; }
+  .grid { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

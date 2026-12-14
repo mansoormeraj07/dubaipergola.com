@@ -1,6 +1,6 @@
 # Keyword strategy and keyword-to-page map
 
-Full map: [`keyword-mapping.csv`](keyword-mapping.csv) (79 keywords, one row each, with intent, priority, target URL and overlap with the sister sites).
+Full map: [`keyword-mapping.csv`](keyword-mapping.csv) (85 keywords, one row each, with intent, priority, target URL and overlap with the sister sites).
 
 ## Data status (read this first)
 
@@ -13,7 +13,7 @@ To fill in real numbers: run `get_keyword_metrics` for the CSV's keyword column 
 1. **One primary topic per page.** Each service page owns one cluster (e.g. louvered + bioclimatic + louvre spelling variants). No two pages on this site target the same primary term.
 2. **Dubai first, honestly.** The domain already carries "Dubai". Copy mentions Dubai where natural, never as stuffing. Other emirates are handled through WhatsApp, not with location pages, until service there is confirmed.
 3. **No doorway pages.** No "pergola in [community]" pages with swapped place names. Communities are listed once, on the home page and in the enquiry form.
-4. **Avoid fighting ecopergola.ae with the same content.** Where ecopergola.ae already has a strong guide (cost, approvals, louvered vs fixed, maintenance, renovation, size), dubaipergola.com answers briefly in FAQs and does not publish a competing article. New guides cover gaps.
+4. **Never copy ecopergola.ae text.** Updated 2026-12-14: the owner wants dubaipergola.com to rank at the top, so it now has its own guides on cost, approvals and maintenance too, written from a different angle (homeowner checklists, quote comparison). Two company domains on page one is a win; duplicate text is not. Project pages are synced from ecopergola.ae automatically, but only the facts and photos are reused: the page text is generated here.
 5. **Products not confirmed are on HOLD.** Retractable / sliding-roof pergolas and wooden pergolas have no page until the owner confirms they are offered.
 
 ## Clusters and target pages

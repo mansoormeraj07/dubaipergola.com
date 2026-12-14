@@ -6,6 +6,8 @@ import Illustration from '../../components/Illustration.astro';
 import Icon from '../../components/Icon.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projectsForService } from '../../data/projects';
 import { SERVICES, CATEGORIES, servicePath, bySlug, type Service } from '../../data/services';
 import { waHref, telHref } from '../../config/site';
 import { breadcrumbList, serviceSchema, faqSchema } from '../../data/schema';
@@ -18,6 +20,7 @@ const cat = CATEGORIES[s.category];
 const path = servicePath(s);
 const crumbs = [{ name: 'Home', path: '/' }, { name: cat.label, path: cat.path }, { name: s.navLabel, path }];
 const related = s.related.map(bySlug).filter(Boolean) as Service[];
+const projects = projectsForService(s.slug);
 const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
 ---
 <Base
@@ -81,6 +84,17 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
     </div>
   </section>
 
+  {projects.length > 0 && (
+    <section class="section" aria-labelledby="proj-h">
+      <div class="wrap">
+        <p class="eyebrow">Our work</p>
+        <h2 id="proj-h">Completed projects with {s.navLabel.toLowerCase()}</h2>
+        <div class="pgrid">{projects.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
+        <p><a class="arrow-link" href="/projects/">See all projects <span>→</span></a></p>
+      </div>
+    </section>
+  )}
+
   {related.length > 0 && (
     <section class="section section--stone">
       <div class="wrap">
@@ -137,5 +151,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
   .rel-card:hover { transform: translateY(-4px); border-color: rgb(255 255 255 / .3); }
   .rel-art { background: rgb(255 255 255 / .04); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; }
   .rel-card h3 { margin: 0; }
+  .pgrid { display: grid; gap: 2rem; grid-template-columns: 1fr; margin: 2rem 0; }
+  @media (min-width: 760px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
   .rel-card .arrow-link { margin-top: auto; padding-top: .5rem; }
 </style>

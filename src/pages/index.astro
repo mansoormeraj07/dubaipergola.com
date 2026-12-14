@@ -14,9 +14,12 @@ import { localBusiness, faqSchema } from '../data/schema';
 const systems = byCategory('pergolas');
 const apps = byCategory('applications');
 const glassRooms = bySlug('glass-rooms')!;
+import ProjectCard from '../components/ProjectCard.astro';
+import { FEATURED, PROJECTS } from '../data/projects';
+const homeProjects = (FEATURED.length >= 3 ? FEATURED : PROJECTS).slice(0, 6);
 ---
 <Base
-  title="Pergola Dubai | Aluminium, Louvered & Glass Pergolas"
+  title="Pergola Dubai | Aluminium & Louvered Pergola Company"
   description="Made-to-measure aluminium, louvered, motorized and glass-roof pergolas and glass rooms for Dubai villas, rooftops and restaurants. Free site visit and itemised quote."
   path="/"
   schema={[localBusiness(), faqSchema(GENERAL_FAQS)]}
@@ -143,6 +146,19 @@ const glassRooms = bySlug('glass-rooms')!;
       </div>
     </div>
   </section>
+
+  <!-- PROJECTS (synced from ecopergola.ae) -->
+  {homeProjects.length > 0 && (
+    <section class="section" aria-labelledby="projects-h">
+      <div class="wrap">
+        <div class="head-row" data-reveal>
+          <div><p class="eyebrow">Recent work</p><h2 id="projects-h">Completed projects across Dubai</h2></div>
+          <a class="arrow-link" href="/projects/">All {PROJECTS.length} projects <span>→</span></a>
+        </div>
+        <div class="hp-grid">{homeProjects.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
+      </div>
+    </section>
+  )}
 
   <!-- PARENT COMPANY -->
   <section class="section section--tight parent" aria-labelledby="parent-h">
@@ -351,4 +367,7 @@ const glassRooms = bySlug('glass-rooms')!;
   .contact-list { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; }
   .contact-list a, .contact-list span { display: inline-flex; gap: .6rem; align-items: center; text-decoration: none; font-weight: 600; }
   .contact-list a:hover { color: var(--accent); }
+  .hp-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 2rem; }
+  @media (min-width: 700px) { .hp-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .hp-grid { grid-template-columns: repeat(3, 1fr); } }
 </style>

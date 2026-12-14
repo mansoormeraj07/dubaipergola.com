@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+/**
+ * Syncs completed projects (details + photos) from the main company website, ecopergola.ae.
+ *
+ *   node scripts/sync-projects.mjs            # fetch, download new photos, write src/data/eco-projects.json
+ *   node scripts/sync-projects.mjs --dry-run  # fetch and print, change nothing
+ *
+ * Runs daily in GitHub Actions (.github/workflows/sync-projects.yml). If anything changed, the workflow
+ * builds, checks and commits to main, then deploys.
+ *
+ * Safety rules:
+ *  - Only facts published on ecopergola.ae are copied (title, service, location, year, scope list, photos).
+ *  - If the source looks broken (no projects, or far fewer than last time), nothing is written and the run fails.
+ *  - A project without at least one photo is skipped.
+ */
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = process.env.SYNC_SOURCE || 'https://ecopergola.ae';
+const DATA = join(ROOT, 'src/data/eco-projects.json');
+const ASSETS = join(ROOT, 'src/assets/eco-projects');
+const DRY = process.argv.includes('--dry-run');
+const UA = 'Mozilla/5.0 (compatible; DubaiPergolaProjectSync/1.0; +https://dubaipergola.com/)';
+const MAX_PAGES = 20;
+const MAX_IMAGES = 12;
+
+// ───────────────────────── helpers ─────────────────────────
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url, binary = false) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': UA, accept: binary ? 'image/*' : 'text/html' }, redirect: 'follow' });
+      if (res.ok) return binary ? { type: res.headers.get('content-type') || '', buf: Buffer.from(await res.arrayBuffer()) } : await res.text();
+      if (res.status === 404) return null;
+      console.log(`  HTTP ${res.status} ${url} (try ${i + 1})`);
+    } catch (e) {
+      console.log(`  ${e.message} ${url} (try ${i + 1})`);
+    }
+    await sleep(1500 * (i + 1));
+  }
+  return null;
+}
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…' };
+export const decode = (s) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
+    e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)) : ENT[e.toLowerCase()] ?? m);
+export const text = (html) => decode(html.replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d|dt|dd|tr|td|th|span|section|ul|ol)>/gi, '\n').replace(/<[^>]+>/g, ' '))
+  .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+const clean = (s) => text(s).replace(/\n/g, ' ').trim();
+
+const KEEP_UPPER = new Set(['UAE', 'LLC', 'MBR', 'JVC', 'JLT', 'DIFC', 'RAK', 'II', 'III', 'IV', 'G+1', 'G+2']);
+const SMALL = new Set(['and', 'at', 'in', 'of', 'the', 'on', 'by', 'for', 'to']);
+/** "PRIVATE VILLA IN DUBAI HILLS" -> "Private Villa in Dubai Hills"; keeps codes such as C038, B4, 2B+G+16. */
+export function titleCase(s) {
+  const t = s.replace(/\s+/g, ' ').trim();
+  if (t !== t.toUpperCase()) return t; // already mixed case: trust the source
+  return t.split(' ').map((w, i) => {
+    if (KEEP_UPPER.has(w) || (/\d/.test(w) && !/[A-Z]{4,}/.test(w))) return w;
+    const lw = w.toLowerCase();
+    if (i > 0 && SMALL.has(lw)) return lw;
+    return lw.replace(/(^|[-(/&'’])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  }).join(' ');
+}
+
+// ───────────────────────── parsing ─────────────────────────
+/** Project slugs linked from a listing page, in page order. */
+export function listingSlugs(html) {
+  const out = [];
+  for (const m of html.matchAll(/href=["'](?:https?:\/\/(?:www\.)?ecopergola\.ae)?\/projects\/([a-z0-9][a-z0-9-]*)\/?["']/gi)) {
+    const s = m[1].toLowerCase();
+    if (!out.includes(s)) out.push(s);
+  }
+  return out;
+}
+export const pageLinks = (html) => [...new Set([...html.matchAll(/\/projects\?(?:[^"'#]*&(?:amp;)?)?page=(\d+)/gi)].map((m) => Number(m[1])))];
+
+const meta = (html, key) => {
+  const re1 = new RegExp(`<meta[^>]+(?:name|property)=["']${key}["'][^>]*content=["']([^"']*)["']`, 'i');
+  const re2 = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:name|property)=["']${key}["']`, 'i');
+  const m = html.match(re1) || html.match(re2);
+  return m ? decode(m[1]).trim() : '';
+};
+
+/** Value that follows a label such as "Location" in the visible text ("Location: X" or "Location\nX"). */
+function labelled(lines, labels) {
+  for (let i = 0; i < lines.length; i++) {
+    for (const label of labels) {
+      const re = new RegExp(`^${label}\\s*[:\\-–]?\\s*(.*)$`, 'i');
+      const m = lines[i].match(re);
+      if (!m) continue;
+      const v = (m[1] || lines[i + 1] || '').trim();
+      if (v && v.length < 80 && !/^(service|location|completed|year|photos?|client)\b/i.test(v)) return v;
+    }
+  }
+  return '';
+}
+
+/** Scope-of-work bullet points under the "About this project" heading (or the first content list). */
+function scopeList(html) {
+  const at = html.search(/About (this|the) project|Scope of work|Project scope/i);
+  if (at < 0) return [];
+  const chunk = html.slice(at, at + 15000);
+  const end = chunk.slice(20).search(/<h[1-3][\s>]|<\/section>|<footer/i);
+  const part = end > 0 ? chunk.slice(0, end + 20) : chunk;
+  const items = [...part.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((m) => clean(m[1])).filter((s) => s && s.length < 120);
+  if (items.length) return [...new Set(items)].slice(0, 20);
+  // fall back to short lines of text (some templates use <p> or <br>)
+  return text(part).split('\n').slice(1).filter((l) => l.length > 2 && l.length < 80 && !/^(about|project details|service|location|completed|photos?)\b/i.test(l)).slice(0, 12);
+}
+
+/** Photos of this project: full-size files in the /uploads/projects/<id>/ folder that holds the most of them. */
+function photos(html, slug) {
+  const found = [...html.matchAll(/\/uploads\/projects\/(\d+)\/([a-z0-9._-]+?\.(?:webp|jpe?g|png))/gi)].map((m) => ({ dir: m[1], file: m[2] }));
+  if (!found.length) return [];
+  const og = meta(html, 'og:image').match(/\/uploads\/projects\/(\d+)\//);
+  const score = new Map();
+  for (const f of found) if (!/-sm\./i.test(f.file)) score.set(f.dir, (score.get(f.dir) || 0) + 1);
+  const stem = slug.split('-').slice(0, 2).join('-');
+  let dir = og?.[1];
+  if (!dir) dir = [...score.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+  if (!dir) dir = found.find((f) => f.file.startsWith(stem))?.dir || found[0].dir;
+  const files = found.filter((f) => f.dir === dir).map((f) => f.file);
+  // full-size files, plus the full-size name of any thumbnail-only photo (a failed download is skipped later)
+  const list = files.map((f) => f.replace(/-sm\./i, '.'));
+  return [...new Set(list)].slice(0, MAX_IMAGES).map((file) => ({ dir, file }));
+}
+
+export function parseProject(html, slug) {
+  const lines = text(html).split('\n');
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const desc = meta(html, 'description');
+  const fromDesc = desc.match(/^(.+?) by Eco Pergola(?: in (.+?))?(?:, completed (\d{4}))?\./i) || [];
+  const rawTitle = (h1 && clean(h1[1])) || meta(html, 'og:title').split('|')[0].replace(/ in .*$/i, '') || slug.replace(/-/g, ' ');
+  const service = labelled(lines, ['Service', 'Category', 'Type']) || fromDesc[1] || '';
+  const location = labelled(lines, ['Location']) || fromDesc[2] || '';
+  const yearRaw = labelled(lines, ['Completed', 'Year', 'Completion']) || fromDesc[3] || '';
+  const year = (yearRaw.match(/\b(19|20)\d{2}\b/) || [])[0] || '';
+  return {
+    slug,
+    title: titleCase(rawTitle),
+    service: titleCase(service).replace(/^./, (c) => c.toUpperCase()),
+    location: location ? titleCase(location) : '',
+    year,
+    scope: scopeList(html),
+    sourceUrl: `${BASE}/projects/${slug}`,
+    images: photos(html, slug),
+  };
+}
+
+// ───────────────────────── main ─────────────────────────
+async function main() {
+  const previous = existsSync(DATA) ? JSON.parse(readFileSync(DATA, 'utf8')) : { projects: [] };
+
+  // 1. Listing pages
+  const slugs = [];
+  const seen = new Set([1]);
+  const queue = [1];
+  while (queue.length && seen.size <= MAX_PAGES) {
+    const n = queue.shift();
+    const html = await get(n === 1 ? `${BASE}/projects` : `${BASE}/projects?page=${n}`);
+    if (!html) { console.log(`listing page ${n}: no response`); continue; }
+    const found = listingSlugs(html);
+    console.log(`listing page ${n}: ${found.length} projects`);
+    for (const s of found) if (!slugs.includes(s)) slugs.push(s);
+    for (const p of pageLinks(html)) if (!seen.has(p)) { seen.add(p); queue.push(p); }
+  }
+
+  // 2. Detail pages
+  const projects = [];
+  for (const slug of slugs) {
+    const html = await get(`${BASE}/projects/${slug}`);
+    if (!html) { console.log(`- ${slug}: page not available, skipped`); continue; }
+    const p = parseProject(html, slug);
+    if (!p.images.length) { console.log(`- ${slug}: no photos found, skipped`); continue; }
+    console.log(`- ${slug}: "${p.title}" | ${p.service || '?'} | ${p.location || '?'} | ${p.year || '?'} | ${p.scope.length} scope | ${p.images.length} photos`);
+    projects.push(p);
+    await sleep(300);
+  }
+
+  // 3. Safety checks
+  const prevCount = previous.projects.length;
+  if (!projects.length) { console.error('\nNo projects parsed. Source site may be down or its layout changed. Nothing written.'); process.exit(1); }
+  if (prevCount >= 4 && projects.length < prevCount * 0.5) {
+    console.error(`\nOnly ${projects.length} projects parsed (last sync had ${prevCount}). Looks like a source problem. Nothing written.`);
+    process.exit(1);
+  }
+  if (DRY) { console.log(`\nDry run: ${projects.length} projects parsed.`); return; }
+
+  // 4. Photos
+  mkdirSync(ASSETS, { recursive: true });
+  for (const p of projects) {
+    const dir = join(ASSETS, p.slug);
+    mkdirSync(dir, { recursive: true });
+    const kept = [];
+    for (const img of p.images) {
+      const out = join(dir, img.file);
+      if (!existsSync(out)) {
+        const res = await get(`${BASE}/uploads/projects/${img.dir}/${img.file}`, true);
+        if (!res || !/^image\//.test(res.type) || res.buf.length < 3000) { console.log(`  photo failed: ${p.slug}/${img.file}`); continue; }
+        writeFileSync(out, res.buf);
+        console.log(`  saved ${p.slug}/${img.file} (${Math.round(res.buf.length / 1024)} KB)`);
+      }
+      kept.push(img.file);
+    }
+    // remove photos that are no longer on the source page
+    for (const f of readdirSync(dir)) if (!kept.includes(f)) { rmSync(join(dir, f)); console.log(`  removed ${p.slug}/${f}`); }
+    p.images = kept;
+  }
+  const live = projects.filter((p) => p.images.length);
+  // remove folders of projects that left the source site
+  for (const d of readdirSync(ASSETS)) if (statSync(join(ASSETS, d)).isDirectory() && !live.some((p) => p.slug === d)) { rmSync(join(ASSETS, d), { recursive: true }); console.log(`removed project folder ${d}`); }
+
+  // 5. Data file (syncedAt only changes when the content does, so unchanged runs make no commit)
+  const body = live.map(({ slug, title, service, location, year, scope, sourceUrl, images }) => ({ slug, title, service, location, year, scope, sourceUrl, images }));
+  const same = JSON.stringify(body) === JSON.stringify(previous.projects);
+  const out = { source: `${BASE}/projects`, syncedAt: same ? previous.syncedAt : new Date().toISOString().slice(0, 10), projects: body };
+  writeFileSync(DATA, JSON.stringify(out, null, 2) + '\n');
+  console.log(`\n${live.length} projects ${same ? '(no changes)' : 'written'} to src/data/eco-projects.json`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e); process.exit(1); });

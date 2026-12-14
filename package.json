@@ -15,7 +15,8 @@
     "test:form": "bash scripts/test-enquiry.sh dist",
     "test": "npm run build && npm run check:site && npm run test:form",
     "monitor": "node scripts/monitor.mjs https://dubaipergola.com",
-    "photos:import": "node scripts/import-photos.mjs"
+    "photos:import": "node scripts/import-photos.mjs",
+    "projects:sync": "node scripts/sync-projects.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
