@@ -138,7 +138,7 @@ const locations = [...SITE.serviceAreas, 'Other area in Dubai', 'Abu Dhabi', 'Sh
 </script>
 
 <style>
-  .form { display: grid; gap: 1.25rem; }
+  .form { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
   .grid { display: grid; gap: 1rem 1.25rem; grid-template-columns: 1fr; }
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } .field--full { grid-column: 1 / -1; } }
   .field { display: grid; gap: .4rem; }
@@ -146,13 +146,15 @@ const locations = [...SITE.serviceAreas, 'Other area in Dubai', 'Abu Dhabi', 'Sh
   label span[aria-hidden] { color: var(--accent); }
   .opt { font-weight: 450; color: var(--muted); }
   input, select, textarea {
-    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
-    border: 1px solid var(--line); border-radius: var(--radius); padding: .85rem .9rem; min-height: 50px;
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: rgb(255 255 255 / .05);
+    border: 1px solid rgb(255 255 255 / .18); border-radius: var(--radius); padding: .85rem .9rem; min-height: 50px;
     transition: border-color .2s, box-shadow .2s;
   }
   textarea { resize: vertical; min-height: 120px; }
   input[type='file'] { padding: .65rem; background: var(--stone); }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgb(138 90 46 / .18); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: rgb(255 255 255 / .08); box-shadow: 0 0 0 4px rgb(127 208 255 / .18); }
+  input::placeholder, textarea::placeholder { color: #8893b2; }
+  select option { background: #1c2541; color: var(--ink); }
   [aria-invalid='true'] { border-color: var(--err); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .privacy { font-size: .85rem; margin: 0; }

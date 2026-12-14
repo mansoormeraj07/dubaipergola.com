@@ -70,3 +70,16 @@ document.addEventListener('click', (e) => {
 });
 
 export {};
+
+// Cursor-lit glass: a soft light follows the pointer across cards (fine pointers only)
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const glowSel = '.sys, .card, .rel-card, .g, .why > div, .process li, .cta-inner, .app-art, .faq-item, .parent-grid, .quick, .result, .ral-preview';
+  document.querySelectorAll<HTMLElement>(glowSel).forEach((el) => {
+    el.setAttribute('data-glow', '');
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+}

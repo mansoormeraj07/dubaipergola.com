@@ -2,7 +2,7 @@
   "name": "Dubai Pergola",
   "short_name": "Dubai Pergola",
   "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }],
-  "theme_color": "#fbf9f6",
-  "background_color": "#fbf9f6",
+  "theme_color": "#161d33",
+  "background_color": "#161d33",
   "display": "browser"
 }

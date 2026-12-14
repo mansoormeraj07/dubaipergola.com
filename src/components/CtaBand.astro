@@ -20,8 +20,8 @@ const { title = 'Planning an outdoor space?', text = 'Send us a few photos and r
 </section>
 <style>
   .cta { padding-block: clamp(4rem, 8vw, 7rem); position: relative; overflow: hidden; }
-  .cta::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 46px, rgb(255 255 255 / .03) 46px 48px); pointer-events: none; }
-  .cta-inner { display: grid; gap: 2rem; align-items: end; position: relative; z-index: 1; }
+  .cta::after { content: ''; position: absolute; width: 60vmax; height: 60vmax; right: -20vmax; top: -30vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(127 208 255 / .18), transparent); pointer-events: none; }
+  .cta-inner { display: grid; gap: 2rem; align-items: end; position: relative; z-index: 1; padding: clamp(1.75rem, 4vw, 3.5rem); background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
   @media (min-width: 900px) { .cta-inner { grid-template-columns: 1.3fr 1fr; } }
   h2 { max-width: 18ch; }
   .cta-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
