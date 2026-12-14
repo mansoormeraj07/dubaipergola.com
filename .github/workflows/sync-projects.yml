@@ -29,13 +29,13 @@ jobs:
       - name: Build and check before committing
         if: steps.run.outcome == 'success'
         run: |
-          if git diff --quiet && [ -z "$(git status --porcelain src/assets/eco-projects)" ]; then echo "No changes"; exit 0; fi
+          if git diff --quiet; then echo "No changes"; exit 0; fi
           npm run build
           npm run check:site
       - id: commit
         if: steps.run.outcome == 'success'
         run: |
-          git add -A src/data/eco-projects.json src/assets/eco-projects
+          git add -A src/data/eco-projects.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
