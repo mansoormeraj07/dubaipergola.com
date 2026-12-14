@@ -33,7 +33,7 @@ NEW_LIST="$(mktemp)"
 ( cd "$SRC" && find . -type f ! -path './.git/*' ! -name '.cpanel.yml' ! -name '.cpanel-deploy.sh' | sed 's#^\./##' | sort ) > "$NEW_LIST"
 
 # 4) Copy files (overwrite, never delete here)
-( cd "$SRC" && tar -cf - --exclude='./.git' --exclude='./.cpanel.yml' --exclude='./.cpanel-deploy.sh' . ) | ( cd "$DEPLOYPATH" && tar -xf - --no-same-owner )
+( cd "$SRC" && tar -cf - --exclude='./.git' --exclude='./.cpanel.yml' --exclude='./.cpanel-deploy.sh' . ) | ( cd "$DEPLOYPATH" && tar -xf - --no-same-owner --no-overwrite-dir )
 if [ -n "$HANDLER" ]; then printf '\n%s\n' "$HANDLER" >> "$DEPLOYPATH/.htaccess"; fi
 
 # 5) Remove files that the previous deploy created but the new build no longer has

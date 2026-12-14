@@ -2,7 +2,7 @@
 # cPanel cron: daily server-side checks. Prints only when something needs attention,
 # so cPanel's cron email (MAILTO) only arrives when there is a problem.
 PRIVATE="$HOME/dubaipergola-private"
-DEPLOYPATH="${DEPLOYPATH:-$HOME/dubaipergola.com}"
+DEPLOYPATH="${DEPLOYPATH:-$HOME/public_html}"
 unsent=$(find "$PRIVATE/enquiries" -name '*.unsent' -mtime -2 2>/dev/null | wc -l)
 [ "$unsent" -gt 0 ] && echo "ATTENTION: $unsent enquiry email(s) failed to send in the last 48h. Records are in $PRIVATE/enquiries/ (.json files)."
 code=$(curl -s -o /dev/null -w '%{http_code}' https://dubaipergola.com/)
