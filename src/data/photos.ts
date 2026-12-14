@@ -21,11 +21,4 @@ export const PHOTOS: Record<string, PhotoEntry> = {
     ownProject: false, // confirm with the owner before switching to true
     source: 'https://ecopergola.ae/assets/img/hero-louvered-pergola-dubai-1920.webp',
   },
-  'neem-lounge': {
-    file: 'neem-lounge-restaurant-pergola-dubai.webp',
-    alt: 'Pergola over the outdoor seating at Neem Lounge Restaurant and Cafe',
-    caption: 'Neem Lounge Restaurant & Cafe, pergola terrace',
-    ownProject: true,
-    source: 'https://ecopergola.ae/uploads/projects/24/neem-lounge-restaurant-cafe-dadb4c-sm.webp',
-  },
 };

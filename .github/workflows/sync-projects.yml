@@ -1,0 +1,43 @@
+# Pulls completed projects (photos + details) from ecopergola.ae into this site, commits any changes to main
+# and rebuilds production. Runs daily, when the sync script changes, or on demand.
+name: Sync projects from ecopergola.ae
+on:
+  schedule:
+    - cron: '30 1 * * *'   # daily 05:30 Dubai time
+  push:
+    branches: [main]
+    paths: ['scripts/sync-ecopergola.mjs', '.github/workflows/sync-projects.yml']
+  pull_request:
+    paths: ['scripts/sync-ecopergola.mjs', '.github/workflows/sync-projects.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: sync-projects, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }} }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Check ecopergola.ae can be read (pull requests only)
+        if: github.event_name == 'pull_request'
+        run: node scripts/sync-ecopergola.mjs --dry-run | head -40
+      - name: Sync
+        if: github.event_name != 'pull_request'
+        run: node scripts/sync-ecopergola.mjs
+      - name: Commit changes and rebuild production
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add -A src/data/eco-projects.json src/assets/projects
+          if git diff --cached --quiet; then echo "No project changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sync projects from ecopergola.ae"
+          git pull -q --rebase origin main && git push origin HEAD:main
+          # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the production build directly.
+          gh workflow run deploy.yml --ref main

@@ -1,0 +1,25 @@
+---
+/** A synced project photo (src/assets/projects/<slug>/NN.webp), optimised to AVIF/WebP at build time. */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Illustration from './Illustration.astro';
+import type { IllustrationProps } from './illustration-types';
+
+interface Props { file?: string; alt: string; sizes?: string; eager?: boolean; illustration?: IllustrationProps; class?: string }
+const { file, alt, sizes = '(min-width: 900px) 33vw, 100vw', eager = false, illustration = { roof: 'louvres', scene: 'terrace' }, class: cls } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/**/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const img = file ? files[`../assets/projects/${file}`]?.default : undefined;
+---
+<figure class:list={['pp', cls, img ? 'pp--photo' : 'pp--drawing']}>
+  {img ? (
+    <Picture src={img} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  ) : (
+    <Illustration {...illustration} title={alt} />
+  )}
+</figure>
+<style>
+  .pp { margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--glass-border); aspect-ratio: 4 / 3; }
+  .pp--photo :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pp--drawing { background: var(--glass); padding: 1rem; color: #dbe5ff; display: grid; place-items: center; }
+</style>

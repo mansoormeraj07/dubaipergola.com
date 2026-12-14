@@ -9,6 +9,8 @@ import CtaBand from '../../components/CtaBand.astro';
 import { SERVICES, CATEGORIES, servicePath, bySlug, type Service } from '../../data/services';
 import { waHref, telHref } from '../../config/site';
 import { breadcrumbList, serviceSchema, faqSchema } from '../../data/schema';
+import ProjectPhoto from '../../components/ProjectPhoto.astro';
+import { projectsForService, projectName, projectPath } from '../../data/eco-projects';
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { category: CATEGORIES[s.category].path.replaceAll('/', ''), slug: s.slug }, props: { s } }));
@@ -18,6 +20,7 @@ const cat = CATEGORIES[s.category];
 const path = servicePath(s);
 const crumbs = [{ name: 'Home', path: '/' }, { name: cat.label, path: cat.path }, { name: s.navLabel, path }];
 const related = s.related.map(bySlug).filter(Boolean) as Service[];
+const work = projectsForService(s.slug).slice(0, 3);
 const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
 ---
 <Base
@@ -80,6 +83,25 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
       </article>
     </div>
   </section>
+
+  {work.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <p class="eyebrow">Our work</p>
+        <h2>Recent projects</h2>
+        <div class="rel">
+          {work.map((p) => (
+            <a class="rel-card" href={projectPath(p)} data-reveal>
+              <ProjectPhoto file={p.photos[0]?.file} alt={`${projectName(p)}, ${p.service.toLowerCase()}`} sizes="(min-width: 760px) 33vw, 100vw" />
+              <h3>{projectName(p)}</h3>
+              <p class="muted">{p.service}{p.year && ` · ${p.year}`}</p>
+              <span class="arrow-link">View photos <span>→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   {related.length > 0 && (
     <section class="section section--stone">

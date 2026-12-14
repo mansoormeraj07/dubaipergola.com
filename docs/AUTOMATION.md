@@ -32,3 +32,16 @@ There is **no automatic content generation or publishing**. New guides are Markd
 - No cron that rewrites pages or meta tags.
 - No automatic IndexNow pings (manual command in DEPLOYMENT.md §8 until a key is approved).
 - No third-party uptime service (would need an account); the GitHub monitor covers it at no cost.
+
+## Project sync from ecopergola.ae
+
+`.github/workflows/sync-projects.yml` runs `scripts/sync-ecopergola.mjs` every day at 05:30 Dubai time (and on demand from the Actions tab).
+It reads https://ecopergola.ae/projects, keeps the projects that fit this site and downloads up to 8 photos each:
+
+- **Pergola projects**: service Pergolas, Louvers or Skylights & domes, or any project whose published scope mentions pergolas, gazebos, glass rooms or louvres.
+- **Glass and aluminium projects**: service Doors and windows or Glass partitions.
+- Curtain walls, cladding, handrails, metal works and showers stay on ecopergola.ae only (the Projects page links there).
+
+Output: `src/data/eco-projects.json` and `src/assets/projects/<slug>/NN.webp`. Pages: `/projects/`, `/projects/<slug>/` and a "Recent projects" block on matching service pages.
+If anything changed, the workflow commits to `main` and starts the production build. If ecopergola.ae can't be read, the run fails and the site keeps its current projects.
+To add or change a project, publish it on ecopergola.ae; it appears here after the next run.

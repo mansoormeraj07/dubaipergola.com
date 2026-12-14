@@ -645,7 +645,7 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Related work',
-        html: `<p>Our team’s pergola work includes a restaurant and café terrace project, Neem Lounge, listed on our main company website, ${L('https://ecopergola.ae/projects', 'ecopergola.ae')}.</p>`,
+        html: `<p>Our team’s pergola work includes a restaurant and café terrace project, ${L('/projects/neem-lounge-restaurant-cafe/', 'Neem Lounge Restaurant & Cafe')}. More of our team’s work is on the ${L('/projects/', 'projects page')}.</p>`,
       },
     ],
     faqs: [

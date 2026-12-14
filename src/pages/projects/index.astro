@@ -1,43 +1,67 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Visual from '../../components/Visual.astro';
+import ProjectPhoto from '../../components/ProjectPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { breadcrumbList } from '../../data/schema';
-import { SITE } from '../../config/site';
-const projects = await getCollection('projects');
+import { SITE, abs } from '../../config/site';
+import { ECO_PROJECTS, projectName, projectPath, type EcoProject } from '../../data/eco-projects';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }];
+const pergola = ECO_PROJECTS.filter((p) => p.group === 'pergola');
+const glass = ECO_PROJECTS.filter((p) => p.group === 'glass');
+const groups: { id: string; eyebrow: string; title: string; text: string; items: EcoProject[] }[] = [
+  { id: 'pergolas', eyebrow: 'Pergolas', title: 'Pergola and shade projects', text: 'Louvered, bioclimatic and fixed pergolas our team has built for villas and restaurants.', items: pergola },
+  { id: 'glass', eyebrow: 'Glass and aluminium', title: 'Sliding glass, doors and windows', text: 'Slim sliding doors, folding doors and aluminium glazing, often installed alongside a pergola or glass room.', items: glass },
+].filter((g) => g.items.length);
+const itemList = {
+  '@type': 'ItemList',
+  name: 'Pergola and glass projects in Dubai',
+  itemListElement: ECO_PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(projectPath(p)), name: projectName(p) })),
+};
 ---
-<Base title="Pergola Projects in Dubai | Dubai Pergola" description="Pergola and outdoor projects by our team in Dubai. We only show work we have completed, with photos and details confirmed by the project team." path="/projects/" schema={[breadcrumbList(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow="Projects" title="Selected work" lede="We only publish projects we have built ourselves, with real photographs. This page is growing as project records and photos are approved for publication." />
+<Base title="Pergola Projects in Dubai | Completed Work | Dubai Pergola" description="Completed pergola, glass room and sliding glass projects by our Dubai team, with real photos of villas and restaurants across Dubai and the UAE." path="/projects/" schema={[breadcrumbList(crumbs), itemList]}>
+  <PageHero crumbs={crumbs} eyebrow="Projects" title="Completed work in Dubai" lede={`Real projects by the ${SITE.legalName} team, with photos of the finished work. This page updates automatically when a new project is published.`} />
+  {groups.map((g) => (
+    <section class="section" id={g.id}>
+      <div class="wrap">
+        <p class="eyebrow">{g.eyebrow}</p>
+        <h2>{g.title}</h2>
+        <p class="muted lead">{g.text}</p>
+        <div class="grid">
+          {g.items.map((p, i) => (
+            <a class="card" href={projectPath(p)} data-reveal>
+              <ProjectPhoto file={p.photos[0]?.file} alt={`${projectName(p)}, ${p.service.toLowerCase()} by our team`} eager={i === 0 && g.id === 'pergolas'} />
+              <p class="eyebrow">{p.service}{p.year && ` · ${p.year}`}</p>
+              <h3>{projectName(p)}</h3>
+              {p.scope.length > 0 && <p class="muted">{p.scope.slice(0, 4).join(', ')}</p>}
+              <span class="arrow-link">View {p.photos.length} photos <span>→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
   <section class="section">
-    <div class="wrap grid">
-      {projects.map((p) => {
-        const href = !p.data.draft ? `/projects/${p.id}/` : p.data.externalUrl;
-        return (
-          <article class="card" data-reveal>
-            <Visual photo={p.data.photos[0]} title={`Drawing representing ${p.data.title}`} illustration={{ roof: 'louvres', sides: 'open', scene: 'restaurant', lights: true }} sizes="(min-width: 900px) 33vw, 100vw" />
-            <p class="eyebrow">{p.data.type}</p>
-            <h2>{p.data.title}</h2>
-            <p class="muted">{p.data.description}{p.data.location && ` ${p.data.location}.`}</p>
-            {href && <a class="arrow-link" href={href} rel={p.data.draft ? 'noopener' : undefined}>{p.data.draft ? 'View the project record on ecopergola.ae' : 'View project'} <span>→</span></a>}
-          </article>
-        );
-      })}
-      <aside class="card more">
+    <div class="wrap">
+      <aside class="more">
         <h2>More of our team’s work</h2>
-        <p class="muted">Dubai Pergola is part of {SITE.legalName}. Our wider aluminium and glass portfolio, including villas, facades and commercial projects, is published on our main company website.</p>
-        <a class="btn btn--ghost" href="https://ecopergola.ae/projects">See projects on ecopergola.ae</a>
+        <p class="muted">Dubai Pergola is part of {SITE.legalName}. Facades, curtain walls, cladding and handrail projects are published on our main company website.</p>
+        <a class="btn btn--ghost" href="https://ecopergola.ae/projects">See all projects on ecopergola.ae</a>
       </aside>
     </div>
   </section>
-  <CtaBand title="Want to see similar work in person?" text="Ask us on WhatsApp. Where clients agree, we can share more photos of comparable projects." />
+  <CtaBand title="Want something similar?" text="Send us photos of your space on WhatsApp. We visit, measure and send a clear quotation." />
 </Base>
 <style>
-  .grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  .card h2 { font-size: var(--step-2); }
-  .card .eyebrow { margin-top: 1.25rem; margin-bottom: .5rem; }
-  .more { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 2rem; align-self: start; }
+  .lead { max-width: 60ch; }
+  .grid { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-top: 2rem; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card { text-decoration: none; display: flex; flex-direction: column; }
+  .card .eyebrow { margin: 1.1rem 0 .4rem; }
+  .card h3 { font-size: var(--step-1); margin: 0 0 .4rem; }
+  .card p.muted { margin: 0 0 .6rem; font-size: .92rem; }
+  .card .arrow-link { margin-top: auto; }
+  .card:hover h3 { color: var(--accent); }
+  .more { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 2rem; max-width: 760px; }
 </style>

@@ -1,36 +1,101 @@
 ---
-import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Visual from '../../components/Visual.astro';
+import ProjectPhoto from '../../components/ProjectPhoto.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { bySlug, servicePath } from '../../data/services';
+import { bySlug, servicePath, type Service } from '../../data/services';
 import { breadcrumbList } from '../../data/schema';
+import { abs } from '../../config/site';
+import { ECO_PROJECTS, projectName, projectPath, projectKind, projectDescription, type EcoProject } from '../../data/eco-projects';
 
-// Only projects with draft: false (confirmed details + approved photos) get a page.
-export async function getStaticPaths() {
-  const items = await getCollection('projects', (p) => !p.data.draft);
-  return items.map((p) => ({ params: { slug: p.id }, props: { p } }));
+export function getStaticPaths() {
+  return ECO_PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
-const { p } = Astro.props;
-const { Content } = await render(p);
-const path = `/projects/${p.id}/`;
-const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name: p.data.title, path }];
-const services = p.data.services.map(bySlug).filter((x) => !!x);
+const { p } = Astro.props as { p: EcoProject };
+const name = projectName(p);
+const path = projectPath(p);
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }, { name, path }];
+const services = p.related.map(bySlug).filter(Boolean) as Service[];
+const others = ECO_PROJECTS.filter((x) => x.slug !== p.slug).sort((a, b) => Number(b.group === p.group) - Number(a.group === p.group)).slice(0, 3);
+const description = projectDescription(p);
+const facts = [['Service', p.service], ['Location', p.location], ['Completed', p.year], ['Photos', String(p.photos.length)]].filter(([, v]) => v) as [string, string][];
+const metaTitle = `${name} | ${p.group === 'pergola' ? 'Pergola Project' : 'Glass Project'} Dubai`;
+const schema = [
+  breadcrumbList(crumbs),
+  {
+    '@type': 'ImageGallery',
+    name,
+    description,
+    url: abs(path),
+    about: p.service,
+    ...(p.location ? { contentLocation: { '@type': 'Place', name: `${p.location}, Dubai` } } : {}),
+  },
+];
 ---
-<Base title={`${p.data.title} | Pergola Project`} description={p.data.description} path={path} schema={[breadcrumbList(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow={p.data.type} title={p.data.title} lede={p.data.description} />
+<Base title={metaTitle.length <= 65 ? metaTitle : name.length <= 65 ? name : name.slice(0, 62).replace(/\s+\S*$/, "") + "…"} description={description.slice(0, 160)} path={path} schema={schema}>
+  <PageHero crumbs={crumbs} eyebrow={projectKind(p)} title={name} lede={description} />
   <section class="section">
     <div class="wrap">
       <div class="gallery">
-        {p.data.photos.map((k) => <Visual photo={k} title={p.data.title} illustration={{ roof: 'louvres', scene: 'terrace' }} />)}
+        {p.photos.map((ph, i) => (
+          <ProjectPhoto file={ph.file} alt={`${name}: ${p.service.toLowerCase()}, photo ${i + 1} of ${p.photos.length}`} eager={i === 0}
+            sizes={i === 0 ? '(min-width: 900px) 66vw, 100vw' : '(min-width: 900px) 33vw, 100vw'} class={i === 0 ? 'first' : undefined} />
+        ))}
       </div>
-      <div class="prose" style="margin-top:3rem"><Content /></div>
-      {services.length > 0 && <p>Related: {services.map((s, i) => <>{i > 0 && ', '}<a class="link" href={servicePath(s!)}>{s!.navLabel}</a></>)}</p>}
+      <div class="info">
+        <div>
+          <h2>Project details</h2>
+          <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+        </div>
+        {p.scope.length > 0 && (
+          <div>
+            <h2>Scope of work</h2>
+            <ul class="scope">{p.scope.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        )}
+        {services.length > 0 && (
+          <div>
+            <h2>Related services</h2>
+            <ul class="scope">{services.map((s) => <li><a class="link" href={servicePath(s)}>{s.navLabel}</a></li>)}</ul>
+          </div>
+        )}
+      </div>
+      <p class="muted src">This project is also listed on our main company website, <a class="link" href={p.sourceUrl}>ecopergola.ae</a>.</p>
     </div>
   </section>
-  <CtaBand />
+  {others.length > 0 && (
+    <section class="section section--stone">
+      <div class="wrap">
+        <p class="eyebrow">More projects</p>
+        <h2>Other work by our team</h2>
+        <div class="more">
+          {others.map((o) => (
+            <a class="card" href={projectPath(o)}>
+              <ProjectPhoto file={o.photos[0]?.file} alt={projectName(o)} />
+              <h3>{projectName(o)}</h3>
+              <span class="arrow-link">View project <span>→</span></span>
+            </a>
+          ))}
+        </div>
+        <p><a class="arrow-link" href="/projects/">All projects <span>→</span></a></p>
+      </div>
+    </section>
+  )}
+  <CtaBand title="Want something similar?" text="Send us photos of your space on WhatsApp. We visit, measure and send a clear quotation." />
 </Base>
 <style>
-  .gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .gallery { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .gallery { grid-template-columns: repeat(3, 1fr); } .gallery :global(.first) { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; } }
+  .info { display: grid; gap: 2.5rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .info { grid-template-columns: repeat(3, 1fr); } }
+  .info h2 { font-size: var(--step-1); }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.5rem; margin: 0; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .scope { padding-left: 1.1rem; margin: 0; display: grid; gap: .35rem; }
+  .src { margin-top: 2.5rem; font-size: .9rem; }
+  .more { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin: 2rem 0; }
+  @media (min-width: 760px) { .more { grid-template-columns: repeat(3, 1fr); } }
+  .card { text-decoration: none; display: flex; flex-direction: column; gap: .6rem; }
+  .card h3 { margin: .4rem 0 0; font-size: var(--step-1); }
 </style>
