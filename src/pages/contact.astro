@@ -8,7 +8,7 @@ import { breadcrumbList, localBusiness } from '../data/schema';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }];
 ---
 <Base title="Contact Dubai Pergola | WhatsApp, Call or Email" description={`Contact Dubai Pergola about a pergola or glass room in Dubai. WhatsApp or call ${SITE.phoneDisplay}, email ${SITE.email}, or send the enquiry form.`} path="/contact/" schema={[breadcrumbList(crumbs), localBusiness(), { '@type': 'ContactPage', name: 'Contact Dubai Pergola' }]}>
-  <PageHero crumbs={crumbs} eyebrow="Contact" title="Talk to us about your space" lede="The quickest way to a first budget is WhatsApp: send a few photos and rough sizes. Prefer to talk? Call us during working hours." />
+  <PageHero crumbs={crumbs} eyebrow="Contact" title="Contact Dubai Pergola" lede="The quickest way to a first budget is WhatsApp: send a few photos and rough sizes. Prefer to talk? Call us during working hours." />
   <section class="section">
     <div class="wrap split">
       <div class="channels">
@@ -20,7 +20,7 @@ const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/
         <div class="ch"><Icon name="clock" /><span><strong>Hours</strong>{SITE.hours.label}</span></div>
         <p class="muted small">Site visits are by appointment. Please contact us before visiting the workshop.</p>
       </div>
-      <div><h2>Send an enquiry</h2><EnquiryForm id="contact-enquiry" /></div>
+      <div><h2>Send a pergola enquiry</h2><EnquiryForm id="contact-enquiry" /></div>
     </div>
   </section>
 </Base>
