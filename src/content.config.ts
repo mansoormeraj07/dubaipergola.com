@@ -17,18 +17,4 @@ const guides = defineCollection({
   }),
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    location: z.string().optional(),
-    type: z.string(),
-    services: z.array(z.string()).default([]),
-    photos: z.array(z.string()).default([]), // keys from src/data/photos.ts
-    externalUrl: z.string().url().optional(),
-    draft: z.boolean().default(true), // stays unpublished until details and photos are confirmed
-  }),
-});
-
-export const collections = { guides, projects };
+export const collections = { guides };

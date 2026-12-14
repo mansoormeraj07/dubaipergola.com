@@ -23,11 +23,25 @@ A failed build never reaches `production`, because the publish step runs only af
 
 Problems found by the GitHub monitor open (or update) an issue labelled `monitor`; GitHub emails the repository owner. cPanel cron emails only when a script prints a problem.
 
-## C. Content publishing
+## C. Project sync from ecopergola.ae (automatic)
+
+`.github/workflows/sync-projects.yml` runs `scripts/sync-projects.mjs` daily at 05:40 Dubai time, after every merge to `main`, and on demand (Actions → "Sync projects from ecopergola.ae" → Run workflow).
+
+1. Reads every page of https://ecopergola.ae/projects and each project page.
+2. Copies only published facts: title, service, location, completion year, scope list and photos (full size, into `src/assets/eco-projects/<slug>/`; Astro makes responsive WebP at build).
+3. Writes `src/data/eco-projects.json`. Do not edit it by hand.
+4. If anything changed: builds, runs `check:site`, commits to `main` and deploys (calls `deploy.yml`).
+5. If the source is down or its layout changes (no projects, or under half of last time), nothing is written, the run fails and an issue labelled `project-sync` is opened.
+
+Projects removed from ecopergola.ae are removed here too. Pages: `/projects/`, `/projects/<slug>/`, a "Recent work" strip on the home page and "Completed projects" on matching service pages (pergola, glass room and sliding-glass work is matched by keywords in the service and scope).
+
+**The daily schedule only runs when `main` is the repository's default branch** (GitHub runs scheduled workflows from the default branch). Until then the sync runs after each merge to `main` and on demand.
+
+## D. Content publishing
 
 There is **no automatic content generation or publishing**. New guides are Markdown files in `src/content/guides/`. Set `draft: true` while writing; a person reviews and sets `draft: false`; merging to `main` publishes. To schedule a post, merge it on the day you want it live.
 
-## D. What was deliberately not automated
+## E. What was deliberately not automated
 
 - No cron that rewrites pages or meta tags.
 - No automatic IndexNow pings (manual command in DEPLOYMENT.md §8 until a key is approved).

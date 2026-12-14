@@ -51,8 +51,8 @@ cafe outdoor seating shade dubai,Commercial,P3,/applications/restaurant-hotel-pe
 car parking pergola dubai,Commercial,P2,/applications/car-parking-pergolas/,Medium: /services/car-parking-pergola-dubai,not collected,not collected,
 car port pergola dubai,Commercial,P3,/applications/car-parking-pergolas/,Medium,not collected,not collected,
 carport dubai aluminium,Commercial,P3,/applications/car-parking-pergolas/,Low,not collected,not collected,
-pergola price dubai,Commercial / Info,P1,/faq/,High: ecopergola guide pergola-cost-dubai,not collected,not collected,
-pergola cost dubai,Info,P1,/faq/,High,not collected,not collected,
+pergola price dubai,Commercial / Info,P1,/guides/pergola-cost-dubai/,High: ecopergola guide pergola-cost-dubai,not collected,not collected,2026-12-14: own guide (different angle from ecopergola: quote comparison checklist)
+pergola cost dubai,Info,P1,/guides/pergola-cost-dubai/,High,not collected,not collected,
 louvered pergola price dubai,Commercial / Info,P2,/pergolas/louvered-pergolas/,Medium,not collected,not collected,
 glass room price dubai,Commercial / Info,P2,/glass-aluminium/glass-rooms/,Low,not collected,not collected,
 which pergola is best,Info,P2,/pergola-finder/,Medium: ecopergola guide best-pergola-for-dubai,not collected,not collected,
@@ -67,14 +67,20 @@ ral colour pergola,Info,P3,/guides/choosing-a-pergola-colour/,None,not collected
 pergola lighting ideas,Info,P2,/guides/pergola-lighting/,None,not collected,not collected,
 led pergola lighting dubai,Commercial / Info,P3,/guides/pergola-lighting/,None,not collected,not collected,
 pergola planning checklist,Info,P3,/guides/pergola-planning-checklist/,None,not collected,not collected,
-pergola permission dubai community,Info,P2,/faq/,High: ecopergola guide pergola-approval-dubai-communities,not collected,not collected,
+pergola permission dubai community,Info,P2,/guides/pergola-approval-dubai-communities/,High: ecopergola guide pergola-approval-dubai-communities,not collected,not collected,2026-12-14: own guide
 pergola dubai hills,Local,P3,/applications/villa-pergolas/ (area list),No dedicated area pages (avoid doorway pages),not collected,not collected,
 pergola palm jumeirah,Local,P3,/applications/villa-pergolas/ (area list),As above,not collected,not collected,
 pergola arabian ranches,Local,P3,/applications/villa-pergolas/ (area list),As above,not collected,not collected,
 pergola abu dhabi,Local,P4,/contact/ (other emirates via WhatsApp),Only if service is confirmed for Abu Dhabi,not collected,not collected,
 pergola sharjah,Local,P4,/contact/,Only if service confirmed,not collected,not collected,
 pergola repair dubai,Commercial,P3,/faq/,Medium: ecopergola guide pergola-renovation-dubai,not collected,not collected,
-pergola maintenance dubai,Info,P3,/pergolas/motorized-pergolas/,Medium: ecopergola guide,not collected,not collected,
+pergola maintenance dubai,Info,P3,/guides/pergola-maintenance-dubai/,Medium: ecopergola guide,not collected,not collected,2026-12-14: own guide
 retractable pergola dubai,Commercial,HOLD,(no page),Product not confirmed as offered; create only after owner confirms,not collected,not collected,
 sliding roof pergola dubai,Commercial,HOLD,(no page),Product not confirmed; see retractable,not collected,not collected,
 wooden pergola dubai,Commercial,HOLD,(no page),Not offered (aluminium only); wood-effect finish mentioned in colour guide,not collected,not collected,
+pergola design ideas dubai,Info,P2,/guides/pergola-design-ideas-dubai/,Low,not collected,not collected,2026-12-14
+modern pergola ideas,Info,P3,/guides/pergola-design-ideas-dubai/,Low,not collected,not collected,2026-12-14
+pergola noc dubai,Info,P3,/guides/pergola-approval-dubai-communities/,Medium,not collected,not collected,2026-12-14
+pergola cleaning dubai,Info,P3,/guides/pergola-maintenance-dubai/,Low,not collected,not collected,2026-12-14
+pergola projects dubai,Commercial,P2,/projects/,Medium: ecopergola /projects,not collected,not collected,2026-12-14: project pages auto-synced from ecopergola.ae
+pergola company dubai hills,Local,P3,/projects/ (project pages with real locations),Medium,not collected,not collected,2026-12-14: real project locations instead of doorway pages

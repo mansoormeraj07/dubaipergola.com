@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call: # used by sync-projects.yml after it commits new projects
 permissions:
   contents: write
 concurrency: { group: production, cancel-in-progress: false }
@@ -13,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main } # always publish the latest main (a sync job may have just committed to it)
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - uses: shivammathur/setup-php@v2

@@ -1,0 +1,62 @@
+# Copies new and updated projects (details + photos) from ecopergola.ae into this site, then deploys.
+# Runs daily (schedule needs main as the repo's default branch), after every merge to main, and on demand. If the source site is down or its layout changes, the run fails without changing
+# anything and opens an issue labelled "project-sync".
+name: Sync projects from ecopergola.ae
+on:
+  schedule:
+    - cron: '40 1 * * *'   # daily 01:40 UTC (05:40 Dubai)
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  issues: write
+concurrency: { group: project-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - id: run
+        run: node scripts/sync-projects.mjs 2>&1 | tee sync.txt; exit ${PIPESTATUS[0]}
+        continue-on-error: true
+      - name: Build and check before committing
+        if: steps.run.outcome == 'success'
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain src/assets/eco-projects)" ]; then echo "No changes"; exit 0; fi
+          npm ci
+          npm run build
+          npm run check:site
+      - id: commit
+        if: steps.run.outcome == 'success'
+        run: |
+          git add -A src/data/eco-projects.json src/assets/eco-projects
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Sync projects from ecopergola.ae ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Open or update an issue on failure
+        if: steps.run.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = require('fs').readFileSync('sync.txt', 'utf8').slice(-60000);
+            const title = 'Project sync from ecopergola.ae failed';
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'project-sync' });
+            if (data.length) await github.rest.issues.createComment({ ...context.repo, issue_number: data[0].number, body: '```\n' + body + '\n```' });
+            else await github.rest.issues.create({ ...context.repo, title, labels: ['project-sync'], body: '```\n' + body + '\n```' });
+      - if: steps.run.outcome == 'failure'
+        run: exit 1
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: write

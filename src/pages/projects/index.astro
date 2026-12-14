@@ -1,43 +1,46 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import Visual from '../../components/Visual.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { breadcrumbList } from '../../data/schema';
-import { SITE } from '../../config/site';
-const projects = await getCollection('projects');
+import { SITE, abs } from '../../config/site';
+import { PROJECTS, FEATURED, OTHER } from '../../data/projects';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects/' }];
+const itemList = {
+  '@type': 'ItemList',
+  name: 'Completed projects',
+  itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p.path), name: p.name })),
+};
 ---
-<Base title="Pergola Projects in Dubai | Dubai Pergola" description="Pergola and outdoor projects by our team in Dubai. We only show work we have completed, with photos and details confirmed by the project team." path="/projects/" schema={[breadcrumbList(crumbs)]}>
-  <PageHero crumbs={crumbs} eyebrow="Projects" title="Selected work" lede="We only publish projects we have built ourselves, with real photographs. This page is growing as project records and photos are approved for publication." />
-  <section class="section">
-    <div class="wrap grid">
-      {projects.map((p) => {
-        const href = !p.data.draft ? `/projects/${p.id}/` : p.data.externalUrl;
-        return (
-          <article class="card" data-reveal>
-            <Visual photo={p.data.photos[0]} title={`Drawing representing ${p.data.title}`} illustration={{ roof: 'louvres', sides: 'open', scene: 'restaurant', lights: true }} sizes="(min-width: 900px) 33vw, 100vw" />
-            <p class="eyebrow">{p.data.type}</p>
-            <h2>{p.data.title}</h2>
-            <p class="muted">{p.data.description}{p.data.location && ` ${p.data.location}.`}</p>
-            {href && <a class="arrow-link" href={href} rel={p.data.draft ? 'noopener' : undefined}>{p.data.draft ? 'View the project record on ecopergola.ae' : 'View project'} <span>→</span></a>}
-          </article>
-        );
-      })}
-      <aside class="card more">
-        <h2>More of our team’s work</h2>
-        <p class="muted">Dubai Pergola is part of {SITE.legalName}. Our wider aluminium and glass portfolio, including villas, facades and commercial projects, is published on our main company website.</p>
-        <a class="btn btn--ghost" href="https://ecopergola.ae/projects">See projects on ecopergola.ae</a>
-      </aside>
-    </div>
-  </section>
-  <CtaBand title="Want to see similar work in person?" text="Ask us on WhatsApp. Where clients agree, we can share more photos of comparable projects." />
+<Base title="Pergola & Glass Projects in Dubai | Our Completed Work" description="Real photos of completed pergola, glass room, sliding door and aluminium projects by our team across Dubai, from villas in Dubai Hills to restaurants and showrooms." path="/projects/" schema={[breadcrumbList(crumbs), itemList]}>
+  <PageHero crumbs={crumbs} eyebrow="Projects" title="Completed projects in Dubai" lede={`Every project here was built by ${SITE.legalName}, the company behind Dubai Pergola. Photos are of the finished work, and new projects appear here as soon as they are published by our team.`} />
+  {PROJECTS.length === 0 && (
+    <section class="section"><div class="wrap"><p>Project photos are being added. Meanwhile, see <a class="link" href="https://ecopergola.ae/projects">our projects on ecopergola.ae</a>.</p></div></section>
+  )}
+  {FEATURED.length > 0 && (
+    <section class="section" aria-labelledby="f-h">
+      <div class="wrap">
+        <h2 id="f-h" class="sec-h">Pergolas, glass rooms and sliding glass</h2>
+        <div class="grid">{FEATURED.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
+      </div>
+    </section>
+  )}
+  {OTHER.length > 0 && (
+    <section class="section section--stone" aria-labelledby="o-h">
+      <div class="wrap">
+        <h2 id="o-h" class="sec-h">More aluminium and glass work by our company</h2>
+        <p class="muted intro">Facades, curtain walls, cladding, handrails, doors and windows. The same workshop and installation teams build our pergolas and glass rooms.</p>
+        <div class="grid">{OTHER.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand title="Want something similar at your place?" text="Send us a photo of your space on WhatsApp and tell us which project you liked. We will suggest a system and arrange a free site visit." />
 </Base>
 <style>
-  .grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  .card h2 { font-size: var(--step-2); }
-  .card .eyebrow { margin-top: 1.25rem; margin-bottom: .5rem; }
-  .more { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 2rem; align-self: start; }
+  .grid { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .sec-h { font-size: var(--step-3); margin-bottom: 1.5rem; }
+  .intro { max-width: 60ch; margin: -0.75rem 0 2rem; }
 </style>

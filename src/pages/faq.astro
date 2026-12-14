@@ -17,7 +17,10 @@ const groups = [
   <section class="section">
     <div class="wrap split">
       <div><h2>General</h2></div>
-      <FaqList faqs={GENERAL_FAQS} />
+      <div>
+        <FaqList faqs={GENERAL_FAQS} />
+        <p class="more">In more detail: <a class="link" href="/guides/pergola-cost-dubai/">what decides pergola prices in Dubai</a>, <a class="link" href="/guides/pergola-approval-dubai-communities/">community approvals</a>, <a class="link" href="/guides/pergola-maintenance-dubai/">maintenance</a> and <a class="link" href="/projects/">our completed projects</a>.</p>
+      </div>
     </div>
   </section>
   {groups.map((g) => (
@@ -38,6 +41,7 @@ const groups = [
   <CtaBand />
 </Base>
 <style>
+  .more { margin-top: 2rem; }
   .grp + .grp { margin-top: 2.5rem; }
   .grp h3 a { text-decoration: none; }
   .grp h3 a:hover { color: var(--accent); }
