@@ -15,8 +15,8 @@ const { message } = Astro.props;
   .fab { display: inline-flex; align-items: center; gap: .5rem; height: 56px; min-width: 56px; justify-content: center; border-radius: 999px; text-decoration: none; color: #fff; box-shadow: 0 12px 30px -10px rgb(0 0 0 / .45); transition: transform .3s var(--ease); }
   .fab:hover { transform: translateY(-2px); }
   .fab :global(svg) { width: 26px; height: 26px; }
-  .fab--wa { background: #176a41; padding: 0 1.1rem 0 1rem; }
-  .fab--call { background: var(--ink); width: 56px; }
+  .fab--wa { background: linear-gradient(135deg, #1f9d5c, #167a48); border: 1px solid rgb(255 255 255 / .22); padding: 0 1.1rem 0 1rem; }
+  .fab--call { background: rgb(40 52 92 / .7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--glass-border); width: 56px; }
   .label { font-weight: 700; font-size: .95rem; }
   @media (min-width: 1100px) { .fab--call { display: none; } }
   @media (max-width: 420px) { .label { display: none; } .fab--wa { padding: 0; width: 56px; } }

@@ -125,17 +125,17 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
   .toc-t, .quick-t { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: .8rem; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; gap: .1rem; border-left: 1px solid var(--line); }
   .toc a { display: block; padding: .35rem 0 .35rem 1rem; text-decoration: none; font-size: .9rem; color: var(--muted); margin-left: -1px; border-left: 1px solid transparent; }
-  .toc a:hover { color: var(--ink); border-left-color: var(--ink); }
-  .quick { background: var(--stone); padding: 1.5rem; display: grid; gap: .6rem; }
+  .toc a:hover { color: var(--ink); border-left-color: var(--accent); }
+  .quick { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 1.5rem; display: grid; gap: .6rem; }
   .quick p { margin: 0 0 .4rem; font-size: .9rem; }
   .prose > section:first-child h2 { margin-top: 0; }
   .faq-sec { margin-top: 4rem; }
   .faq-sec :global(h2) { font-size: var(--step-2); }
   .rel { display: grid; gap: 1.5rem; grid-template-columns: 1fr; margin-top: 2rem; }
   @media (min-width: 760px) { .rel { grid-template-columns: repeat(3, 1fr); } }
-  .rel-card { text-decoration: none; background: var(--paper); padding: 1.25rem; display: flex; flex-direction: column; gap: .4rem; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
-  .rel-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgb(0 0 0 / .35); }
-  .rel-art { background: var(--stone); padding: 1rem; margin-bottom: .75rem; }
+  .rel-card { text-decoration: none; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); padding: 1.25rem; display: flex; flex-direction: column; gap: .4rem; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .rel-card:hover { transform: translateY(-4px); border-color: rgb(255 255 255 / .3); }
+  .rel-art { background: rgb(255 255 255 / .04); border-radius: var(--radius); padding: 1rem; margin-bottom: .75rem; }
   .rel-card h3 { margin: 0; }
   .rel-card .arrow-link { margin-top: auto; padding-top: .5rem; }
 </style>

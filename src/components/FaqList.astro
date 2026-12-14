@@ -12,8 +12,8 @@ const { faqs, heading } = Astro.props;
   ))}
 </div>
 <style>
-  .faq-item { border-bottom: 1px solid var(--line); }
-  .faq-item:first-of-type { border-top: 1px solid var(--line); }
+  .faq-item { border: 1px solid var(--line); border-radius: var(--radius); background: rgb(255 255 255 / .035); padding: 0 1.25rem; margin-bottom: .6rem; transition: background .3s, border-color .3s; }
+  .faq-item[open], .faq-item:hover { background: rgb(255 255 255 / .065); border-color: rgb(255 255 255 / .2); }
   summary { list-style: none; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding: 1.35rem 0; cursor: pointer; font-weight: 620; font-size: var(--step-0); }
   summary::-webkit-details-marker { display: none; }
   summary:hover span { color: var(--accent); }
@@ -21,5 +21,5 @@ const { faqs, heading } = Astro.props;
   i::before, i::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 1.6px; background: currentColor; transition: transform .35s var(--ease); }
   i::after { transform: rotate(90deg); }
   details[open] i::after { transform: rotate(0); }
-  .faq-a { padding: 0 3rem 1.25rem 0; color: var(--ink-2); max-width: 70ch; }
+  .faq-a { padding: 0 2rem 1.25rem 0; color: var(--ink-2); max-width: 70ch; }
 </style>
