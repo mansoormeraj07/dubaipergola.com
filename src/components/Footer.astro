@@ -49,11 +49,13 @@ const year = new Date().getFullYear();
       <p>© {year} {SITE.name}. A pergola and outdoor living brand of {SITE.legalName}. See also <a href={SITE.sister.main.url}>{SITE.sister.main.name}</a> and <a href={SITE.sister.smartline.url}>{SITE.sister.smartline.name}</a>.</p>
       <p><a href="/privacy-policy/">Privacy policy</a> · <a href="/terms/">Terms</a> · <a href="/sitemap-index.xml">Sitemap</a></p>
     </div>
+    <p class="credit">Website designed &amp; developed by <a class="credit-name" href="https://heptix.ae/" target="_blank" rel="noopener" data-track="developer_site_click"><strong>Heptix Technologies</strong></a> <span aria-hidden="true">·</span> <a href="tel:+971589021050" data-track="developer_call_click">+971 58 902 1050</a> <span aria-hidden="true">·</span> <a href="mailto:info@heptix.ae" data-track="developer_email_click">info@heptix.ae</a></p>
   </div>
 </footer>
 
 <style>
   .footer { padding: clamp(4rem, 8vw, 7rem) 0 2rem; font-size: .95rem; }
+  @media (max-width: 1099px) { .footer { padding-bottom: 6.5rem; } }
   .footer a { text-decoration: none; color: var(--ink-2); }
   .footer a.btn--wa { color: #fff; }
   .footer a:hover { color: var(--accent); }
@@ -69,4 +71,9 @@ const year = new Date().getFullYear();
   .bottom { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; padding-top: 1.5rem; color: var(--muted); font-size: .85rem; }
   .bottom p { margin: 0; max-width: 80ch; }
   .bottom a { color: var(--ink-2); text-decoration: underline; text-decoration-color: rgb(255 255 255 / .25); }
+  .credit { line-height: 1.6; margin: 1.75rem 0 0; padding: .75rem 1.1rem; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 18px; background: rgb(255 255 255 / .04); color: var(--muted); font-size: .8rem; letter-spacing: .01em; }
+  .credit strong { font-weight: 700; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .footer .credit a { color: var(--ink-2); white-space: nowrap; }
+  .footer .credit a:hover { color: var(--accent); }
+  .footer .credit a.credit-name:hover strong { filter: brightness(1.2); }
 </style>
