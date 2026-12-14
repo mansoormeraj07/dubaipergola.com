@@ -2,6 +2,8 @@
 
 Nothing here has been run on the server yet: cPanel access was not available. Each step says what to check first. **Do not change DNS or email records** (MX, SPF, DKIM, DMARC) as part of deployment.
 
+> **2026-12-14 change:** the server no longer keeps a git clone. `deploy/cron/auto-deploy.sh` reads the `production` SHA with `git ls-remote`, downloads that snapshot from codeload.github.com, refuses builds over 80 MB or without `index.html`, then runs `.cpanel-deploy.sh`. Reason: the hosting quota is 1 GB and an 848 MB clone (old image-heavy builds in branch history) filled it and blanked the homepage. Section 3 (cPanel Git Version Control) is no longer needed.
+
 ## 0. Architecture
 
 ```
