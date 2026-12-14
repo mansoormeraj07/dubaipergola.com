@@ -1,7 +1,7 @@
 # cPanel Git Version Control deployment for the `production` branch (built static site).
-# Edit DEPLOYPATH if dubaipergola.com's document root is different (cPanel > Domains shows it).
+# Document root confirmed in cPanel on 2026-12-14: /home/dubaipergolacom/public_html (primary domain).
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=$HOME/dubaipergola.com
+    - export DEPLOYPATH=$HOME/public_html
     - /bin/bash .cpanel-deploy.sh "$DEPLOYPATH"

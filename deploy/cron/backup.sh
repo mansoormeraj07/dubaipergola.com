@@ -1,7 +1,7 @@
 #!/bin/bash
 # cPanel cron: weekly archive of the live site and private enquiry data. Keeps 8 weeks.
 set -euo pipefail
-DEPLOYPATH="${DEPLOYPATH:-$HOME/dubaipergola.com}"
+DEPLOYPATH="${DEPLOYPATH:-$HOME/public_html}"
 BACKUPS="$HOME/backups/dubaipergola"
 mkdir -p "$BACKUPS"
 STAMP="$(date +%Y%m%d)"

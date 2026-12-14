@@ -15,7 +15,7 @@ cPanel Git Version Control (clone of `production`)
                                           │
                        .cpanel-deploy.sh: backup → copy → remove stale files we created
                                           ▼
-                              ~/dubaipergola.com  (document root)
+                              ~/public_html  (document root)
 ```
 
 Why this design: cPanel servers usually have no Node.js build tools, so the site is built on GitHub and cPanel only receives plain files. No FTP passwords or SSH keys are stored in GitHub. Deployment and SEO monitoring are separate (§9).
@@ -24,7 +24,7 @@ Why this design: cPanel servers usually have no Node.js build tools, so the site
 
 In cPanel, note:
 
-1. **Domains** → document root of dubaipergola.com (for an addon domain often `~/dubaipergola.com`, for the primary domain `~/public_html`). If it differs from `~/dubaipergola.com`, update `DEPLOYPATH` in `deploy/.cpanel.yml` and in the cron commands below.
+1. **Domains** → document root of dubaipergola.com (confirmed 2026-12-14: primary domain, `~/public_html`, cPanel user `dubaipergolacom`). If it ever differs from `~/public_html`, update `DEPLOYPATH` in `deploy/.cpanel.yml` and in the cron commands below.
 2. **Git Version Control** present? (Most cPanel versions ≥ 82 have it.)
 3. **MultiPHP Manager** → PHP version for the domain. Needs **PHP 8.1+** (8.2/8.3 recommended) with `fileinfo` and `mbstring` (Select PHP Version → Extensions).
 4. **Terminal** or SSH access available? (Not required, but makes cron testing easier.)
@@ -102,7 +102,7 @@ for f in auto-deploy.sh health.sh backup.sh; do
 done
 chmod 700 ~/dubaipergola-scripts/*.sh
 ```
-and use `/home/<user>/dubaipergola-scripts/auto-deploy.sh` in the first row. If the document root is not `~/dubaipergola.com`, prefix commands with `DEPLOYPATH=/home/<user>/<docroot>`.
+and use `/home/<user>/dubaipergola-scripts/auto-deploy.sh` in the first row. If the document root is not `~/public_html`, prefix commands with `DEPLOYPATH=/home/<user>/<docroot>`.
 
 Also enable cPanel's own **Backup** / JetBackup schedule if your host provides it; our weekly archive is an extra copy, stored in the same account, so download one occasionally.
 

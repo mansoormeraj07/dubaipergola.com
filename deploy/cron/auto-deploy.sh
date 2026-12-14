@@ -3,7 +3,7 @@
 # Requires the repository to be cloned once at $REPO (cPanel > Git Version Control, branch: production).
 set -euo pipefail
 REPO="${REPO:-$HOME/repositories/dubaipergola.com}"
-DEPLOYPATH="${DEPLOYPATH:-$HOME/dubaipergola.com}"
+DEPLOYPATH="${DEPLOYPATH:-$HOME/public_html}"
 LOCK="$HOME/dubaipergola-private/deploy.lock"
 exec 9>"$LOCK"; flock -n 9 || exit 0
 cd "$REPO"
