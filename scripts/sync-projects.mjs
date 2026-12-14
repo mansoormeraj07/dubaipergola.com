@@ -84,18 +84,14 @@ const meta = (html, key) => {
   return m ? decode(m[1]).trim() : '';
 };
 
-/** Value that follows a label such as "Location" in the visible text ("Location: X" or "Location\nX"). */
-function labelled(lines, labels) {
-  for (let i = 0; i < lines.length; i++) {
-    for (const label of labels) {
-      const re = new RegExp(`^${label}\\s*[:\\-–]?\\s*(.*)$`, 'i');
-      const m = lines[i].match(re);
-      if (!m) continue;
-      const v = (m[1] || lines[i + 1] || '').trim();
-      if (v && v.length < 80 && !/^(service|location|completed|year|photos?|client)\b/i.test(v)) return v;
-    }
-  }
-  return '';
+/**
+ * Value of a field in the "Project details" block, matched on the HTML tags so that navigation items such as
+ * "Services" or the footer address can never match: <dt>Location</dt><dd>Dubai Hills</dd>, <span>Location:</span> <b>X</b>, ...
+ */
+export function field(html, label) {
+  const re = new RegExp(`>\\s*${label}\\s*:?\\s*</[a-z0-9]+>\\s*(?:<[^>]+>\\s*)*([^<>]{2,80}?)\\s*<`, 'i');
+  const m = html.match(re);
+  return m ? decode(m[1]).trim() : '';
 }
 
 /** Scope-of-work bullet points under the "About this project" heading (or the first content list). */
@@ -129,22 +125,26 @@ function photos(html, slug) {
 }
 
 export function parseProject(html, slug) {
-  const lines = text(html).split('\n');
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  // Only look at the main content: from the H1 to "Related projects" or the footer.
+  const start = h1 ? html.indexOf(h1[0]) : 0;
+  let end = html.slice(start).search(/Related projects|More projects|<footer/i);
+  const main = html.slice(start, end > 0 ? start + end : undefined);
+  const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] ? decode(html.match(/<title>([^<]*)<\/title>/i)[1]).trim() : '';
   const desc = meta(html, 'description');
-  const fromDesc = desc.match(/^(.+?) by Eco Pergola(?: in (.+?))?(?:, completed (\d{4}))?\./i) || [];
-  const rawTitle = (h1 && clean(h1[1])) || meta(html, 'og:title').split('|')[0].replace(/ in .*$/i, '') || slug.replace(/-/g, ' ');
-  const service = labelled(lines, ['Service', 'Category', 'Type']) || fromDesc[1] || '';
-  const location = labelled(lines, ['Location']) || fromDesc[2] || '';
-  const yearRaw = labelled(lines, ['Completed', 'Year', 'Completion']) || fromDesc[3] || '';
-  const year = (yearRaw.match(/\b(19|20)\d{2}\b/) || [])[0] || '';
+  // ecopergola.ae meta description: "<Service> by Eco Pergola in <place>[, completed <year>]. See N photos ..."
+  // (it says "in Dubai" by default, so the place is only trusted from the title or the details block)
+  const service = field(main, 'Service') || (desc.match(/^(.+?) by Eco Pergola\b/i) || [])[1] || (title.split('|')[1] || '').trim();
+  const location = field(main, 'Location') || (title.match(/^.+? in (.+?) \|/i) || [])[1] || '';
+  const year = (field(main, 'Completed') || field(main, 'Year') || (desc.match(/completed (\d{4})/i) || [])[1] || '').match(/\b(19|20)\d{2}\b/)?.[0] || '';
+  const rawTitle = (h1 && clean(h1[1])) || title.split('|')[0].replace(/ in .*$/i, '') || slug.replace(/-/g, ' ');
   return {
     slug,
     title: titleCase(rawTitle),
-    service: titleCase(service).replace(/^./, (c) => c.toUpperCase()),
+    service: service && service.length > 2 ? titleCase(service).replace(/^./, (c) => c.toUpperCase()) : '',
     location: location ? titleCase(location) : '',
     year,
-    scope: scopeList(html),
+    scope: scopeList(main),
     sourceUrl: `${BASE}/projects/${slug}`,
     images: photos(html, slug),
   };
