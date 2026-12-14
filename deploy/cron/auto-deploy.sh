@@ -12,4 +12,5 @@ git fetch -q origin production
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/production)" ] || [ ! -f "$HOME/dubaipergola-private/deployed-files.txt" ]; then
   git reset -q --hard origin/production
   /bin/bash .cpanel-deploy.sh "$DEPLOYPATH"
+  chmod 750 "$DEPLOYPATH"  # web server needs group access to the document root
 fi
