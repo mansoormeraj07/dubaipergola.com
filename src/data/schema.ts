@@ -1,4 +1,5 @@
 import { SITE, abs } from '../config/site';
+import { SERVICES, servicePath } from './services';
 
 export const ORG_ID = `${SITE.url}/#organization`;
 export const BUSINESS_ID = `${SITE.url}/#business`;
@@ -39,6 +40,14 @@ export const localBusiness = () => ({
     closes: SITE.hours.close,
   }],
   areaServed: [{ '@type': 'City', name: 'Dubai' }, { '@type': 'Country', name: 'United Arab Emirates' }],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Pergolas and glass rooms',
+    itemListElement: SERVICES.filter((s) => s.category === 'pergolas' || s.category === 'glass-aluminium').map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.navLabel, url: abs(servicePath(s)) },
+    })),
+  },
 });
 
 export const website = () => ({
@@ -55,7 +64,7 @@ export const breadcrumbList = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
 });
 
-export const serviceSchema = (o: { name: string; description: string; path: string; serviceType: string }) => ({
+export const serviceSchema = (o: { name: string; description: string; path: string; serviceType: string; area?: string }) => ({
   '@type': 'Service',
   '@id': abs(o.path) + '#service',
   name: o.name,
@@ -63,7 +72,9 @@ export const serviceSchema = (o: { name: string; description: string; path: stri
   description: o.description,
   url: abs(o.path),
   provider: { '@id': ORG_ID },
-  areaServed: [{ '@type': 'City', name: 'Dubai' }, { '@type': 'Country', name: 'United Arab Emirates' }],
+  areaServed: o.area
+    ? [{ '@type': 'Place', name: `${o.area}, Dubai`, containedInPlace: { '@type': 'City', name: 'Dubai' } }]
+    : [{ '@type': 'City', name: 'Dubai' }, { '@type': 'Country', name: 'United Arab Emirates' }],
 });
 
 export const faqSchema = (faqs: { q: string; a: string }[]) => ({

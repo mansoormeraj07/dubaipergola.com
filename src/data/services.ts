@@ -1,6 +1,7 @@
 import type { IllustrationProps } from '../components/illustration-types';
+import { AREAS } from './areas';
 
-export type Category = 'pergolas' | 'glass-aluminium' | 'applications';
+export type Category = 'pergolas' | 'glass-aluminium' | 'applications' | 'areas';
 
 export interface Section { h: string; html: string }
 export interface Faq { q: string; a: string }
@@ -14,6 +15,7 @@ export interface Service {
   metaDescription: string;
   eyebrow: string;
   lede: string;
+  area?: string; // community name, for 'areas' pages (Service areaServed)
   keyword: string; // primary keyword, see docs/keyword-mapping.md
   illustration: IllustrationProps;
   highlights: { t: string; d: string }[];
@@ -39,13 +41,18 @@ export const CATEGORIES: Record<Category, { label: string; path: string; intro: 
     path: '/applications/',
     intro: 'The same systems behave differently on a rooftop, beside a pool or over a restaurant terrace.',
   },
+  areas: {
+    label: 'Dubai communities',
+    path: '/areas/',
+    intro: 'What to plan for when adding a pergola in Dubai Hills, Arabian Ranches, Palm Jumeirah and other villa communities.',
+  },
 };
 
 export const servicePath = (s: Pick<Service, 'category' | 'slug'>) => `${CATEGORIES[s.category].path}${s.slug}/`;
 
 const L = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 
-export const SERVICES: Service[] = [
+const BASE_SERVICES: Service[] = [
   // ───────────────────────────── PERGOLA SYSTEMS ─────────────────────────────
   {
     slug: 'aluminium-pergolas',
@@ -54,7 +61,7 @@ export const SERVICES: Service[] = [
     h1: 'Aluminium pergolas in Dubai, made to measure',
     metaTitle: 'Aluminium Pergola Dubai | Made-to-Measure Pergolas',
     metaDescription:
-      'Powder-coated aluminium pergolas designed for your space in Dubai: slatted, solid, glass or louvered roofs, wall-mounted or freestanding. Free site visit and quote.',
+      'Made-to-measure aluminium pergolas in Dubai: slatted, solid, glass or louvered roofs, wall-mounted or freestanding. Free site visit and quote.',
     eyebrow: 'Pergola systems',
     lede:
       'Aluminium is the material most Dubai homeowners end up choosing for outdoor shade, and for good reason. It does not rot, warp or rust, it carries long spans with slim posts, and it can be finished in almost any colour.',
@@ -95,7 +102,7 @@ export const SERVICES: Service[] = [
       {
         h: 'What affects aluminium pergola prices',
         html: `<p>Because every pergola is made to measure, we do not publish a single price. The main cost drivers are the covered area and the number of posts, the roof type, whether louvres are manual or motorized, extras such as LED lighting, side screens or glass, and how the structure is fixed (ground, wall or roof slab).</p>
-<p>For a closer look at how these factors add up, see our main company’s ${L('https://ecopergola.ae/guides/pergola-cost-dubai', 'pergola cost guide on ecopergola.ae')}. The fastest way to a realistic budget is to ${L('/quote/', 'send us photos and rough sizes')}. We can give a first estimate, then confirm a firm quotation after measuring on site.</p>`,
+<p>For a closer look at how these factors add up, see our ${L('/guides/pergola-cost-dubai/', 'pergola cost guide')}. The fastest way to a realistic budget is to ${L('/quote/', 'send us photos and rough sizes')}. We can give a first estimate, then confirm a firm quotation after measuring on site.</p>`,
       },
     ],
     faqs: [
@@ -114,7 +121,7 @@ export const SERVICES: Service[] = [
     h1: 'Louvered and bioclimatic pergolas in Dubai',
     metaTitle: 'Louvered Pergola Dubai | Bioclimatic Aluminium Roofs',
     metaDescription:
-      'Louvered (bioclimatic) aluminium pergolas for Dubai villas and terraces. Rotate the blades for shade, airflow or rain cover, by hand or by motor. Free site visit.',
+      'Louvered (bioclimatic) aluminium pergolas for Dubai villas and terraces. Rotate the blades for shade, airflow or rain cover. Free site visit.',
     eyebrow: 'Pergola systems',
     lede:
       'A louvered pergola has a roof of aluminium blades that rotate. Tilt them open to let warm air escape and a breeze through, angle them against the sun, or close them flat to keep out rain. It is the most flexible outdoor roof you can put over a terrace.',
@@ -152,6 +159,7 @@ export const SERVICES: Service[] = [
       },
     ],
     faqs: [
+      { q: 'Is a bioclimatic pergola the same as a louvered pergola?', a: 'Yes. Bioclimatic is another name for an aluminium pergola with adjustable louvres. The blades rotate to control sun, airflow and rain, which is what the name refers to.' },
       { q: 'Is a louvered pergola waterproof?', a: 'When the blades are closed, rainwater runs into channels and a perimeter gutter, then drains through the posts. It is designed to keep normal rain off the space below. Very heavy, wind-driven rain can still reach the open sides unless you add screens or glass.' },
       { q: 'Does a louvered pergola keep the space cooler?', a: 'It gives full shade when closed and lets hot air escape when the blades are opened. That usually feels fresher than a solid roof. In peak summer, many clients add fans or misting for comfort.' },
       { q: 'What maintenance does it need?', a: 'Rinse the blades and gutters periodically to remove sand and dust, and keep the drainage clear. Motorized roofs benefit from a periodic check of the motor and sensors.' },
@@ -167,7 +175,7 @@ export const SERVICES: Service[] = [
     h1: 'Motorized and automatic pergolas in Dubai',
     metaTitle: 'Motorized Pergola Dubai | Automatic Louvered Roofs',
     metaDescription:
-      'Motorized pergolas in Dubai with remote, wall-switch or smart-home control and optional rain and wind sensors. Louvered aluminium roofs built and installed to measure.',
+      'Motorized and smart pergolas in Dubai: louvered aluminium roofs with remote, app or smart-home control and rain and wind sensors. Made to measure.',
     eyebrow: 'Pergola systems',
     lede:
       'A motorized pergola moves its roof at the press of a button. Add sensors and it becomes automatic, closing when rain starts or opening when the wind picks up, whether you are at home or not.',
@@ -195,12 +203,13 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Looking after a motorized roof',
-        html: `<p>Moving parts in a sandy climate need some care. Keep the blades and gutters clean so nothing grinds in the pivots, and do not force the blades if they meet an obstruction. A periodic service, where the motor, sensors and seals are checked, keeps the roof moving smoothly. We service roofs we have installed, and we can look at existing pergolas too. The ${L('https://ecopergola.ae/guides/motorized-pergola-maintenance-dubai', 'motorized pergola maintenance guide')} on our main website lists what to check and when.</p>`,
+        html: `<p>Moving parts in a sandy climate need some care. Keep the blades and gutters clean so nothing grinds in the pivots, and do not force the blades if they meet an obstruction. A periodic service, where the motor, sensors and seals are checked, keeps the roof moving smoothly. We service roofs we have installed, and we can look at existing pergolas too. Our ${L('/guides/pergola-maintenance-dubai/', 'pergola maintenance guide')} lists what to check and when.</p>`,
       },
     ],
     faqs: [
       { q: 'What happens if the power goes off?', a: 'The roof stays in its last position until power returns. Ask us about the specific behaviour of the motor system proposed for your project.' },
       { q: 'Can the roof close by itself when it rains?', a: 'Yes, if a rain sensor is fitted. The sensor signals the motor to close the blades. A wind sensor can also be added so the roof responds to strong gusts.' },
+      { q: 'What is a smart pergola?', a: 'A smart or automatic pergola is a motorized louvered roof that can respond on its own, using rain, wind or sun sensors, and that can be controlled by remote, app or a home automation system. Lighting, screens and heaters can be added to the same control.' },
       { q: 'Can I control the pergola from my phone?', a: 'Some motor systems offer app or home automation control. Compatibility depends on the system, so we confirm it with you before ordering.' },
       { q: 'Can a manual louvered pergola be motorized later?', a: 'Sometimes, depending on the system. It is simpler and neater to plan for a motor from the start, even if you add it later.' },
     ],
@@ -214,7 +223,7 @@ export const SERVICES: Service[] = [
     h1: 'Fixed roof and slatted aluminium pergolas in Dubai',
     metaTitle: 'Fixed Aluminium Pergola Dubai | Slatted & Solid Roofs',
     metaDescription:
-      'Fixed aluminium pergolas for Dubai gardens, walkways, dining terraces and car parking. Slatted roofs for filtered shade or solid roofs for full cover. Made to measure.',
+      'Fixed aluminium pergolas for Dubai gardens, terraces and car parking: slatted roofs for filtered shade or solid roofs for full cover. Made to measure.',
     eyebrow: 'Pergola systems',
     lede:
       'Not every outdoor space needs a roof that moves. A fixed aluminium pergola is simple, strong and low in maintenance, and it is often the smartest choice for walkways, dining areas and car parking.',
@@ -474,7 +483,7 @@ export const SERVICES: Service[] = [
       },
       {
         h: 'Community approvals',
-        html: `<p>Most master communities in Dubai have rules about structures in gardens and on roofs, such as height, setbacks, colours and materials. Many require an application with drawings before work starts. We prepare the drawings and information the community normally asks for. The approval itself comes from your community or developer, so we plan the timeline around it. Eco Pergola’s guide to ${L('https://ecopergola.ae/guides/pergola-approval-dubai-communities', 'pergola approvals in Dubai communities')} explains the usual steps.</p>`,
+        html: `<p>Most master communities in Dubai have rules about structures in gardens and on roofs, such as height, setbacks, colours and materials. Many require an application with drawings before work starts. We prepare the drawings and information the community normally asks for. The approval itself comes from your community or developer, so we plan the timeline around it. Our guide to ${L('/guides/pergola-approval-dubai-communities/', 'pergola approvals in Dubai communities')} explains the usual steps, and our community pages cover ${L('/areas/dubai-hills-estate-pergolas/', 'Dubai Hills Estate')}, ${L('/areas/arabian-ranches-pergolas/', 'Arabian Ranches')}, ${L('/areas/palm-jumeirah-pergolas/', 'Palm Jumeirah')}, ${L('/areas/emirates-hills-pergolas/', 'Emirates Hills')}, ${L('/areas/damac-hills-pergolas/', 'DAMAC Hills')} and ${L('/areas/jumeirah-park-pergolas/', 'Jumeirah Park')}.</p>`,
       },
       {
         h: 'Popular villa combinations',
@@ -525,10 +534,15 @@ export const SERVICES: Service[] = [
         h: 'Which roof for a garden?',
         html: `<p>For a light, open feel, a ${L('/pergolas/fixed-roof-pergolas/', 'slatted roof')} pairs well with climbing plants. For a garden lounge used often, a ${L('/pergolas/louvered-pergolas/', 'louvered roof')} gives full shade on demand. Under a garden pergola with a solid roof, we can add downlights and fans.</p>`,
       },
+      {
+        h: 'Pergola or gazebo for the garden?',
+        html: `<p>People often search for a garden gazebo when they want a freestanding shaded seating area away from the house. In aluminium, that is a freestanding pergola: four posts, a solid or louvered roof and, if you like, screens or glass on the sides. Unlike a traditional timber gazebo, it does not need re-staining and can carry lights, fans and gutters. If you want it closed on all sides and cooled, it becomes a small ${L('/glass-aluminium/glass-rooms/', 'glass room')}, sometimes called a glass gazebo.</p>`,
+      },
     ],
     faqs: [
       { q: 'Can climbing plants grow on an aluminium pergola?', a: 'Yes, on slatted roofs and posts with suitable supports. Keep plants away from the moving parts of louvered roofs and from gutters.' },
       { q: 'Does a garden pergola need a concrete foundation?', a: 'It needs proper footings sized for the structure and wind loads. We confirm the foundation detail after the site visit.' },
+      { q: 'Do you build garden gazebos?', a: 'We build freestanding aluminium pergolas that work as a garden gazebo, with a solid, louvered or glass roof and optional side screens or glass. For a fully enclosed, cooled space we build glass rooms.' },
     ],
     related: ['fixed-roof-pergolas', 'aluminium-pergolas', 'poolside-pergolas'],
     waMessage: 'Hello, I am looking for a garden pergola.',
@@ -619,7 +633,7 @@ export const SERVICES: Service[] = [
     h1: 'Restaurant, café and hotel pergolas in Dubai',
     metaTitle: 'Restaurant Pergola Dubai | Commercial & Hotel Pergolas',
     metaDescription:
-      'Commercial pergolas for Dubai restaurants, cafés, hotels and beach clubs: covered terraces that add usable seating through more of the year. Design to installation.',
+      'Commercial pergolas for Dubai restaurants, cafés, hotels and beach clubs: covered terraces that add usable seating for more of the year.',
     eyebrow: 'Where we build',
     lede:
       'For a restaurant, an outdoor terrace is seating capacity. A well-designed pergola lets you use those covers for more of the year and gives the terrace a look that matches the brand inside.',
@@ -695,6 +709,8 @@ export const SERVICES: Service[] = [
     waMessage: 'Hello, I am interested in a car parking pergola.',
   },
 ];
+
+export const SERVICES: Service[] = [...BASE_SERVICES, ...AREAS];
 
 export const byCategory = (c: Category) => SERVICES.filter((s) => s.category === c);
 export const bySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
