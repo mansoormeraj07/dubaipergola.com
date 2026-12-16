@@ -78,3 +78,9 @@ export const FEATURED = PROJECTS.filter((p) => p.featured);
 export const OTHER = PROJECTS.filter((p) => !p.featured);
 export const projectsForService = (slug: string, n = 3) => PROJECTS.filter((p) => p.related.some((s) => s.slug === slug)).slice(0, n);
 export const SYNCED_AT = data.syncedAt as string | null;
+
+// Projects in a community, only where ecopergola.ae names it in the location or title (never guessed).
+export const projectsForArea = (area: string, n = 3) => {
+  const key = lc(area.replace(/ Estate$/, ''));
+  return PROJECTS.filter((p) => lc(`${p.location} ${p.title}`).includes(key)).slice(0, n);
+};

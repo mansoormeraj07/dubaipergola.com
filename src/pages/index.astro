@@ -13,6 +13,7 @@ import { localBusiness, faqSchema } from '../data/schema';
 
 const systems = byCategory('pergolas');
 const apps = byCategory('applications');
+const areaPages = byCategory('areas');
 const glassRooms = bySlug('glass-rooms')!;
 import ProjectCard from '../components/ProjectCard.astro';
 import { FEATURED, PROJECTS } from '../data/projects';
@@ -20,7 +21,7 @@ const homeProjects = (FEATURED.length >= 3 ? FEATURED : PROJECTS).slice(0, 6);
 ---
 <Base
   title="Pergola Dubai | Aluminium & Louvered Pergola Company"
-  description="Made-to-measure aluminium, louvered, motorized and glass-roof pergolas and glass rooms for Dubai villas, rooftops and restaurants. Free site visit and itemised quote."
+  description="Aluminium, louvered, motorized and glass-roof pergolas and glass rooms, made to measure for Dubai villas, rooftops and restaurants. Free site visit."
   path="/"
   schema={[localBusiness(), faqSchema(GENERAL_FAQS)]}
 >
@@ -217,8 +218,9 @@ const homeProjects = (FEATURED.length >= 3 ? FEATURED : PROJECTS).slice(0, 6);
         <p class="eyebrow">Service areas</p>
         <h2 id="areas-h">Pergolas across Dubai’s villa communities</h2>
         <p class="muted">Based in Al Quoz, we work throughout Dubai. For other emirates, send us details on WhatsApp.</p>
+        <p><a class="arrow-link" href="/areas/">Pergolas by community <span>→</span></a></p>
       </div>
-      <ul class="areas" data-reveal>{SITE.serviceAreas.map((a) => <li>{a}</li>)}</ul>
+      <ul class="areas" data-reveal>{SITE.serviceAreas.map((a) => { const pg = areaPages.find((x) => a.startsWith(x.area!.replace(' Estate', ''))); return <li>{pg ? <a href={servicePath(pg)}>{a}</a> : a}</li>; })}</ul>
     </div>
   </section>
 
