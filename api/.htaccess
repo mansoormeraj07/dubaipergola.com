@@ -1,0 +1,8 @@
+# Only the enquiry endpoint is reachable in /api/
+Options -Indexes
+<FilesMatch "^(?!enquiry\.php$).*$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
