@@ -42,6 +42,16 @@ jobs:
           git commit -q -m "Sync projects from ecopergola.ae ($(date -u +%Y-%m-%d))"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Close the sync-failure issue after a successful run
+        if: steps.run.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'project-sync' });
+            for (const i of data) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: 'Sync succeeded again on ' + new Date().toISOString().slice(0, 10) + '. Closing automatically.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            }
       - name: Open or update an issue on failure
         if: steps.run.outcome == 'failure'
         uses: actions/github-script@v7

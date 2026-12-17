@@ -3,6 +3,7 @@ title: "How much does a pergola cost in Dubai? What actually decides the price"
 metaTitle: "Pergola Price in Dubai: What Decides the Cost (2026 Guide)"
 description: "What drives the price of an aluminium, louvered or glass pergola in Dubai: size, roof, motorization, fixing, finishes and approvals, and how to get a clear quote."
 published: 2026-12-14
+updated: 2026-12-17
 readingMinutes: 7
 topic: "Cost"
 related: ["louvered-pergolas", "aluminium-pergolas", "motorized-pergolas"]
@@ -11,6 +12,8 @@ related: ["louvered-pergolas", "aluminium-pergolas", "motorized-pergolas"]
 "How much is a pergola?" is the first question almost everyone asks us, and it is a fair one. The honest answer is that two pergolas of the same size can differ in price several times over, depending on what is on top of them, how they are fixed and what is built into them.
 
 This guide explains what decides the price, so you can compare quotations properly and decide where to spend and where to save. We do not publish a price list, because a number without a site visit is usually wrong. What we can do is show you what moves the number.
+
+Comparing against a boxed kit from a home store? Read [pergola kit or custom-built pergola](/guides/pergola-kit-or-custom-pergola/) first: the box price usually leaves out fitting, footings and drainage.
 
 ## 1. Size, and how it is spanned
 
