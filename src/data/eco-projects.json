@@ -1,6 +1,6 @@
 {
   "source": "https://ecopergola.ae/projects",
-  "syncedAt": "2026-12-14",
+  "syncedAt": "2026-12-17",
   "projects": [
     {
       "slug": "jayadeep-villa",
@@ -44,7 +44,7 @@
     },
     {
       "slug": "private-villa-4",
-      "title": "Private Villa",
+      "title": "Private Villa 4",
       "service": "Curtain walls",
       "location": "",
       "year": "",
@@ -64,7 +64,7 @@
     },
     {
       "slug": "private-villa-2",
-      "title": "Private Villa",
+      "title": "Private Villa 2",
       "service": "Curtain walls",
       "location": "",
       "year": "",
@@ -86,7 +86,7 @@
       "slug": "fairyway-villa-b4-dubai-hills",
       "title": "Private Villa",
       "service": "Curtain walls",
-      "location": "",
+      "location": "Dubai Hills Estate",
       "year": "",
       "scope": [],
       "sourceUrl": "https://ecopergola.ae/projects/fairyway-villa-b4-dubai-hills",
@@ -106,7 +106,7 @@
       "slug": "sharjah-national-park",
       "title": "Sharjah National Park",
       "service": "Handrails",
-      "location": "",
+      "location": "Sharjah",
       "year": "",
       "scope": [],
       "sourceUrl": "https://ecopergola.ae/projects/sharjah-national-park",
