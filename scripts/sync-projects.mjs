@@ -26,6 +26,8 @@ const DRY = process.argv.includes('--dry-run');
 const UA = 'Mozilla/5.0 (compatible; DubaiPergolaProjectSync/1.0; +https://dubaipergola.com/)';
 const MAX_PAGES = 20;
 const MAX_IMAGES = 12;
+/** Hostinger/Cloudflare-style challenge pages served instead of the real page. */
+const BOT_CHECK = /<title>\s*(One moment, please|Just a moment|Attention Required)/i;
 
 // ───────────────────────── helpers ─────────────────────────
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -157,6 +159,7 @@ async function main() {
 
   // 1. Listing pages
   const slugs = [];
+  let botCheck = false;
   const seen = new Set([1]);
   const queue = [1];
   while (queue.length && seen.size <= MAX_PAGES) {
@@ -173,6 +176,7 @@ async function main() {
       html = await get(url);
       found = html ? listingSlugs(html) : [];
     }
+    if (html && !found.length && BOT_CHECK.test(html)) botCheck = true;
     if (!html) { console.log(`listing page ${n}: no response`); continue; }
     console.log(`listing page ${n}: ${found.length} projects`);
     for (const s of found) if (!slugs.includes(s)) slugs.push(s);
@@ -193,6 +197,12 @@ async function main() {
 
   // 3. Safety checks
   const prevCount = previous.projects.length;
+  if (!projects.length && botCheck) {
+    // The host's bot protection blocks some GitHub runner IPs at times. That is not a broken source, so skip
+    // quietly (nothing written, no failure issue) and let the next daily run catch up.
+    console.log('::warning::ecopergola.ae served its bot-check page ("One moment, please...") to this runner. Skipped; nothing written.');
+    return;
+  }
   if (!projects.length) { console.error('\nNo projects parsed. Source site may be down or its layout changed. Nothing written.'); process.exit(1); }
   if (prevCount >= 4 && projects.length < prevCount * 0.5) {
     console.error(`\nOnly ${projects.length} projects parsed (last sync had ${prevCount}). Looks like a source problem. Nothing written.`);
