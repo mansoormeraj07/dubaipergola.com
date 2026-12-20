@@ -161,9 +161,19 @@ async function main() {
   const queue = [1];
   while (queue.length && seen.size <= MAX_PAGES) {
     const n = queue.shift();
-    const html = await get(n === 1 ? `${BASE}/projects` : `${BASE}/projects?page=${n}`);
+    const url = n === 1 ? `${BASE}/projects` : `${BASE}/projects?page=${n}`;
+    let html = await get(url);
+    let found = html ? listingSlugs(html) : [];
+    // A blank, error or bot-check page (e.g. a Cloudflare challenge) has no project links. Wait and try again
+    // before giving up, so one bad response does not fail the whole run.
+    for (let t = 1; t <= 3 && !found.length; t++) {
+      const what = html ? `${html.length} bytes, title "${(html.match(/<title>([^<]*)<\/title>/i) || [])[1] || ''}"` : 'no response';
+      console.log(`listing page ${n}: 0 projects (${what}), retrying in ${30 * t}s`);
+      await sleep(30000 * t);
+      html = await get(url);
+      found = html ? listingSlugs(html) : [];
+    }
     if (!html) { console.log(`listing page ${n}: no response`); continue; }
-    const found = listingSlugs(html);
     console.log(`listing page ${n}: ${found.length} projects`);
     for (const s of found) if (!slugs.includes(s)) slugs.push(s);
     for (const p of pageLinks(html)) if (!seen.has(p)) { seen.add(p); queue.push(p); }
