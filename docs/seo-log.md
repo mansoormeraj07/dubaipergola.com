@@ -2,6 +2,33 @@
 
 Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data sources; "no data" means no source was available.
 
+## 2026-12-21 (Mon)
+
+**Health**
+- CI and Build for production: green on the last main push (20 Dec).
+- Project sync: the 20 Dec scheduled run and one push run failed when ecopergola.ae served its bot-check page; PR #21 (merged 20 Dec) now skips with a warning instead. The manual and later push runs passed. No layout change, so no scraper fix needed.
+- SEO & uptime monitor: still skipped (`MONITOR_ENABLED` unset) because of the hosting bot check (issue #15, no update). PR #17 (clearer monitor report) and PR #14 (community pages) are still open from other threads.
+
+**Rankings and data**
+- No data this run. SEO Gets: no subscription. OpenSEO: 1 credit, no dubaipergola.com project. Search Console not reachable from here. No numbers to compare with 17 Dec.
+
+**Competitors (web search, US-based results, rough signal only)**
+- Bioclimatic / louvered and motorized: same mix as before (Technal ME, Alumil, almada-me.com posts, Yellow Pages UAE, syndicated blogspot/boonbac posts). New: Gibus self-supporting pergola listing (archiexpo) and a glass & aluminium contractor site with a motorised louvre pergola service page and a Meadows glass room project page.
+- Pergola price per sqm: still mostly retail kits (Danube Home, IKEA UAE), US cost guides and directories. No strong local price page.
+- Glass room Dubai: still thin (wiki/blog posts, classified ads, issuu). Our glass room page should do well once Google can crawl the site.
+- Topic gap: none of the local results explain wind, rooftop exposure or sandstorms for pergolas, though rooftops are a big part of the market.
+
+**Changes (this PR)**
+- New guide `/guides/pergola-wind-and-sandstorms-dubai/`: wind loads (uplift, side load, fatigue), exposed rooftops/open plots/coast, sizing and fixings, roof choice, screens, dust care, a before-storm checklist and questions to ask. No ratings, speeds or product claims.
+- Internal links to it from the kit vs custom guide (strength and wind section) and the maintenance guide.
+- Did not edit services.ts or keyword-mapping.csv to avoid conflicts with open PR #14.
+
+**Next**
+1. Mansoor: issue #15 (hosting bot check) is still the biggest blocker. Until Google and Bing can fetch the pages, new content cannot rank.
+2. Merge or close PR #14 so the keyword map (pergola kit, wind rows) and community pages can move on.
+3. Next guide idea: rooftop pergola fixing and waterproofing for apartments/penthouses (building approval angle), linking from the rooftop page.
+4. Get Search Console data into a readable tool (SEO Gets subscription or an OpenSEO project linked to GSC).
+
 ## 2026-12-17 (Thu)
 
 **Health**

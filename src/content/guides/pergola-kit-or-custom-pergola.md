@@ -30,7 +30,7 @@ A kit comes in its sizes, not yours. If your terrace is 4.6 m wide and the kit i
 
 ### 2. Strength and wind
 
-Dubai gets strong gusts, especially on rooftops, open plots and near the coast. Light sections and thin canopies are fine for a sheltered courtyard, but a large kit in an exposed spot can rack, flap or lift. A custom pergola is sized for its span and its location, with beams and posts chosen for the load. This matters more the wider the span and the higher the floor.
+Dubai gets strong gusts, especially on rooftops, open plots and near the coast. Light sections and thin canopies are fine for a sheltered courtyard, but a large kit in an exposed spot can rack, flap or lift. A custom pergola is sized for its span and its location, with beams and posts chosen for the load. This matters more the wider the span and the higher the floor. Our [wind and sandstorm guide](/guides/pergola-wind-and-sandstorms-dubai/) explains what to check.
 
 ### 3. Heat and sun
 
