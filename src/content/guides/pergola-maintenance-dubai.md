@@ -43,7 +43,7 @@ A yearly service visit from the installer covers all of this in one go. Ask us i
 ## Motorized louvered roofs: a few habits
 
 - **Do not force the blades** if they stop. Check that nothing blocks them, and contact us if they still do not move.
-- **Close the roof for sandstorms** if strong winds are forecast, unless your system's manual says otherwise. Our [motorized pergola](/pergolas/motorized-pergolas/) page explains how wind and rain sensors work.
+- **Close the roof for sandstorms** if strong winds are forecast, unless your system's manual says otherwise. Our [motorized pergola](/pergolas/motorized-pergolas/) page explains how wind and rain sensors work. For exposed rooftops and open plots, see [pergolas in Dubai wind and sandstorms](/guides/pergola-wind-and-sandstorms-dubai/).
 - **Keep the remote's battery fresh** and note where the manual override is.
 
 ## Fabric and screens
