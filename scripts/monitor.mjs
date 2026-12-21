@@ -29,6 +29,16 @@ async function get(url, opts = {}) {
 
 try {
   const home = await get(base + '/');
+  // The hosting's bot protection (Imunify360 / LiteSpeed) answers datacenter IPs such as GitHub runners with a
+  // 200 "reload in 5 seconds" JavaScript check page instead of the site. Every later check would then fail for
+  // the same reason, so report it once, clearly, and stop.
+  const isBotCheck = (t) => /setTimeout\(function\(\)\s*\{\s*window\.location\.reload\(\)/.test(t) && !/<link rel="canonical"/.test(t);
+  if (isBotCheck(home.text)) {
+    bad('BLOCKED: the hosting bot protection served its "reload in 5 seconds" check page instead of the site, so nothing could be checked. ' +
+      'This is not a site outage. Fix: ask the host to whitelist GitHub Actions / this monitor (user-agent ' + UA + ') in Imunify360, or run the monitor from elsewhere.');
+    show('home', home);
+    throw Object.assign(new Error('stopped'), { quiet: true });
+  }
   home.res.status === 200 ? ok(`home 200 in ${home.ms} ms`) : bad(`home returned ${home.res.status}`);
   if (!/<link rel="canonical" href="[^"]*dubaipergola/.test(home.text)) { bad('home page is not the Astro site (no canonical tag)'); show('home', home); }
   if (home.ms > 3000) bad(`home slow: ${home.ms} ms`);
@@ -83,7 +93,7 @@ try {
   const nf = await get(base + '/this-page-should-not-exist-' + Date.now() + '/');
   if (nf.res.status === 404) ok('unknown URLs return 404');
   else { bad(`unknown URL returned ${nf.res.status} (soft 404?)`); show('unknown URL', nf); }
-} catch (e) { bad(`monitor error: ${e.message}`); }
+} catch (e) { if (!e.quiet) bad(`monitor error: ${e.message}`); }
 
 console.log(problems.length ? `\n${problems.length} problem(s) found` : '\nAll live checks passed');
 process.exit(problems.length ? 1 : 0);
