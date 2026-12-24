@@ -3,6 +3,7 @@ title: "Pergolas in Dubai wind and sandstorms: what keeps one safe"
 metaTitle: "Pergola Wind Resistance in Dubai: Rooftops & Sandstorms"
 description: "How wind, shamal gusts and sandstorms affect a pergola in Dubai, why rooftops and open plots need more care, and what to check in the design and the fixings."
 published: 2026-12-21
+updated: 2026-12-24
 readingMinutes: 6
 topic: "Planning"
 related: ["rooftop-terrace-pergolas", "louvered-pergolas", "motorized-pergolas"]
@@ -29,7 +30,7 @@ So the same pergola can be perfectly calm in a walled courtyard and work hard on
 
 ### Rooftops and high terraces
 
-Rooftops are the most exposed. There is often no wall to shelter the pergola, and the fixing has to go into a slab or parapet that also has waterproofing to protect. A [rooftop pergola](/applications/rooftop-terrace-pergolas/) needs a frame sized for that exposure and a fixing method agreed with the building, not one borrowed from a ground-floor garden.
+Rooftops are the most exposed. There is often no wall to shelter the pergola, and the fixing has to go into a slab or parapet that also has waterproofing to protect. A [rooftop pergola](/applications/rooftop-terrace-pergolas/) needs a frame sized for that exposure and a fixing method agreed with the building, not one borrowed from a ground-floor garden. See [how to fix a rooftop pergola without leaks](/guides/rooftop-pergola-fixing-waterproofing/).
 
 ### Open plots and the coast
 

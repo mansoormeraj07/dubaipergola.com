@@ -75,6 +75,7 @@ try {
     for (const m of r.text.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/g)) links.add(m[1]);
   }
   for (const l of links) {
+    if (l.startsWith('/cdn-cgi/')) continue; // Cloudflare's own links (it rewrites mailto: links), not pages of this site
     const r = await get(base + l, { method: 'HEAD' });
     if (r.res.status >= 400) bad(`broken internal link ${l} → ${r.res.status}`);
   }

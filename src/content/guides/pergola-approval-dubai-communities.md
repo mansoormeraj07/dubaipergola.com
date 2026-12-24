@@ -3,6 +3,7 @@ title: "Do you need approval for a pergola in Dubai? A homeowner's guide"
 metaTitle: "Pergola Approval in Dubai: Community & NOC Guide"
 description: "When a pergola or glass room in Dubai needs approval from your community, developer or building, which drawings are usually asked for, and how to avoid delays."
 published: 2026-12-14
+updated: 2026-12-24
 readingMinutes: 5
 topic: "Planning"
 related: ["villa-pergolas", "rooftop-terrace-pergolas", "glass-rooms"]
@@ -42,7 +43,7 @@ Requirements vary, but typical submissions include:
 - **Material and colour** details, often including a RAL colour.
 - **Photos** of the existing area.
 - A **contractor's trade licence** and sometimes insurance details.
-- For rooftops and attached structures, notes on **fixing** and **drainage**.
+- For rooftops and attached structures, notes on **fixing** and **drainage**. Our [rooftop fixing and waterproofing guide](/guides/rooftop-pergola-fixing-waterproofing/) explains what these should cover.
 
 We prepare the drawings and product details for your submission as part of our process. See [how we work](/process/).
 
