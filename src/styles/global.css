@@ -164,6 +164,7 @@ em.serif, .serif { font-style: normal; font-weight: inherit; background: var(--g
 .prose li { margin-bottom: .5em; }
 .prose li::marker { color: var(--accent); }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: .95em; }
+@media (max-width: 700px) { .prose table { display: block; overflow-x: auto; } }
 .prose th, .prose td { text-align: left; padding: .7em .8em; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { font-weight: 650; background: var(--stone); color: #fff; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }

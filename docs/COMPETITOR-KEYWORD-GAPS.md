@@ -10,14 +10,14 @@
 ## Gaps vs dubaipergola.com, in priority order
 | # | Keyword theme | Competitor coverage | Our status | Action | Status |
 |---|---|---|---|---|---|
-| 1 | pergola + community (dubai hills, arabian ranches, damac hills, emirates hills, jumeirah park, palm jumeirah) | ~110 project pages | Synced project pages carry locations where ecopergola.ae publishes them | Make "Where we build" community pages for the 6 to 8 main villa communities. Each one covers master-developer approval (Emaar/Nakheel/Dubai Holding NOC), typical plot and terrace layouts, and links to real projects there. No thin copies. | Partly: approval/NOC guide added (PR #6); community pages open |
+| 1 | pergola + community (dubai hills, arabian ranches, damac hills, emirates hills, jumeirah park, palm jumeirah) | ~110 project pages | Synced project pages carry locations where ecopergola.ae publishes them | Make "Where we build" community pages for the 6 to 8 main villa communities. Each one covers master-developer approval (Emaar/Nakheel/Dubai Holding NOC), typical plot and terrace layouts, and links to real projects there. No thin copies. | Done 16 Dec: /areas/ hub + 6 community pages (Dubai Hills, Arabian Ranches, Palm, DAMAC Hills, Emirates Hills, Jumeirah Park). Next: Tilal Al Ghaf, Al Furjan, Jumeirah Golf Estates |
 | 2 | pergola price / cost dubai, louvered pergola price | 8 posts plus offers | No price page | Write a cost guide covering cost drivers, AED ranges and what is included. **AED ranges are needed from Mansoor** (we won't invent prices). | Done: pergola cost guide (PR #6); check AED ranges with Mansoor |
 | 3 | pergola design ideas dubai 2026, modern pergola design | 49 posts | Not covered | Guide: modern pergola design ideas for Dubai villas, using our own project photos. | Done: design ideas guide (PR #6) |
-| 4 | smart / automatic pergola, remote control pergola | Landing page + 20 posts | Covered inside motorized page | Add a "smart and automatic" section with FAQ to the motorized page (no new URL, to avoid cannibalising). | Open |
-| 5 | bioclimatic pergola dubai | Landing page + 9 posts | Covered inside louvered page | Strengthen H2/FAQ on the louvered page with "bioclimatic". | Open |
+| 4 | smart / automatic pergola, remote control pergola | Landing page + 20 posts | Covered inside motorized page | Add a "smart and automatic" section with FAQ to the motorized page (no new URL, to avoid cannibalising). | Done 16 Dec: smart pergola FAQ + meta |
+| 5 | bioclimatic pergola dubai | Landing page + 9 posts | Covered inside louvered page | Strengthen H2/FAQ on the louvered page with "bioclimatic". | Done 16 Dec: bioclimatic FAQ (H2 already there) |
 | 6 | pergola maintenance / repair dubai | 6 posts | In map, no page | Guide: louvered pergola maintenance in Dubai dust and heat. | Done: maintenance guide (PR #6) |
-| 7 | wooden vs aluminium pergola | Many posts | Not covered | Comparison guide (we install aluminium; an honest comparison). | Open |
-| 8 | gazebo dubai, garden gazebo | Landing page | Not covered | Section on the garden pergolas page. Only add a page if Eco Pergola builds gazebos; the Jayadeep villa scope lists a "Gazebo Glass rooms" item. | Open |
+| 7 | wooden vs aluminium pergola | Many posts | Not covered | Comparison guide (we install aluminium; an honest comparison). | Done 16 Dec: /guides/wooden-vs-aluminium-pergola/ |
+| 8 | gazebo dubai, garden gazebo | Landing page | Not covered | Section on the garden pergolas page. Only add a page if Eco Pergola builds gazebos; the Jayadeep villa scope lists a "Gazebo Glass rooms" item. | Done 16 Dec: gazebo section + FAQ on garden page (no new URL) |
 | 9 | retractable / sliding roof pergola | Landing page + 25 posts | On hold (not offered) | Skip until Mansoor confirms the offer. | Skipped (not offered) |
 | 10 | wooden / thermowood / CNC pergola | Pages | Not offered | Skip. | Skipped (not offered) |
 

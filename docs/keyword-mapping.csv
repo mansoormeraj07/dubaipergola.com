@@ -17,7 +17,7 @@ bioclimatic pergola uae,Commercial,P3,/pergolas/louvered-pergolas/,Medium,not co
 motorized pergola dubai,Commercial,P1,/pergolas/motorized-pergolas/,High: /services/motorized-pergola-dubai,not collected,not collected,
 motorised pergola dubai,Commercial,P2,/pergolas/motorized-pergolas/,High,not collected,not collected,
 automatic pergola dubai,Commercial,P2,/pergolas/motorized-pergolas/,Medium,not collected,not collected,
-smart pergola dubai,Commercial,P3,/pergolas/motorized-pergolas/,Low,not collected,not collected,
+smart pergola dubai,Commercial,P2,/pergolas/motorized-pergolas/,Medium,not collected,not collected,2026-12-16 smart pergola FAQ; meta updated
 fixed aluminium pergola dubai,Commercial,P2,/pergolas/fixed-roof-pergolas/,Medium,not collected,not collected,
 slatted pergola dubai,Commercial,P3,/pergolas/fixed-roof-pergolas/,Low,not collected,not collected,
 glass pergola dubai,Commercial,P1,/pergolas/glass-roof-pergolas/,Medium: /services/glass-roof-pergola-dubai,not collected,not collected,
@@ -68,9 +68,9 @@ pergola lighting ideas,Info,P2,/guides/pergola-lighting/,None,not collected,not 
 led pergola lighting dubai,Commercial / Info,P3,/guides/pergola-lighting/,None,not collected,not collected,
 pergola planning checklist,Info,P3,/guides/pergola-planning-checklist/,None,not collected,not collected,
 pergola permission dubai community,Info,P2,/guides/pergola-approval-dubai-communities/,High: ecopergola guide pergola-approval-dubai-communities,not collected,not collected,2026-12-14: own guide
-pergola dubai hills,Local,P3,/applications/villa-pergolas/ (area list),No dedicated area pages (avoid doorway pages),not collected,not collected,
-pergola palm jumeirah,Local,P3,/applications/villa-pergolas/ (area list),As above,not collected,not collected,
-pergola arabian ranches,Local,P3,/applications/villa-pergolas/ (area list),As above,not collected,not collected,
+pergola dubai hills,Local,P2,/areas/dubai-hills-estate-pergolas/,Low,not collected,not collected,2026-12-16 community page
+pergola palm jumeirah,Local,P2,/areas/palm-jumeirah-pergolas/,Low,not collected,not collected,2026-12-16 community page
+pergola arabian ranches,Local,P2,/areas/arabian-ranches-pergolas/,Low,not collected,not collected,2026-12-16 community page
 pergola abu dhabi,Local,P4,/contact/ (other emirates via WhatsApp),Only if service is confirmed for Abu Dhabi,not collected,not collected,
 pergola sharjah,Local,P4,/contact/,Only if service confirmed,not collected,not collected,
 pergola repair dubai,Commercial,P3,/faq/,Medium: ecopergola guide pergola-renovation-dubai,not collected,not collected,
@@ -83,4 +83,14 @@ modern pergola ideas,Info,P3,/guides/pergola-design-ideas-dubai/,Low,not collect
 pergola noc dubai,Info,P3,/guides/pergola-approval-dubai-communities/,Medium,not collected,not collected,2026-12-14
 pergola cleaning dubai,Info,P3,/guides/pergola-maintenance-dubai/,Low,not collected,not collected,2026-12-14
 pergola projects dubai,Commercial,P2,/projects/,Medium: ecopergola /projects,not collected,not collected,2026-12-14: project pages auto-synced from ecopergola.ae
-pergola company dubai hills,Local,P3,/projects/ (project pages with real locations),Medium,not collected,not collected,2026-12-14: real project locations instead of doorway pages
+pergola company dubai hills,Local,P3,/areas/dubai-hills-estate-pergolas/,Medium,not collected,not collected,2026-12-16: community page with real Dubai Hills projects
+pergola damac hills,Local,P2,/areas/damac-hills-pergolas/,Low,not collected,not collected,2026-12-16 community page
+pergola emirates hills,Local,P2,/areas/emirates-hills-pergolas/,Low,not collected,not collected,2026-12-16 community page
+pergola jumeirah park,Local,P2,/areas/jumeirah-park-pergolas/,Low,not collected,not collected,2026-12-16 community page
+wooden vs aluminium pergola,Informational,P2,/guides/wooden-vs-aluminium-pergola/,Low,not collected,not collected,2026-12-16 guide
+garden gazebo dubai,Commercial,P3,/applications/garden-pergolas/,Low,not collected,not collected,2026-12-16 gazebo section + FAQ
+pergola kit dubai,Commercial / Info,P3,/guides/pergola-kit-or-custom-pergola/,Low,not collected,not collected,2026-12-17 guide
+readymade pergola dubai,Commercial / Info,P3,/guides/pergola-kit-or-custom-pergola/,Low,not collected,not collected,2026-12-17 guide
+pergola wind resistance dubai,Info,P3,/guides/pergola-wind-and-sandstorms-dubai/,Low,not collected,not collected,2026-12-21 guide
+rooftop pergola waterproofing,Info,P3,/guides/rooftop-pergola-fixing-waterproofing/,Low,not collected,not collected,2026-12-24 guide
+penthouse terrace pergola dubai,Commercial,P3,/applications/rooftop-terrace-pergolas/,Low,not collected,not collected,2026-12-24: supported by the rooftop fixing guide

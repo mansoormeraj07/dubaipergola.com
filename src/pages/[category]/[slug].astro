@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projectsForService } from '../../data/projects';
+import { projectsForService, projectsForArea } from '../../data/projects';
 import { SERVICES, CATEGORIES, servicePath, bySlug, type Service } from '../../data/services';
 import { waHref, telHref } from '../../config/site';
 import { breadcrumbList, serviceSchema, faqSchema } from '../../data/schema';
@@ -20,7 +20,7 @@ const cat = CATEGORIES[s.category];
 const path = servicePath(s);
 const crumbs = [{ name: 'Home', path: '/' }, { name: cat.label, path: cat.path }, { name: s.navLabel, path }];
 const related = s.related.map(bySlug).filter(Boolean) as Service[];
-const projects = projectsForService(s.slug);
+const projects = s.area ? projectsForArea(s.area) : projectsForService(s.slug);
 const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
 ---
 <Base
@@ -28,7 +28,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
   description={s.metaDescription}
   path={path}
   waMessage={s.waMessage}
-  schema={[breadcrumbList(crumbs), serviceSchema({ name: s.h1, description: s.metaDescription, path, serviceType: s.navLabel }), faqSchema(s.faqs)]}
+  schema={[breadcrumbList(crumbs), serviceSchema({ name: s.h1, description: s.metaDescription, path, serviceType: s.area ? 'Pergola installation' : s.navLabel, area: s.area }), faqSchema(s.faqs)]}
 >
   <section class="sh">
     <div class="wrap sh-grid">
@@ -88,7 +88,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
     <section class="section" aria-labelledby="proj-h">
       <div class="wrap">
         <p class="eyebrow">Our work</p>
-        <h2 id="proj-h">{s.navLabel} projects we have completed in Dubai</h2>
+        <h2 id="proj-h">{s.area ? `Our aluminium and glass work in ${s.area}` : `${s.navLabel} projects we have completed in Dubai`}</h2>
         <div class="pgrid">{projects.map((p) => <ProjectCard p={p} headingLevel="h3" />)}</div>
         <p><a class="arrow-link" href="/projects/">See all projects <span>→</span></a></p>
       </div>
