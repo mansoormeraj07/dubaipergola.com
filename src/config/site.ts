@@ -35,7 +35,7 @@ export const SITE = {
 
   serviceAreas: [
     'Palm Jumeirah', 'Dubai Hills Estate', 'Arabian Ranches', 'Jumeirah', 'Al Barsha', 'Emirates Hills',
-    'Jumeirah Golf Estates', 'Tilal Al Ghaf', 'Mudon', 'DAMAC Hills', 'Al Furjan', 'The Springs and The Meadows',
+    'Jumeirah Golf Estates', 'Jumeirah Park', 'Tilal Al Ghaf', 'Mudon', 'DAMAC Hills', 'Al Furjan', 'The Springs and The Meadows',
     'Jumeirah Village', 'Dubai Marina', 'Business Bay', 'Downtown Dubai',
   ],
 
