@@ -2,6 +2,35 @@
 
 Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data sources; "no data" means no source was available.
 
+## 2026-12-24 (Thu)
+
+**Health**
+- **The bot-check page did not appear this time.** Two manual monitor runs from GitHub's servers got the real site: home 200, http/www redirects 301, robots.txt with our Sitemap line, sitemap with 39 URLs (same as the build on main), unknown URLs 404. On 17 Dec every URL returned the "reload in 5 seconds" page. We did not change anything, so the cause is unknown and it may come back. This shows what GitHub's servers get, not what Googlebot gets.
+- The only failure was a false alarm: `/cdn-cgi/l/email-protection`, a link Cloudflare inserts when it hides email addresses. The monitor now skips `/cdn-cgi/` links.
+- CI, Build for production and Project sync: green on the last runs (sync 21-23 Dec: 21 projects, no changes).
+- The scheduled monitor is still skipped because `MONITOR_ENABLED` is not set, and this run cannot set repository variables.
+- PRs #14 (community pages) and #17 (monitor report) are still open.
+
+**Rankings and data**
+- No data. SEO Gets: no subscription. OpenSEO: 1 credit, no dubaipergola.com project. No numbers to compare with 21 Dec.
+
+**Competitors (web search, US-based results, rough signal only)**
+- dubaipergola.com did not appear in the results for any of the six main keywords.
+- Head terms: same mix as before (Technal ME, almada-me.com, Yellow Pages UAE, Danube Home, IKEA UAE, syndicated posts). almada-me.com also shows a retractable pergola page (not offered by us).
+- Glass room Dubai: still thin (wiki, classifieds, blogspot, one contractor project page).
+- New: structuralsolutions.ae has a cluster on pergola approvals (roof pergolas, "does a pergola need approval", The Springs NOC). They sell approvals, not pergolas, so they are strong on permits and weak on how the pergola is built and fixed.
+
+**Changes (this PR)**
+- New guide `/guides/rooftop-pergola-fixing-waterproofing/`: roof layers, slab anchors vs wall fixing vs ballast, sealing, slab loads, drains, approvals, access, checklist. No prices, product claims or permit promises.
+- Rooftop page now links to it instead of the ecopergola.ae guide. Links added from the wind and approval guides.
+- Monitor: skip `/cdn-cgi/` links.
+
+**Next**
+1. Mansoor: in Search Console, URL Inspection -> "Test live URL" on the home page, to confirm that Google also gets the real site. If it does, request indexing for the main pages.
+2. Set repo variable `MONITOR_ENABLED=true` (GitHub Settings -> Secrets and variables -> Actions -> Variables) if the site stays reachable.
+3. Decide on PR #14, then add the pergola kit, wind and rooftop fixing keywords to keyword-mapping.csv.
+4. Next guide idea: glass room cooling (AC, glass choice, ventilation), as glass room results are still thin.
+
 ## 2026-12-21 (Mon)
 
 **Health**

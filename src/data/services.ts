@@ -554,7 +554,7 @@ export const SERVICES: Service[] = [
     sections: [
       {
         h: 'What changes on a roof',
-        html: `<p>Wind is stronger at height and gusts come from more directions. Rooftop pergolas need fixings into the structural slab, not just the tiles, and the structure has to be checked for wind. Every fixing through a roof is also a possible leak, so we agree the fixing detail with you, and where relevant with your waterproofing contractor, before we drill. More detail is in the ${L('https://ecopergola.ae/guides/rooftop-pergola-dubai', 'rooftop pergola guide from Eco Pergola')}.</p>`,
+        html: `<p>Wind is stronger at height and gusts come from more directions. Rooftop pergolas need fixings into the structural slab, not just the tiles, and the structure has to be checked for wind. Every fixing through a roof is also a possible leak, so we agree the fixing detail with you, and where relevant with your waterproofing contractor, before we drill. Our guide to ${L('/guides/rooftop-pergola-fixing-waterproofing/', 'fixing a rooftop pergola without leaks')} compares the options and lists what to check first.</p>`,
       },
       {
         h: 'Terraces and balconies',
