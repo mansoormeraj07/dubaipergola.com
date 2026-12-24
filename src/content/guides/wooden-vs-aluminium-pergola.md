@@ -54,7 +54,7 @@ That is the most common reason people hesitate, and there are two good answers:
 - You want **rain cover**, gutters and a watertight roof.
 - You want a **[louvered](/pergolas/louvered-pergolas/) or [motorized](/pergolas/motorized-pergolas/) roof**, built-in lights or fans.
 - The pergola is on a **rooftop, by the pool or near the sea**, where exposure is harsher. See [poolside pergolas](/applications/poolside-pergolas/).
-- You want something that will look the same in ten years with little more than a rinse.
+- You want low upkeep: mostly rinsing, with no sanding or re-oiling.
 
 ## The short answer
 

@@ -58,7 +58,7 @@ export const AREAS: Service[] = [
     faqs: [
       { q: 'Do you install pergolas in Dubai Hills Estate?', a: 'Yes. We design, fabricate and install aluminium, louvered, motorized and glass-roof pergolas and glass rooms for villas and townhouses across Dubai Hills Estate.' },
       { q: 'Do I need approval for a pergola in Dubai Hills?', a: 'Usually, yes. Most master communities ask for an application with drawings before a pergola is installed. Check the current requirements with your community management. We prepare the drawings for you.' },
-      { q: 'Which pergola is best for a townhouse garden?', a: 'A wall-mounted louvered pergola is a common choice, because it needs fewer posts and gives adjustable shade. For a lower budget, a fixed slatted or solid roof also works well.' },
+      { q: 'Which pergola is best for a townhouse garden?', a: 'A wall-mounted louvered pergola often works well, because it needs fewer posts and gives adjustable shade. For a lower budget, a fixed slatted or solid roof also works well.' },
     ],
     related: ['louvered-pergolas', 'villa-pergolas', 'glass-rooms'],
     waMessage: 'Hello, I am looking for a pergola in Dubai Hills Estate.',
@@ -92,7 +92,7 @@ export const AREAS: Service[] = [
         html: `<p>On the older, traditional-style villas, a pergola in a warm sand, bronze or wood-effect finish usually blends better than stark white or black. Beam depths and post sizes are kept in proportion with the arches and columns of the house. On contemporary Ranches 2 and 3 homes, a flat ${L('/pergolas/louvered-pergolas/', 'louvered roof')} in grey or black matching the frames is more common. Our guide to ${L('/guides/choosing-a-pergola-colour/', 'choosing a pergola colour')} explains the options.</p>`,
       },
       {
-        h: 'Popular projects in Ranches gardens',
+        h: 'Pergola ideas for Ranches gardens',
         html: `<ul>
 <li>Extending the existing patio with a wall-mounted pergola so the whole family can sit outside.</li>
 <li>A freestanding ${L('/applications/garden-pergolas/', 'garden pergola')} at the far end of the lawn, often with a slatted roof and climbing plants.</li>
@@ -129,7 +129,7 @@ export const AREAS: Service[] = [
     keyword: 'pergola palm jumeirah',
     illustration: { roof: 'louvres', sides: 'glass', scene: 'pool' },
     highlights: [
-      { t: 'Built for sea air', d: 'Powder-coated aluminium and stainless fixings for a coastal setting.' },
+      { t: 'Built for sea air', d: 'Finishes and fixings discussed with salt and humidity in mind.' },
       { t: 'Wind checked', d: 'Structure and roof chosen for open, exposed beachfront plots.' },
       { t: 'Views kept', d: 'Slim posts and glass that keep the sea view open.' },
     ],
@@ -141,10 +141,10 @@ export const AREAS: Service[] = [
       {
         h: 'Designing for salt, humidity and wind',
         html: `<p>Sea air is harder on outdoor structures than the inland desert. Aluminium does not rust, which is why it is the usual choice here, but the details matter: a good-quality powder coat, stainless steel fixings, and drainage that does not leave water standing in the profiles. Rinsing the frame with fresh water from time to time keeps salt from building up.</p>
-<p>Beachfront plots and high terraces are also exposed to wind. We size the structure and choose the roof for the site, and on louvered roofs a wind sensor can close the blades automatically. See ${L('/pergolas/motorized-pergolas/', 'motorized pergolas')}.</p>`,
+<p>Beachfront plots and high terraces are also exposed to wind. We size the structure and choose the roof for the site, and on motorized louvered roofs a wind sensor can open the blades in strong gusts to reduce the load. See ${L('/pergolas/motorized-pergolas/', 'motorized pergolas')}.</p>`,
       },
       {
-        h: 'What Palm homeowners usually ask for',
+        h: 'Pergola ideas for Palm Jumeirah homes',
         html: `<ul>
 <li>A ${L('/applications/poolside-pergolas/', 'poolside pergola')} between the pool and the beach, low enough to keep the sea view.</li>
 <li>A ${L('/pergolas/louvered-pergolas/', 'louvered pergola')} off the living room for shade at lunch and open sky in the evening.</li>
@@ -158,8 +158,8 @@ export const AREAS: Service[] = [
       },
     ],
     faqs: [
-      { q: 'Will an aluminium pergola corrode on the Palm?', a: 'Aluminium does not rust. With a good powder coat, stainless fixings and an occasional fresh-water rinse, it holds up well in sea air. We specify finishes and fixings for a coastal site.' },
-      { q: 'Can a pergola handle the wind on a beachfront plot?', a: 'Yes, if it is designed for the site. We size the structure for exposure, and a louvered roof can have a wind sensor that closes the blades automatically.' },
+      { q: 'Will an aluminium pergola corrode on the Palm?', a: 'Aluminium does not rust. With a good powder coat, stainless fixings and an occasional fresh-water rinse, it holds up well in sea air. Tell us how close to the water you are, so finishes and fixings can be chosen for it.' },
+      { q: 'Can a pergola handle the wind on a beachfront plot?', a: 'Yes, if it is designed for the site. We size the structure for exposure, and a motorized louvered roof can have a wind sensor that opens the blades in strong gusts.' },
       { q: 'Can I put a pergola on my Palm Jumeirah penthouse terrace?', a: 'It depends on your building’s rules. Many buildings restrict terrace structures, so ask building management first. If allowed, we design it around the slab and waterproofing.' },
     ],
     related: ['poolside-pergolas', 'louvered-pergolas', 'sliding-glass-enclosures'],
@@ -182,7 +182,7 @@ export const AREAS: Service[] = [
     highlights: [
       { t: 'View and privacy', d: 'Screens placed where neighbours look in, open where the view is.' },
       { t: 'Townhouse friendly', d: 'Wall-mounted pergolas sized for narrower gardens.' },
-      { t: 'Approval ready', d: 'Drawings for your community submission included.' },
+      { t: 'Approval ready', d: 'Drawings prepared for your community submission.' },
     ],
     sections: [
       {
@@ -191,10 +191,10 @@ export const AREAS: Service[] = [
       },
       {
         h: 'Balancing the view with privacy',
-        html: `<p>Homes that back onto the golf course or a park want to keep the view open, while neighbours on either side can look straight into the garden. We often combine an open front with privacy on the sides: vertical aluminium louvres, zip screens or ${L('/glass-aluminium/sliding-glass-enclosures/', 'sliding glass')} on one or both side bays. Posts are placed so they do not block the main view from the living room.</p>`,
+        html: `<p>Homes that back onto the golf course or a park want to keep the view open, while neighbours on either side can look straight into the garden. One way to get both is an open front with privacy on the sides: vertical aluminium louvres, zip screens or ${L('/glass-aluminium/sliding-glass-enclosures/', 'sliding glass')} on one or both side bays. Place the posts so they do not block the main view from the living room.</p>`,
       },
       {
-        h: 'Popular choices in DAMAC Hills',
+        h: 'Pergola ideas for DAMAC Hills homes',
         html: `<ul>
 <li>A wall-mounted ${L('/pergolas/louvered-pergolas/', 'louvered pergola')} across the back of a townhouse.</li>
 <li>A ${L('/pergolas/fixed-roof-pergolas/', 'solid roof pergola')} over a barbecue and dining area, with downlights and fans.</li>
@@ -226,7 +226,7 @@ export const AREAS: Service[] = [
       'Bespoke aluminium, louvered and glass pergolas and glass rooms for Emirates Hills villas, designed with your architect around large plots and the golf course.',
     eyebrow: 'Dubai communities',
     lede:
-      'Emirates Hills villas are individually designed homes on large plots along the golf course and lakes. Pergolas here are rarely off the shelf: they are designed with the architect or landscape designer as part of the house.',
+      'Emirates Hills villas are individually designed homes on large plots along the golf course and lakes. A pergola here should be designed as part of the house, together with the architect or landscape designer if you have one.',
     keyword: 'pergola emirates hills',
     illustration: { roof: 'louvres', sides: 'glass', scene: 'villa', lights: true, motor: true },
     highlights: [
@@ -241,10 +241,10 @@ export const AREAS: Service[] = [
       },
       {
         h: 'Designing with your architect',
-        html: `<p>Most Emirates Hills projects come to us through the owner’s architect, landscape designer or main contractor. We review the design intent, then prepare fabrication drawings that solve the structure, drainage, cable routes and fixing details without changing the look. See ${L('/pergolas/custom-pergolas/', 'custom pergolas')} for how this works.</p>`,
+        html: `<p>On a villa like this, an architect, landscape designer or main contractor is often already involved. We can work from their design: we review the intent, then prepare fabrication drawings that solve the structure, drainage, cable routes and fixing details without changing the look. See ${L('/pergolas/custom-pergolas/', 'custom pergolas')} for how this works.</p>`,
       },
       {
-        h: 'What large villas usually combine',
+        h: 'What works on a large villa plot',
         html: `<ul>
 <li>Long ${L('/pergolas/motorized-pergolas/', 'motorized louvered roofs')} with rain and wind sensors and integrated LED.</li>
 <li>${L('/glass-aluminium/glass-rooms/', 'Glass rooms')} that work as garden lounges or a summer majlis, with air conditioning.</li>
@@ -259,7 +259,7 @@ export const AREAS: Service[] = [
     ],
     faqs: [
       { q: 'Can you build a pergola to my architect’s design?', a: 'Yes. We review the design and prepare fabrication drawings, and flag anything that needs adjusting for structure, drainage or fixing.' },
-      { q: 'Can a large pergola have one wide span without middle posts?', a: 'Often, yes, with deeper beams or a steel core inside the aluminium. Wide spans add cost, so we show the options with and without a middle post.' },
+      { q: 'Can a large pergola have one wide span without middle posts?', a: 'Often, yes, with deeper beams, but it depends on the span, the roof type and the wind exposure. Wide spans add cost, so compare the options with and without a middle post.' },
       { q: 'Can the pergola connect to our home automation?', a: 'Many motor systems can be linked to home automation. Compatibility depends on the system, so we confirm it with your automation contractor before ordering.' },
     ],
     related: ['custom-pergolas', 'motorized-pergolas', 'glass-rooms'],
@@ -287,7 +287,7 @@ export const AREAS: Service[] = [
     sections: [
       {
         h: 'Villas and plots in Jumeirah Park',
-        html: `<p>Jumeirah Park is a Nakheel villa community between Sheikh Zayed Road and the Jumeirah Lakes area. Villas come in several styles, known as Legacy, Regional and Heritage, and the plots are generous, with large gardens and space for a pool. Many owners have extended or rebuilt their villas, so the outdoor spaces vary a lot from house to house.</p>`,
+        html: `<p>Jumeirah Park is a Nakheel villa community behind Jumeirah Lakes Towers, next to Jumeirah Islands and The Meadows. Villas come in several styles, known as Legacy, Regional and Heritage, and the plots are generous, with large gardens and space for a pool. Many owners have extended or rebuilt their villas, so the outdoor spaces vary a lot from house to house.</p>`,
       },
       {
         h: 'Making a large garden usable',
@@ -295,7 +295,7 @@ export const AREAS: Service[] = [
       },
       {
         h: 'Matching the villa style',
-        html: `<p>The Regional and Heritage villas have more traditional details, which suit warm finishes and slightly heavier beams. The Legacy villas and rebuilt modern homes suit slim, flat ${L('/pergolas/louvered-pergolas/', 'louvered roofs')} in grey, black or white. A ${L('/glass-aluminium/glass-rooms/', 'glass room')} is a popular way to add a garden lounge or summer majlis on a large plot.</p>`,
+        html: `<p>Start from the house, not from a catalogue. Villas with traditional details suit warm finishes and slightly heavier beams. Contemporary or rebuilt homes suit slim, flat ${L('/pergolas/louvered-pergolas/', 'louvered roofs')} in grey, black or white. A ${L('/glass-aluminium/glass-rooms/', 'glass room')} is another way to add a garden lounge or summer majlis on a large plot.</p>`,
       },
       {
         h: 'Approvals and planning',
@@ -304,7 +304,7 @@ export const AREAS: Service[] = [
     ],
     faqs: [
       { q: 'Do you install pergolas in Jumeirah Park?', a: 'Yes. We design and install aluminium, louvered, motorized and glass-roof pergolas and glass rooms for Jumeirah Park villas.' },
-      { q: 'Can we have two pergolas in one garden?', a: 'Yes. Many large gardens have one pergola off the house and a second by the pool or lawn. We design them together so finishes and roof lines match.' },
+      { q: 'Can we have two pergolas in one garden?', a: 'Yes. A large garden can take one pergola off the house and a second by the pool or lawn. Plan them together so finishes and roof lines match.' },
       { q: 'Is a glass room allowed in Jumeirah Park?', a: 'Enclosed structures usually need community approval and may have extra conditions. Check with your community management first. We prepare drawings for the application.' },
     ],
     related: ['garden-pergolas', 'villa-pergolas', 'glass-rooms'],

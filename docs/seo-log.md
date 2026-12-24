@@ -2,6 +2,14 @@
 
 Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data sources; "no data" means no source was available.
 
+## 2026-12-24 (Thu), second change: community pages (PR #14)
+
+- Reviewed PR #14 before merging. The six `/areas/` pages differ in substance (house styles, garden types, sea air, golf views, privacy), so they are not city-swap doorway pages. Dubai Hills is the only one with real projects from ecopergola.ae (doors, curtain walls and handrails there, no pergolas).
+- Corrected before going live: wording that implied past clients or typical projects we cannot prove; Palm page said a wind sensor closes the blades (it opens them, as on the motorized page); Jumeirah Park location and villa-style claims; unverified fixing and automation specifications; a ten-year appearance claim in the wood guide.
+- Wide tables in guides now scroll inside the page on phones.
+- keyword-mapping.csv: duplicate rows removed, kit, wind and rooftop fixing keywords added.
+- **Do not add more community pages without real projects or facts for that community.** Watch these six in Search Console once data is available, and merge any that stay without impressions into `/areas/`.
+
 ## 2026-12-24 (Thu)
 
 **Health**
@@ -28,7 +36,7 @@ Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data
 **Next**
 1. Mansoor: in Search Console, URL Inspection -> "Test live URL" on the home page, to confirm that Google also gets the real site. If it does, request indexing for the main pages.
 2. Set repo variable `MONITOR_ENABLED=true` (GitHub Settings -> Secrets and variables -> Actions -> Variables) if the site stays reachable.
-3. Decide on PR #14, then add the pergola kit, wind and rooftop fixing keywords to keyword-mapping.csv.
+3. Done the same day: PR #14 merged and keyword-mapping.csv updated (see the entry above).
 4. Next guide idea: glass room cooling (AC, glass choice, ventilation), as glass room results are still thin.
 
 ## 2026-12-21 (Mon)

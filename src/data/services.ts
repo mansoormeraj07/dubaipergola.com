@@ -175,7 +175,7 @@ const BASE_SERVICES: Service[] = [
     h1: 'Motorized and automatic pergolas in Dubai',
     metaTitle: 'Motorized Pergola Dubai | Automatic Louvered Roofs',
     metaDescription:
-      'Motorized and smart pergolas in Dubai: louvered aluminium roofs with remote, app or smart-home control and rain and wind sensors. Made to measure.',
+      'Motorized and smart pergolas in Dubai: louvered aluminium roofs with remote or wall-switch control and optional rain and wind sensors. Made to measure.',
     eyebrow: 'Pergola systems',
     lede:
       'A motorized pergola moves its roof at the press of a button. Add sensors and it becomes automatic, closing when rain starts or opening when the wind picks up, whether you are at home or not.',
@@ -209,7 +209,7 @@ const BASE_SERVICES: Service[] = [
     faqs: [
       { q: 'What happens if the power goes off?', a: 'The roof stays in its last position until power returns. Ask us about the specific behaviour of the motor system proposed for your project.' },
       { q: 'Can the roof close by itself when it rains?', a: 'Yes, if a rain sensor is fitted. The sensor signals the motor to close the blades. A wind sensor can also be added so the roof responds to strong gusts.' },
-      { q: 'What is a smart pergola?', a: 'A smart or automatic pergola is a motorized louvered roof that can respond on its own, using rain, wind or sun sensors, and that can be controlled by remote, app or a home automation system. Lighting, screens and heaters can be added to the same control.' },
+      { q: 'What is a smart pergola?', a: 'A smart or automatic pergola is a motorized louvered roof that can respond on its own, using rain, wind or sun sensors, and that is controlled by remote or wall switch. Some motor systems also work with an app or home automation; we confirm this before you order.' },
       { q: 'Can I control the pergola from my phone?', a: 'Some motor systems offer app or home automation control. Compatibility depends on the system, so we confirm it with you before ordering.' },
       { q: 'Can a manual louvered pergola be motorized later?', a: 'Sometimes, depending on the system. It is simpler and neater to plan for a motor from the start, even if you add it later.' },
     ],
