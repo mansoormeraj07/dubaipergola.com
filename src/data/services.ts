@@ -395,11 +395,25 @@ const BASE_SERVICES: Service[] = [
       },
       {
         h: 'Cooling, approvals and planning',
-        html: `<p>If you want to use the room in summer, plan the air conditioning and power before the glass goes in. A glass room is also more likely than an open pergola to need approval from your community or developer, so check early. We prepare the drawings needed for submission and coordinate with your AC contractor on the details we need to leave for them.</p>`,
+        html: `<p>If you want to use the room in summer, plan the air conditioning and power before the glass goes in. A glass room is also more likely than an open pergola to need approval from your community or developer, so check early. We prepare the drawings needed for submission and coordinate with your AC contractor on the details we need to leave for them. Our guide to ${L('/guides/glass-room-cooling-dubai/', 'keeping a glass room cool in Dubai')} covers glass, shading, seals and what your AC contractor needs to know.</p>`,
+      },
+      {
+        h: 'What affects the price of a glass room',
+        html: `<p>Every glass room is made to measure, so we quote after seeing the space. These are the things that move the price most:</p>
+<ul>
+<li><strong>Size and height:</strong> larger spans need stronger beams, and taller panels need heavier glass and tracks.</li>
+<li><strong>Roof type:</strong> glass, solid insulated or louvered.</li>
+<li><strong>Glass:</strong> single or double glazed, and whether it has a solar-control coating.</li>
+<li><strong>How much of it opens:</strong> sliding panels cost more than fixed glass.</li>
+<li><strong>Floor and base:</strong> whether the terrace is level and strong enough, or needs work first.</li>
+<li><strong>Cooling, power and approvals:</strong> ask every bidder whether these are included, so you compare like with like.</li>
+</ul>
+<p>${L('/quote/', 'Send us photos and rough sizes')} for a first estimate.</p>`,
       },
     ],
     faqs: [
       { q: 'Can I use a glass room in summer in Dubai?', a: 'Yes, if it is designed for it: a solid or solar-control glass roof, suitable glass on the walls, shading, and air conditioning. Without cooling, a glass room will be too hot in summer.' },
+      { q: 'How much does a glass room cost in Dubai?', a: 'It depends on the size, the roof type, the glass, how many sides open, the condition of the floor, and whether cooling and power are included. We give a first estimate from photos and rough sizes, then a firm quotation after measuring on site.' },
       { q: 'Do I need permission to build a glass room?', a: 'Often, yes. Many communities and developers require approval for enclosed structures. Check with your community management. We can prepare the drawings for your application.' },
       { q: 'What is the difference between a glass room and a pergola?', a: 'A pergola is open on the sides. A glass room is enclosed with glass walls, so it can be cooled and used like an indoor room.' },
     ],

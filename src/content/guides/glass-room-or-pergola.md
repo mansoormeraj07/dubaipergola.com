@@ -3,6 +3,7 @@ title: "Glass room or pergola? How to choose for a Dubai terrace"
 metaTitle: "Glass Room vs Pergola in Dubai: Which Should You Choose?"
 description: "A practical comparison of glass rooms and pergolas for Dubai villas: summer use, cost drivers, approvals, cooling and how to combine the two."
 published: 2026-12-10
+updated: 2026-12-28
 readingMinutes: 6
 topic: "Planning"
 related: ["glass-rooms", "louvered-pergolas", "sliding-glass-enclosures"]
@@ -42,7 +43,7 @@ A **glass room** starts with all of that, then adds the glass walls and their sl
 
 ## The roof decides how a glass room feels
 
-People often picture a glass room with a glass roof. In Dubai, that is not always the best idea. Clear glass overhead lets in a lot of heat. If you choose a glass roof, specify laminated solar-control glass and plan for blinds and cooling.
+People often picture a glass room with a glass roof. In Dubai, that is not always the best idea. Clear glass overhead lets in a lot of heat. If you choose a glass roof, specify laminated solar-control glass and plan for blinds and cooling. Our guide to [keeping a glass room cool](/guides/glass-room-cooling-dubai/) explains what to look for.
 
 A **solid insulated roof** with glass walls is the coolest option and still has plenty of daylight through the sides. A **louvered roof** can work too, giving you an open sky in winter, but the junction between moving blades and fixed glass needs careful detailing.
 

@@ -3,6 +3,7 @@ title: "How to make a pergola comfortable in a Dubai summer"
 metaTitle: "Making a Pergola Comfortable in Dubai Summer Heat"
 description: "Orientation, roof choice, airflow, fans, misting, screens and finishes: practical ways to keep the space under a pergola usable for more of the Dubai summer."
 published: 2026-12-10
+updated: 2026-12-28
 readingMinutes: 6
 topic: "Comfort"
 related: ["louvered-pergolas", "motorized-pergolas", "sliding-glass-enclosures"]
@@ -48,4 +49,4 @@ A louvered roof only helps if the blades are in the right position. If you are n
 
 ## When a pergola is not enough
 
-If the plan is to use the space through the hottest part of a summer day, you need walls and cooling, which means a [glass room](/glass-aluminium/glass-rooms/). Read our comparison: [glass room or pergola?](/guides/glass-room-or-pergola/)
+If the plan is to use the space through the hottest part of a summer day, you need walls and cooling, which means a [glass room](/glass-aluminium/glass-rooms/). Read our comparison, [glass room or pergola?](/guides/glass-room-or-pergola/), and our guide to [keeping a glass room cool](/guides/glass-room-cooling-dubai/).
