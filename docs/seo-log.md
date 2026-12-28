@@ -2,6 +2,32 @@
 
 Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data sources; "no data" means no source was available.
 
+## 2026-12-28 (Mon)
+
+**Health**
+- Live site: a manual monitor run got the real site and passed everything: home 200, redirects 301, sitemap with 48 URLs, 50 internal links, unknown URLs 404. The community pages and rooftop guide from 24 Dec are live.
+- The bot-check page (issue #15) is **intermittent**: later on 24 Dec, 1 of 7 monitor runs from GitHub got it and the other 6 got the real site. Re-run the monitor before calling the site down. What Googlebot gets is still unconfirmed.
+- CI, Build for production and Project sync: green on the last runs (daily sync 24-27 Dec passed). The scheduled monitor is still skipped (`MONITOR_ENABLED` unset). PR #17 (clearer monitor report) is still open.
+
+**Rankings and data**
+- No data. SEO Gets: no subscription. OpenSEO: 1 credit, no dubaipergola.com project. No numbers to compare with 24 Dec.
+
+**Competitors (web search, US-based results, rough signal only)**
+- dubaipergola.com did not appear in the results for any of the six main keywords.
+- Head terms: same mix as before (Technal ME, almada-me.com, Yellow Pages UAE, Danube Home, IKEA UAE, syndicated posts). Several Google Business landing pages of a car parking shade company also show.
+- Glass room Dubai: still thin. window-land.vercel.app's Meadows glass room project page is the only contractor page seen. It mentions louvres for shading but has no prices, approvals or cooling advice. One blogspot post covers "climate-controlled glass rooms".
+
+**Changes (this PR)**
+- New guide `/guides/glass-room-cooling-dubai/`: roof, glass values (SHGC, U-value), outside shade, seals, AC planning, condensation, fixes for a room that is already hot, questions to ask. No prices, product claims or invented figures. Solar-gain, shading and condensation points checked against the Lawrence Berkeley National Laboratory hot-climate window slides.
+- Glass rooms page: new "What affects the price" section and cost FAQ for `glass room price dubai` (no figures), plus a link to the guide. Links also added from the glass room vs pergola and summer comfort guides.
+- keyword-mapping.csv: three glass room cooling keywords added.
+
+**Next**
+1. Mansoor: Search Console, URL Inspection -> "Test live URL" on the home page, then request indexing for the home, glass rooms and louvered pages.
+2. Mansoor: set repo variable `MONITOR_ENABLED=true`.
+3. Get Search Console data into a readable tool; until then, priorities are based on content gaps, not on real queries.
+4. Next improvement idea: strengthen existing P1 pages (louvered, motorized, aluminium) before adding more guides.
+
 ## 2026-12-24 (Thu), second change: community pages (PR #14)
 
 - Reviewed PR #14 before merging. The six `/areas/` pages differ in substance (house styles, garden types, sea air, golf views, privacy), so they are not city-swap doorway pages. Dubai Hills is the only one with real projects from ecopergola.ae (doors, curtain walls and handrails there, no pergolas).
