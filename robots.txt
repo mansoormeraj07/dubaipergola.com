@@ -1,0 +1,7 @@
+# dubaipergola.com
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thank-you/
+
+Sitemap: https://dubaipergola.com/sitemap-index.xml
