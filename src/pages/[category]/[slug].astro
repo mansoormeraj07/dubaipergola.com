@@ -133,6 +133,7 @@ const toc = s.sections.map((x, i) => ({ id: `s${i + 1}`, h: x.h }));
   .hl-t { font-family: var(--font-body); font-size: 1.1rem; font-weight: 650; margin: .5rem 0 .3rem; letter-spacing: 0; }
   .hl p { margin: 0; }
   .body-grid { display: grid; gap: 3rem; }
+  .body-grid > * { min-width: 0; } /* wide tables scroll inside instead of widening the page */
   @media (min-width: 1000px) { .body-grid { grid-template-columns: 280px 1fr; gap: 6rem; } }
   .side { display: none; }
   @media (min-width: 1000px) { .side { display: block; } }

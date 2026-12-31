@@ -95,6 +95,23 @@ const BASE_SERVICES: Service[] = [
 <p>Which one is possible depends on what is behind the wall, the slab or the paving. That is why we always look at the fixing points on a site visit before we draw anything.</p>`,
       },
       {
+        h: 'How to judge the quality of an aluminium pergola',
+        html: `<p>Two aluminium pergolas can look the same in a photo and be very different on site. These are the points to check, whoever you buy from:</p>
+<ul>
+<li><strong>Section size and wall thickness.</strong> Ask for the post and beam sizes and the thickness of the aluminium in millimetres. Thin sections flex on wide spans.</li>
+<li><strong>Connections.</strong> Ask how beams join posts. Look for proper internal brackets and stainless steel fasteners. Where steel touches aluminium outdoors, the two should be separated so they do not corrode each other.</li>
+<li><strong>Base and wall fixings.</strong> Ask what the posts are anchored to and how the wall fixing is sealed.</li>
+<li><strong>Coating.</strong> Ask which powder coat is used and see a physical sample, not only a RAL number.</li>
+<li><strong>Drainage.</strong> On a solid, glass or louvered roof, ask where the water comes out and where it goes next.</li>
+</ul>
+<p>${L('/guides/pergola-kit-or-custom-pergola/', 'Comparing a boxed kit with a made-to-measure pergola')}? The same list shows where most of the difference lies.</p>`,
+      },
+      {
+        h: 'Aluminium near the sea',
+        html: `<p>Aluminium does not rust, but salt air can still attack it where the coating is thin, scratched or cut. On the Palm, in Jumeirah and on other coastal plots, the preparation under the colour matters as much as the colour itself. Ask whether the coating includes a pre-treatment meant for coastal sites. QUALICOAT, an international quality label for coated aluminium, has a "Seaside" option for this.</p>
+<p>After installation, rinse the frame with fresh water regularly, and have chips and scratches touched up early. The ${L('/guides/pergola-maintenance-dubai/', 'maintenance guide')} has a simple routine.</p>`,
+      },
+      {
         h: 'Finishes and details that make the difference',
         html: `<p>The difference between an average pergola and a good one is mostly in the details you notice after a year: gutters that drain through the posts instead of dripping on guests, hidden fixings, cable routes for lighting that are designed in rather than added later, and a colour that matches the rest of the house.</p>
 <p>We powder-coat the profiles in the RAL colour you choose. Popular choices in Dubai are anthracite grey, matte black, white and bronze tones, but the frame can match whatever your architect specified.</p>`,
@@ -108,6 +125,8 @@ const BASE_SERVICES: Service[] = [
     faqs: [
       { q: 'Is an aluminium pergola better than a wooden one in Dubai?', a: 'For most outdoor spaces in Dubai, yes. Aluminium does not rot, crack or need re-staining, and a powder-coated finish keeps its colour without repainting. Timber can look warmer, which is why some clients choose a wood-effect finish on aluminium instead.' },
       { q: 'Can an aluminium pergola keep the rain out?', a: 'It depends on the roof. Solid, glass and closed louvered roofs keep rain out and drain through integrated gutters. A slatted roof gives shade only.' },
+      { q: 'Does an aluminium pergola get hot in the sun?', a: 'The metal warms up in direct sun, and dark colours warm up more than light ones. The comfort underneath depends mostly on the roof type and airflow. A louvered roof can let hot air out, while a solid roof relies on open sides.' },
+      { q: 'Does aluminium rust near the sea?', a: 'Aluminium does not rust, but salt can cause surface corrosion where the coating is damaged. Choose a coating with a pre-treatment suited to coastal sites, rinse the frame with fresh water and repair scratches early.' },
       { q: 'Can the pergola match my window frames?', a: 'Yes. We powder-coat the aluminium in the RAL colour you choose, so the pergola can match existing frames, railings or the facade.' },
       { q: 'Do I need approval from my community?', a: 'Many Dubai communities and developers ask for approval before a pergola is installed. Requirements differ by community, so check with your management company. We can prepare the drawings you need for the submission.' },
     ],
@@ -141,9 +160,19 @@ const BASE_SERVICES: Service[] = [
       {
         h: 'How a louvered roof handles a Dubai year',
         html: `<p><strong>Summer afternoons:</strong> blades angled against the sun for shade, with gaps left open so heat can escape. Pair it with ceiling fans or misting if you want to sit out in peak summer.</p>
-<p><strong>Winter evenings:</strong> blades open to the sky for the cooler months, or closed when the wind picks up.</p>
+<p><strong>Winter evenings:</strong> blades open to the sky in the cooler months, or closed to keep the evening damp off the furniture.</p>
 <p><strong>The rare rainy day:</strong> blades closed. The edges of each blade form channels that lead water to a perimeter gutter and down through the posts.</p>
-<p><strong>Sand and dust:</strong> blades closed when a shamal is forecast. Like any outdoor structure, the blades need occasional cleaning to keep them moving smoothly.</p>`,
+<p><strong>Sand and strong wind:</strong> closed blades keep light dust off the table, but in strong gusts many systems are set with the blades open so wind can pass through. Follow the position given in your system's manual. Our ${L('/guides/pergola-wind-and-sandstorms-dubai/', 'wind and sandstorm guide')} explains why.</p>`,
+      },
+      {
+        h: 'Which way should the blades run?',
+        html: `<p>This is the question most quotations skip, and it changes how the pergola feels every day. Blades block the sun best when they run across its path, so the direction depends on when you use the space.</p>
+<ul>
+<li><strong>Blades running east to west</strong> can be tilted against the southern sun. That suits winter lunches and terraces used in the middle of the day.</li>
+<li><strong>Blades running north to south</strong> can be tilted against the morning or afternoon sun. That suits a west-facing terrace used before sunset.</li>
+</ul>
+<p>In midsummer the midday sun in Dubai is almost directly overhead, so nearly closed blades do the work whichever way they run. Close to sunset the sun comes in under the roof, and no blade angle can stop it. For that you need a side screen, a wall or planting on the west side.</p>
+<p>Blade direction also affects the structure, because blades can only span so far between two beams. A large roof is usually split into two or more bays, and each bay can be opened separately. Tell us the hours you expect to use the space and we will draw the bays around that.</p>`,
       },
       {
         h: 'Manual control or motorized',
@@ -154,6 +183,32 @@ const BASE_SERVICES: Service[] = [
         html: `<p>The frame of a louvered pergola can carry LED strip lighting in the beams, side screens that drop down against low sun, and ${L('/glass-aluminium/sliding-glass-enclosures/', 'sliding glass panels')} that close the sides entirely. Planning these at the start lets us route cables through the profiles so nothing is visible once installed.</p>`,
       },
       {
+        h: 'Louvered roof compared with the other roof types',
+        html: `<table>
+<thead><tr><th scope="col">Roof</th><th scope="col">Shade</th><th scope="col">Rain cover</th><th scope="col">Lets hot air out</th><th scope="col">Upkeep</th></tr></thead>
+<tbody>
+<tr><th scope="row">Louvered</th><td>Adjustable, up to full</td><td>Yes, when closed</td><td>Yes, when open</td><td>Clean blades, pivots and gutters</td></tr>
+<tr><th scope="row">Slatted</th><td>Partial</td><td>No</td><td>Yes, always</td><td>Rinse</td></tr>
+<tr><th scope="row">Solid</th><td>Full</td><td>Yes</td><td>Only at the sides</td><td>Rinse, clear the gutter</td></tr>
+<tr><th scope="row">Glass</th><td>Depends on the glass and blinds</td><td>Yes</td><td>Only at the sides</td><td>Regular glass cleaning</td></tr>
+</tbody>
+</table>
+<p>If you would set the blades once and leave them, a ${L('/pergolas/fixed-roof-pergolas/', 'fixed roof')} does the same job with fewer parts. If you want daylight in the room behind, compare it with a ${L('/pergolas/glass-roof-pergolas/', 'glass roof')}.</p>`,
+      },
+      {
+        h: 'What affects the price of a louvered pergola',
+        html: `<p>We quote each roof after seeing the space, because two pergolas with the same area can cost quite different amounts. For a louvered roof, these are the points that move the price:</p>
+<ul>
+<li><strong>Number of bays.</strong> Each separately moving bay needs its own blades, gutter and drive.</li>
+<li><strong>Clear spans.</strong> Fewer posts mean deeper beams.</li>
+<li><strong>Crank or motor.</strong> A motor adds the drive, the controls and electrical work.</li>
+<li><strong>Drainage.</strong> Water leaves through the posts and has to go somewhere, so the outlet and floor drain matter.</li>
+<li><strong>Sides and lighting.</strong> Screens, glass and LED strips are often quoted separately.</li>
+<li><strong>Fixing.</strong> A garden footing, a villa wall and a roof slab are three different jobs.</li>
+</ul>
+<p>When you compare offers, check that each one states the blade system, the number of bays and motors, where the water drains and who does the electrical work. Our ${L('/guides/pergola-cost-dubai/', 'pergola cost guide')} has a full checklist, or ${L('/quote/', 'send photos and rough sizes')} for a first estimate.</p>`,
+      },
+      {
         h: 'Where louvered pergolas make the most sense',
         html: `<p>A louvered roof is the most capable option, and usually the most expensive. It earns its cost where the space is used every day and in different ways: an outdoor living room off the main villa, a ${L('/applications/rooftop-terrace-pergolas/', 'rooftop terrace')}, a ${L('/applications/poolside-pergolas/', 'poolside lounge')} or a ${L('/applications/restaurant-hotel-pergolas/', 'restaurant terrace')} that has to work in sun and the occasional shower. For a walkway or a car port, a simpler fixed roof is often the better value.</p>`,
       },
@@ -162,6 +217,8 @@ const BASE_SERVICES: Service[] = [
       { q: 'Is a bioclimatic pergola the same as a louvered pergola?', a: 'Yes. Bioclimatic is another name for an aluminium pergola with adjustable louvres. The blades rotate to control sun, airflow and rain, which is what the name refers to.' },
       { q: 'Is a louvered pergola waterproof?', a: 'When the blades are closed, rainwater runs into channels and a perimeter gutter, then drains through the posts. It is designed to keep normal rain off the space below. Very heavy, wind-driven rain can still reach the open sides unless you add screens or glass.' },
       { q: 'Does a louvered pergola keep the space cooler?', a: 'It gives full shade when closed and lets hot air escape when the blades are opened. That usually feels fresher than a solid roof. In peak summer, many clients add fans or misting for comfort.' },
+      { q: 'How much does a louvered pergola cost in Dubai?', a: 'It depends on the area, the number of louvre bays, the spans between posts, manual or motorized control, and extras such as screens and lighting. It usually costs more than a fixed roof of the same size. Send photos and rough sizes and we can give a first estimate, then a firm quotation after measuring.' },
+      { q: 'Which direction should the louvres face?', a: 'It depends on when you use the space. Blades running east to west can be tilted against the southern sun. Blades running north to south can be tilted against morning or afternoon sun, which suits west-facing terraces. We check the orientation on the site visit.' },
       { q: 'What maintenance does it need?', a: 'Rinse the blades and gutters periodically to remove sand and dust, and keep the drainage clear. Motorized roofs benefit from a periodic check of the motor and sensors.' },
       { q: 'Can a louvered pergola be added to an existing terrace?', a: 'Usually, yes. It can be fixed to the wall of the house or stand on its own posts. We check the wall, slab or paving on a site visit to confirm the fixing method.' },
     ],
@@ -193,6 +250,23 @@ const BASE_SERVICES: Service[] = [
 <p>Both start with the same ${L('/pergolas/louvered-pergolas/', 'louvered aluminium roof')}. The difference is in the control package, which we agree with you before fabrication.</p>`,
       },
       {
+        h: 'What each sensor does, and what it does not do',
+        html: `<table>
+<thead><tr><th scope="col">Sensor</th><th scope="col">What it reacts to</th><th scope="col">Typical response</th><th scope="col">Worth knowing</th></tr></thead>
+<tbody>
+<tr><th scope="row">Rain</th><td>Water on the sensor</td><td>Closes the blades</td><td>The first drops can fall through before the roof has finished closing</td></tr>
+<tr><th scope="row">Wind</th><td>Wind speed or movement</td><td>Moves the blades to the system's safe position, often open</td><td>In a storm with wind and rain, wind protection normally has to come first</td></tr>
+<tr><th scope="row">Sun</th><td>Light level</td><td>Angles the blades for shade</td><td>Useful for restaurants and for rooms behind the terrace</td></tr>
+</tbody>
+</table>
+<p>The trigger points and the order of priority are set in the control system, and they differ from one motor brand to another. Ask to see them demonstrated at handover, and ask how to override a sensor by hand. No sensor in this list detects dust, so a sandstorm with little wind still needs you to press the button. Our ${L('/guides/pergola-wind-and-sandstorms-dubai/', 'wind and sandstorm guide')} covers what to do before a storm.</p>`,
+      },
+      {
+        h: 'Is a motor worth it for you?',
+        html: `<p>A motor makes sense when the roof will move often, or when nobody is there to move it. Good examples are a terrace used at different times of day, a ${L('/applications/rooftop-terrace-pergolas/', 'rooftop')} exposed to wind, a second home, or a ${L('/applications/restaurant-hotel-pergolas/', 'restaurant terrace')} where staff are busy serving. It also helps where the roof is high and a crank handle would be awkward to use.</p>
+<p>A crank is enough for a small roof that you adjust a few times a season. If you are unsure, choose the crank now but ask for the power route to be planned, so there is a cable path if you add a motor later. Not every system can be converted, so check this before you order.</p>`,
+      },
+      {
         h: 'Power, cabling and where the motor goes',
         html: `<p>A motorized roof needs a power supply at the pergola. On a new build or a renovation this is easy to plan. On an existing terrace, we look at where the nearest supply is and how a cable can reach the post without trenching across your garden. The motor itself sits inside the frame, so it is protected from the sun and out of sight.</p>
 <p>The electrical connection should be made by a qualified electrician, and outdoor fittings should be rated for outdoor use. We coordinate this as part of the installation plan.</p>`,
@@ -202,6 +276,19 @@ const BASE_SERVICES: Service[] = [
         html: `<p>If your villa has a home automation system, ask us early. Some motor systems can be linked so the roof, the pergola lighting and other outdoor devices sit on the same scenes. Which integrations are available depends on the motor system chosen for your project, so we confirm compatibility in the quotation rather than promising it upfront.</p>`,
       },
       {
+        h: 'What affects the price of a motorized pergola',
+        html: `<p>On top of the ${L('/pergolas/louvered-pergolas/', 'louvered roof itself')}, a motorized pergola adds the motors (usually one for each moving bay), the control unit and remote, any sensors, and the electrical supply to the post. The distance to the nearest supply can matter as much as the motor, especially across a finished garden or a roof.</p>
+<p>Ask for these points in writing when you compare quotations:</p>
+<ul>
+<li>The motor and control brand, and how many motors are included.</li>
+<li>Which sensors are included and which are optional.</li>
+<li>Who brings power to the pergola and who connects it.</li>
+<li>How the motor is reached for service, and who you call.</li>
+<li>What the roof does in a power cut, and whether it can be moved by hand.</li>
+</ul>
+<p>See the ${L('/guides/pergola-cost-dubai/', 'pergola cost guide')} for the other cost factors, or ${L('/quote/', 'send us photos')} for a first estimate.</p>`,
+      },
+      {
         h: 'Looking after a motorized roof',
         html: `<p>Moving parts in a sandy climate need some care. Keep the blades and gutters clean so nothing grinds in the pivots, and do not force the blades if they meet an obstruction. A periodic service, where the motor, sensors and seals are checked, keeps the roof moving smoothly. We service roofs we have installed, and we can look at existing pergolas too. Our ${L('/guides/pergola-maintenance-dubai/', 'pergola maintenance guide')} lists what to check and when.</p>`,
       },
@@ -209,6 +296,8 @@ const BASE_SERVICES: Service[] = [
     faqs: [
       { q: 'What happens if the power goes off?', a: 'The roof stays in its last position until power returns. Ask us about the specific behaviour of the motor system proposed for your project.' },
       { q: 'Can the roof close by itself when it rains?', a: 'Yes, if a rain sensor is fitted. The sensor signals the motor to close the blades. A wind sensor can also be added so the roof responds to strong gusts.' },
+      { q: 'What is the difference between a motorized and an automatic pergola?', a: 'A motorized pergola moves when you press a button. An automatic pergola also has sensors, so the roof can react to rain, wind or sun without you. Both use the same louvered roof, and the difference is the control package.' },
+      { q: 'Should I choose a manual or motorized pergola?', a: 'Choose a motor if you will move the roof often, if it is high or exposed to wind, or if nobody is home to adjust it. A crank handle is enough for a small roof that you change a few times a season.' },
       { q: 'What is a smart pergola?', a: 'A smart or automatic pergola is a motorized louvered roof that can respond on its own, using rain, wind or sun sensors, and that is controlled by remote or wall switch. Some motor systems also work with an app or home automation; we confirm this before you order.' },
       { q: 'Can I control the pergola from my phone?', a: 'Some motor systems offer app or home automation control. Compatibility depends on the system, so we confirm it with you before ordering.' },
       { q: 'Can a manual louvered pergola be motorized later?', a: 'Sometimes, depending on the system. It is simpler and neater to plan for a motor from the start, even if you add it later.' },
