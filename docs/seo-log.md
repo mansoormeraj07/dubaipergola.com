@@ -2,6 +2,35 @@
 
 Twice-weekly runs (Mon and Thu). Newest entry first. Numbers only from real data sources; "no data" means no source was available.
 
+## 2026-12-31 (Thu)
+
+**Health**
+- Live site: a manual monitor run got the real site and passed everything (home 200, redirects 301, sitemap with 49 URLs, 51 internal links, unknown URLs 404). The 28 Dec glass room cooling guide is included. No bot-check page in this run (issue #15 stays open because it is intermittent).
+- CI, Build for production and Project sync: green (daily sync 28-30 Dec passed). The scheduled monitor is still skipped (`MONITOR_ENABLED` unset). PR #17 is still open.
+
+**Rankings and data**
+- No data. SEO Gets: no subscription. OpenSEO: 1 credit, no dubaipergola.com project. No numbers to compare with 28 Dec.
+
+**Competitors (web search, US-based results, rough signal only)**
+- dubaipergola.com did not appear in the results for any of the six main keywords.
+- window-land.vercel.app (motorised louvre page) publishes an indicative price per sqm, blade rotation and motor rating. It is the only local contractor page seen with a price for this product.
+- almada-me.com has an "Automatic Pergola Dubai" page (updated Jan 2026): how the automation works, motorized vs automatic, pricing factors, timeline, FAQs.
+- Technal ME's louvered page covers cost, maintenance and smart control in general terms. None of the three pages explains blade direction, the limits of sensors, or what to check in a quotation.
+
+**Changes (this PR): three P1 pages strengthened, no new URLs**
+- `/pergolas/louvered-pergolas/`: blade direction and sun path, roof comparison table, price factors, two FAQs. This page was mapped to `louvered pergola price dubai` but had no price section. Corrected the advice to close the blades in wind, which contradicted the motorized page and the wind guide.
+- `/pergolas/motorized-pergolas/`: sensor table with limits, when a motor is worth it, price factors and quotation checklist, two FAQs.
+- `/pergolas/aluminium-pergolas/`: how to judge quality, aluminium near the sea (QUALICOAT Seaside pre-treatment checked against a trade source), two FAQs.
+- New links from these pages to the wind, cost, maintenance and kit guides. No prices or product specifications added.
+- Service page layout: wide tables scroll inside the page on phones.
+- keyword-mapping.csv: four rows added.
+
+**Next**
+1. Mansoor: Search Console, URL Inspection -> "Test live URL", then request indexing for the home, louvered, motorized and aluminium pages.
+2. Mansoor: decide whether to publish indicative price ranges. A local competitor does, and we have no approved figures.
+3. Mansoor: set repo variable `MONITOR_ENABLED=true`, and connect Search Console data to a readable tool.
+4. Next improvement idea: fixed roof, glass roof and car parking pages (price factors, comparison), again without new URLs.
+
 ## 2026-12-28 (Mon)
 
 **Health**
